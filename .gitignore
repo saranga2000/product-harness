@@ -1,0 +1,24 @@
+# Environment & Secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Output files generated during runs
+draft_prd.md
+output/
+*.log
+
+# IDEs & OS
+.DS_Store
+.idea/
+.vscode/
