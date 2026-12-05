@@ -104,7 +104,7 @@ Exporting large amounts of data is broken. Exports above ~10,000 rows fail almos
 - ✅ Conflicts between sources recorded (C1, C2)
 - ✅ Segments/personas distinguished, including conflicting needs
 
-**Decision needed (playbook decision point):** Proceed to ph-hypothesize / Revise / Kill / Park, pending the user's choice.
+**Decision (playbook decision point):** Proceed, decided by the user on 2026-12-05; see `decisions.md`.
 
 ## Terms used
 | Term | Meaning |
