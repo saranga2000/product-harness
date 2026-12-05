@@ -43,7 +43,7 @@
   <g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#334155">
     <text x="640" y="182">my-app/</text>
     <text x="656" y="202" fill="#94a3b8">src/  (your code)</text>
-    <text x="656" y="222" font-weight="700" fill="#0f766e">product/</text>
+    <text x="656" y="222" font-weight="700" fill="#0f766e">product/  <tspan font-weight="400" fill="#334155">product.md baseline.md</tspan></text>
     <text x="672" y="242" font-weight="700" fill="#0f766e">my-initiative/</text>
     <text x="688" y="262">profile.md  evidence/</text>
     <text x="688" y="282">01-insights.md</text>

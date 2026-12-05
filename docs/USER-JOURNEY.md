@@ -1,51 +1,75 @@
 # The Product Harness user journey
 
-**From "I have a pile of notes and an idea" to "a coding agent is building the right thing", with every step backed by evidence and every big call made by you.**
+**From "I have a product (or an idea), some notes and a hunch" to "a coding agent is building the right thing, and real usage tells us what to do next". Every step is backed by evidence, and every big call is yours.**
 
-Product Harness is a set of skills you install into an AI agent host (Claude Code or Claude Cowork today; ChatGPT and Gemini packages later). You talk to it in plain language; it writes a folder of product documents **inside your own project**, and stops at each decision point to let you decide.
-
-## The whole journey on one page
-
-Ready to try it? Follow the [quickstart](QUICKSTART.md).
-
+Product Harness is a set of skills you add to the AI tool you already use. You talk to it in plain language; it writes product documents **into your own project** and stops at each decision point so you can decide. Ready to try it? Follow the [quickstart](QUICKSTART.md).
 
 ![Using Product Harness, start to finish](images/user-journey.svg)
 
-## What you type, what you see, where it goes
+## Phase 1: Get the harness (once)
 
-| Step | You type | You see in chat | Files written (in **your** project) |
+Install it into your AI tool of choice. Claude tools work today; the others get packages in v1.1.
+
+| Your AI tool | How the harness gets in | Status |
+|---|---|---|
+| **Claude Code**: terminal, VS Code or JetBrains extension | Plugin: `/plugin marketplace add saranga2000/product-harness`, then `/plugin install product-harness@product-harness` | ✅ v1.0 |
+| **Claude Desktop / Cowork** | Same plugin | v1.0 (being verified) |
+| **OpenAI Codex** (CLI, IDE) | Skills folder | v1.1 beta |
+| **GitHub Copilot** in VS Code | Skills folder | v1.1 beta |
+| **Gemini CLI / Gemini Code Assist** | Extension | v1.1 beta |
+| **Cursor** | Skills / rules | v1.1 beta |
+| **ChatGPT, Gemini, Microsoft Copilot** chat apps | Uploaded as a project / custom instructions; fewer automatic steps | v1.1 beta |
+| Company agent platforms from OpenAI, Google, Microsoft | Org-wide deployment | Later (v2) |
+
+All of them use the same skills, so the documents look the same whichever tool you use.
+
+## Phase 2: Set up your product (once per product, in chat)
+
+Open your AI tool **in your product's folder** (your app's repo, or a new folder if you only have an idea) and type `/ph-setup`. It asks, in one or two rounds, with its best guesses pre-filled:
+
+- **The product:** new idea, built but unreleased, or live? For external customers, an internal tool or developers? Solo, startup or enterprise? Who decides?
+- **Where things live:** code (this folder, other folders, or repos on GitHub, GitLab, Bitbucket…), documents (a Google Drive folder, a local folder, or copies brought into `product/sources/`), screenshots, mockups, a live URL, analytics and feedback tools
+- **House rules:** what must never be copied (customer names, children's data, secrets), whether `product/` is committed or kept private, which coding tool will build it, how documents get shared
+
+It creates `product/product.md`, checks it can reach each source, and tells you how to fix any it can't. For an **existing product** it then suggests `/ph-baseline`: it reads the code, docs, slides and screens and writes `product/baseline.md`, covering what the product does today, what data it handles, what can be measured, and where the docs and the code disagree. Every initiative after this starts from those facts.
+
+## Phase 3: Decide what to build (per initiative)
+
+| Step | You type | You see in chat | Files written |
 |---|---|---|---|
-| Install | `/plugin marketplace add saranga2000/product-harness` then `/plugin install product-harness@product-harness` | The `ph-*` skills become available | Nothing in your project |
-| Baseline (existing products) | `/ph-baseline` and point it at the repo, PRDs, slides, screenshots or live URL | What the product does today, the 3 most surprising findings, open questions | `product/baseline.md` |
-| Start | `/ph-start <idea in one line>` | A one-sentence restatement of the *problem*, then about 5 questions (who is it for, how early is it, how reversible) and the playbook it picked | `product/<slug>/profile.md`, `evidence/index.md`, `decisions.md`, `changelog.md` |
-| Add evidence | Paste notes, attach files, or say "pull the export tickets from Zendesk" | Each source gets an ID (`INT-01`, `TKT-03`, `MET-02`...) | `product/<slug>/evidence/` |
-| Discover | `/ph-discover` | Top 3 problems with confidence levels, conflicts between sources, a ✅/⚠️/❌ checklist, then a question: Proceed / Revise / Kill / Park? | `01-insights.md` |
-| Hypothesize | `/ph-hypothesize` | The bets as testable statements, which one is riskiest, the cheapest test for each, and what result would kill it | `02-hypotheses.md` |
-| Validate | `/ph-validate` | Data checks it could run now, plus ready-to-use plans for the rest: interview guide, survey, fake-door page, MVP spec | `03-validation/` |
-| Report back | "Talked to 4 parents, here are my notes" | Results scored against the criteria set *before* the test; then Proceed / Pivot / Kill? | `03-validation/results.md` |
-| Define → Handoff *(coming in v1)* | `/ph-define`, `/ph-review`, `/ph-handoff` | PRD, reviewer critiques, then a spec a coding agent can build from | `05-prd.md`, `06-reviews/`, `08-spec/` |
-| Share *(coming in v1)* | `/ph-export docx` (or pptx, Google Docs) | A link or file path | `exports/` |
+| Start | `/ph-start <problem or idea in one line>` | The idea restated as a problem, a few questions (how reversible, any deadline), the playbook it picked | `product/<initiative>/profile.md`, `evidence/` |
+| Add evidence | Paste notes, attach files, or "pull this month's tickets about exports" | Each source gets an ID (`INT-01`, `TKT-03`, `MET-02`…) | `evidence/` |
+| Discover | `/ph-discover` | Top problems with confidence, conflicts between sources, gaps, a ✅/⚠️/❌ checklist, then **Proceed / Revise / Kill / Park?** | `01-insights.md` |
+| Hypothesize | `/ph-hypothesize` | Testable bets, the riskiest one, the cheapest test for each and what result would kill it; **which bet first?** | `02-hypotheses.md` |
+| Validate | `/ph-validate` | Data checks it ran; ready-to-use kits: interview guide, survey, fake-door page, MVP spec | `03-validation/` |
+| Report back | "Talked to 4 parents, here are my notes" + `/ph-validate` | Results scored against the criteria set *before* the test; **Proceed / Pivot / Kill?** | `03-validation/results.md` |
+| Define and review *(coming in v1)* | `/ph-define`, `/ph-review` | A PRD, then critiques from each function's point of view (design, engineering, data, legal…); **approve?** | `05-prd.md`, `06-reviews/` |
 
-On Claude, commands are namespaced by the plugin: `/product-harness:ph-start`. Most hosts also let you just say "start a new initiative" and pick the right skill.
+Not sure what's next? Ask `/ph-run` *(coming in v1)*: it reads the folder, shows where each initiative stands and what's missing, and suggests the next step.
+
+## Phase 4: Build (you or your developers, any coding tool)
+
+`/ph-handoff` *(coming in v1)* turns the approved PRD into `08-spec/`: a spec, acceptance tests and a task list, written for whichever coding tool you chose at setup (Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI). The same person can build it, or a developer on another machine with another tool: the spec is plain files in the repo.
+
+## Phase 5: Launch and learn (repeat)
+
+After it ships, bring back what happened: user feedback, support tickets, updated metrics, experiment results. Run `/ph-discover` again: it updates the insights (version 2), shows what changed since last time, and the next round of hypothesize → validate → build begins. `decisions.md` and `changelog.md` keep the history of what was decided and why.
 
 ## Two places, never mixed
 
-This is the part that surprises people the first time:
-
 ![Two places, never mixed: the harness is the method, your project holds the documents](images/where-files-go.svg)
 
-- **The harness** (this repository) is the *method*: skills, playbooks and conventions. You install it once and update it like any plugin. It never stores your data.
-- **Your project** gets a `product/` folder, one sub-folder per initiative (for example `product/beyond-our-household/`). That folder is yours: commit it next to your code so product reasoning and code live together, or add `product/` to `.gitignore` if the evidence is private (customer names, children's data, internal metrics).
-- Each initiative is self-contained, so you can run several side by side, and a child initiative can point to its parent.
+- **The harness** (this repository) is the *method*: skills, playbooks and conventions. It's installed once into your AI tool and updated like any plugin. It never stores your data.
+- **Your project** gets a `product/` folder: `product.md` and `baseline.md` for the product, plus one sub-folder per initiative (for example `product/beyond-our-household/`). It's yours: commit it next to your code so the reasoning travels with the product, or keep it out of git if the evidence is private.
 
 ## Why it feels different from asking a chatbot
 
-- **It remembers between sessions.** State lives in files, not chat history. Close the laptop, come back next week, run `/ph-validate`.
+- **It remembers between sessions.** State lives in files, not chat history. Close the laptop, come back next week, carry on.
 - **Every claim points to a source.** `[INT-03]` means interview 3; anything without a source is labelled an assumption.
 - **It disagrees with itself out loud.** If the sales note says 40% and the metrics say 18%, you get a conflict to resolve, not a blended number.
-- **You make the calls.** At every decision point it stops and asks; `decisions.md` keeps the record of who decided what and why.
-- **The rigour fits the work.** A solo founder's weekend bet gets a light playbook; a change to a product with thousands of customers gets a heavier one.
+- **You make the calls.** At every decision point it stops and asks; `decisions.md` records who decided what and why.
+- **The rigour fits the work.** A solo founder's weekend bet gets a light playbook; a change for thousands of enterprise customers gets a heavier one.
 
 ## See it on a real example
 
-[examples/data-export/](../examples/data-export/README.md) is a fictional B2B team going through the whole journey, with the inputs they started from and every file the harness wrote.
+[examples/data-export/](../examples/data-export/README.md) is a fictional B2B team going through discover, hypothesize and validate, with the inputs they started from and every file the harness wrote.

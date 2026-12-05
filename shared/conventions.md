@@ -7,6 +7,9 @@ Every Product Harness skill follows these rules. They make the stages work as on
 All work for one initiative lives in one folder, by default `product/<initiative-slug>/` in the user's working directory:
 
 ```
+product/product.md      # ph-setup: the product, where its code/docs/data live, house rules, list of initiatives
+product/sources/        # optional copies of docs and screenshots the user chose to bring in
+product/changelog.md    # product-level changes (setup, baseline refreshes)
 product/baseline.md     # ph-baseline: what the existing product is today; one per product, cited by every initiative
 product/<initiative-slug>/
   profile.md            # written by ph-start: who, what, which playbook

@@ -15,6 +15,8 @@ The baseline is **per product**, not per initiative: `product/baseline.md` in th
 ## Workflow
 
 ### 1. Scope the product and the sources
+Start from `product/product.md` (written by ph-setup): it lists the code, documents, screens and data sources and the house rules. If it's missing, offer ph-setup, or ask the questions below and record the answers in a minimal `product/product.md`.
+
 Ask once, in a single message, for whatever the user hasn't already given:
 - **The product** in one line, and who the user is to it (new PM, founder, inherited it, builder)
 - **Code:** a local path, or a repo URL on any git host. Clone read-only into a temp location if it's remote and the host allows it; otherwise ask the user to clone it. Private repos need the user's own access; never ask for credentials in chat.

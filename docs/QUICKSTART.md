@@ -1,15 +1,15 @@
 # Quickstart
 
-Ten minutes from install to your first evidence-backed insights. If you'd rather see the whole journey first, look at the [user journey](USER-JOURNEY.md).
+From install to your first evidence-backed insights in about fifteen minutes. The picture below is the whole journey; the [user journey](USER-JOURNEY.md) explains each phase.
 
 ![Using Product Harness, start to finish](images/user-journey.svg)
 
 ## What you need
-- **Claude Code**, either in the terminal or as the VS Code extension. (Claude Cowork, ChatGPT and Gemini packages are coming; see the [roadmap](../ROADMAP.md).)
-- A folder for your product: your app's repo, or an empty folder if you only have an idea.
-- Some evidence, if you have it: interview notes, support tickets, a metrics export, docs. You can also start with nothing but an idea.
+- **An AI tool.** Today: **Claude Code** (terminal, or the VS Code / JetBrains extension) or Claude Desktop / Cowork. Codex, GitHub Copilot, Gemini CLI, Cursor and the ChatGPT / Gemini apps get packages in v1.1; see [which tools](USER-JOURNEY.md#phase-1-get-the-harness-once).
+- **Your product's folder:** your app's repo, or an empty folder if you only have an idea.
+- **Whatever you already have:** PRDs, slides, notes, tickets, a metrics export, screenshots. Nothing is fine too.
 
-## Step 0: Install (once)
+## 1. Install the harness (once)
 
 In Claude Code, type:
 
@@ -18,49 +18,55 @@ In Claude Code, type:
 /plugin install product-harness@product-harness
 ```
 
-**Trying a version that isn't released yet**, or working on the harness itself? Clone this repo and point Claude Code at your local copy instead:
+To get updates later: `/plugin marketplace update product-harness`.
+
+<details><summary>Installing from a local copy (unreleased versions, or working on the harness itself)</summary>
 
 ```
 git clone https://github.com/saranga2000/product-harness.git
-git -C product-harness checkout <branch>        # optional
 ```
+then in Claude Code:
 ```
 /plugin marketplace add /full/path/to/product-harness
 /plugin install product-harness@product-harness
 ```
+</details>
 
-After pulling new changes, run `/plugin marketplace update product-harness` to pick them up.
+## 2. Set up your product (once per product)
 
-## Step 1 (existing products): Build a baseline
+Open Claude Code **in your product's folder** (not the harness folder) and type:
 
-If the product already exists (you've joined a team, inherited it, or built it yourself), open **your product's folder** in Claude Code and run:
+```
+/product-harness:ph-setup
+```
+
+Answer its questions in the chat. Its guesses are pre-filled, so mostly you just confirm:
+- new idea, built but unreleased, or live; who it's for; solo, startup or enterprise
+- where the **code** is (this folder, other folders, a GitHub / GitLab / Bitbucket URL)
+- where the **documents** are (a Google Drive folder, a local folder, or copy them into `product/sources/`), plus screenshots or a live URL
+- what must never be copied (customer names, children's data, secrets), and whether to keep `product/` out of git
+
+You get `product/product.md` and a check that each source can be reached.
+
+## 3. Existing product? Build a baseline
 
 ```
 /product-harness:ph-baseline
 ```
 
-Point it at what you have: the code (this folder, or a repo URL on GitHub, GitLab, Bitbucket or any git host), PRDs, docs and slides, screenshots or mockups, a live URL. It writes `product/baseline.md`: what the product does today, for whom, what data it handles, what can be measured, and where the docs and the code disagree. Every initiative after this cites it. Brand-new idea? Skip this step.
+It reads the code, docs, slides and screens from setup and writes `product/baseline.md`: what the product does today, for whom, what data it handles, what can be measured, and where the docs and the code disagree. Read its "surprising findings" first. New idea? Skip this step.
 
-## Step 2: Start an initiative
-
-Open **your product's folder** (not the harness folder) in Claude Code, if you haven't already, then type:
+## 4. Start an initiative and add evidence
 
 ```
 /product-harness:ph-start Parents can't keep track of homework across school and tutoring
 ```
 
-Describe the idea or problem in one line. The harness restates it as a problem, asks about five short questions (who it's for, how early it is, how easy it is to undo), and picks a playbook. It creates `product/<initiative>/` in your folder.
+Describe the problem or idea in one line. It restates it as a problem, asks a few questions about this piece of work (how reversible, any deadline), picks a playbook and creates `product/<initiative>/`.
 
-## Step 3: Add evidence
+Then add evidence: paste notes into the chat, drop files into `product/<initiative>/evidence/`, or ask for data from a connected tool ("pull this month's tickets about exports"). Each source gets an ID such as `INT-01` (interview) or `MET-01` (metrics) so every claim can point back to it.
 
-Any of these works:
-- paste notes straight into the chat
-- attach or drop files into `product/<initiative>/evidence/`
-- ask for data from a connected tool: "pull this month's tickets about exports"
-
-Each source gets an ID (`INT-01` for an interview, `TKT-01` for tickets, `MET-01` for metrics) so every later claim can point back to it.
-
-## Step 4: Run the stages, one at a time
+## 5. Work through the stages
 
 ```
 /product-harness:ph-discover       → 01-insights.md
@@ -68,25 +74,31 @@ Each source gets an ID (`INT-01` for an interview, `TKT-01` for tickets, `MET-01
 /product-harness:ph-validate       → 03-validation/
 ```
 
-After each one, read the file it wrote. When the harness stops and asks **Proceed / Revise / Kill / Park**, that's your call; it records your answer in `decisions.md`.
+Read each file it writes. When it asks **Proceed / Revise / Kill / Park**, that's your call; your answer goes in `decisions.md`. You don't have to finish in one sitting: everything is in files, so you can come back next week. You can also just say what you want ("what should we test first?") instead of typing commands.
 
-You don't have to finish in one sitting. Everything is saved in files, so you can close the session and come back next week; the harness picks up from what's in the folder. You can also just say what you want ("let's work out what to test first") instead of typing the command.
+## 6. Run the tests, then report back
 
-## Step 5: Run the tests, then report back
+`ph-validate` gives you ready-to-use kits: an interview guide with the message to send, a fake-door page, data queries, an MVP spec for a coding agent. Do the tests, paste or attach the results, and run `/product-harness:ph-validate` again. It scores them against the criteria agreed **before** testing and asks for the next decision.
 
-`ph-validate` gives you ready-to-use kits: an interview guide with the message to send, a fake-door page, data queries, an MVP spec for a coding agent. Do the tests, then paste or attach the results and run `/product-harness:ph-validate` again. It scores them against the criteria you agreed **before** testing and asks for the next decision.
+## 7. Then (coming in v1): define, build, learn
 
-## Step 6: Decide what to keep in git
+- `/ph-define` and `/ph-review`: PRD and critiques; you approve
+- `/ph-handoff`: a spec for the coding tool you or your developers use
+- after launch: add feedback and new metrics, run `/ph-discover` again, and the next round begins
+- anytime: `/ph-run` ("what's next?"), `/ph-export` (Word, PowerPoint, Google Docs)
+
+## Where your files go
 
 ![Two places, never mixed](images/where-files-go.svg)
 
-`product/` is yours. Commit it next to your code so the reasoning travels with the product, or add `product/` to `.gitignore` if the evidence is private (customer names, children's data, internal metrics).
+`product/` is yours. Commit it next to your code so the reasoning travels with the product, or keep it in `.gitignore` if the evidence is private.
 
 ## Try it on the example first
 
-The [data-export example](../examples/data-export/README.md) is a fictional company with interviews, tickets and metrics already in place. Open that folder in Claude Code and run the commands in its "Try it yourself" section, then compare your output with ours.
+The [data-export example](../examples/data-export/README.md) is a fictional company with interviews, tickets and metrics already in place. Open that folder in Claude Code, run the commands in its "Try it yourself" section, and compare your output with ours.
 
 ## If something goes wrong
-- **"Unknown command"**: check the install with `/plugin` and make sure the plugin is enabled. Commands are namespaced: `/product-harness:ph-start`, not `/ph-start`.
-- **It wrote files in the wrong place**: the harness writes to `product/` in the folder Claude Code was opened in. Reopen Claude Code in your project folder.
-- **It asks for things you already gave it**: check the files are inside `product/<initiative>/evidence/` and listed in `evidence/index.md`.
+- **"Unknown command"**: check the install with `/plugin` and make sure the plugin is enabled. Commands are namespaced: `/product-harness:ph-setup`, not `/ph-setup`.
+- **Files appear in the wrong place**: the harness writes to `product/` in the folder your AI tool was opened in. Reopen it in your product's folder.
+- **It can't read your Drive or repo**: connect Google Drive in your tool's settings, or clone the repo locally, then re-run `/product-harness:ph-setup` to re-check.
+- **It asks for things you already gave it**: check the files are inside `product/` and listed in `product/product.md` or the initiative's `evidence/index.md`.
