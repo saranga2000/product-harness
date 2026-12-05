@@ -8,7 +8,7 @@ argument-hint: "<product name or one-line description>"
 
 Capture, **once per product**, everything later stages would otherwise ask again: what the product is, where its code and documents live, and the house rules. Done in chat, in one or two rounds of questions.
 
-Read first: [shared conventions](../../shared/conventions.md) (§1 folder, §9 connectors) and [CONNECTORS.md](../../CONNECTORS.md).
+Read first: [shared conventions](../../shared/conventions.md) (§1 folder, §10 connectors) and [CONNECTORS.md](../../CONNECTORS.md).
 
 ## Workflow
 

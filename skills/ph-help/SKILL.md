@@ -21,7 +21,7 @@ Read only front matter and summaries:
 If there's no `product/` folder here, check whether the user opened their AI tool in the wrong folder (look for `product/product.md` one level down or ask where their product folder is) before suggesting ph-setup-product.
 
 ### 2. Sort what you found
-- **Act now:** safety, privacy, legal or data-loss risks the baseline or insights found, especially anything affecting real users today (e.g. a safety rule switched off, a deletion promise not kept, personal data in a public repo). These are **not initiatives**: recommend handling them directly first (a code fix, a setting, a doc correction), in a sentence each.
+- **Act now:** safety, privacy, legal or data-loss risks the baseline or insights found, especially anything affecting real users today (e.g. a safety rule switched off, a deletion promise not kept, personal data in a public repo). These are **not initiatives**: recommend handling them first, in a sentence each, as **issues for whoever builds the product** (written by `ph-raise-issues`: what's wrong, evidence, how to check it's fixed), not as fixes the Product Harness makes itself.
 - **Waiting on the user:** decisions pending, tests planned but not run.
 - **Candidate initiatives:** from baseline open questions, conflicts, unbuilt parts of the stated vision, and the user's goals in `product.md`. Phrase each as a problem or question, not a feature.
 - **Gaps:** stages skipped (e.g. built without hypotheses), missing evidence (no outside users ever asked).
@@ -67,7 +67,11 @@ When the user agrees, continue straight into that skill's workflow in the same c
 | `ph-discover-problems` | Evidence → real problems, conflicts, gaps | After adding evidence |
 | `ph-generate-hypotheses` | Testable bets, riskiest first, kill criteria | After discover |
 | `ph-validate-hypotheses` | Data checks, research kits, MVP spec; then score results | After hypothesize, and when results come back |
-| `ph-write-prd`, `ph-review-prd`, `ph-handoff-to-developers`, `ph-export-documents`, `ph-run-all-stages` | PRD, reviews, coding-agent spec, export, run all stages | Coming in v1 |
+| `ph-write-prd` | PRD (lean or full) from validated bets; also revises it after review | After validate says Proceed |
+| `ph-review-prd` | Evidence check, checklist, critiques from each function; you decide | After the PRD |
+| `ph-raise-issues` | Write problems up as issues for the builder (tracker or `product/issues.md`); never fixes them itself | Act-now items, baseline gaps, bugs found along the way |
+| `ph-verify-fixes` | Check raised issues are really fixed, against their "fixed when" checks | When the builder says it's done |
+| `ph-handoff-to-developers`, `ph-export-documents`, `ph-run-all-stages` | Coding-agent spec, export, run all stages | Coming in v1 |
 
 In Claude Code, prefix with the plugin name: `/product-harness:ph-start-initiative`. Plain requests work too ("help me decide what to test first").
 
@@ -75,5 +79,6 @@ In Claude Code, prefix with the plugin name: `/product-harness:ph-start-initiati
 - Look before asking; never ask what the files already answer.
 - One question at a time; one recommendation, one alternative.
 - Act-now risks come first and are never parked inside an initiative.
+- The Product Harness never edits the product's code, settings or data, even when the fix looks like one line and the user is also the developer. It writes the issue; the user's coding tool fixes it; `ph-verify-fixes` checks it.
 - Don't make the product decision for the user; recommend and let them choose.
 - Keep the reply short enough to read in under a minute.

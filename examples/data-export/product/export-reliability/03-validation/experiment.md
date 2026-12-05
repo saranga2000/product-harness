@@ -1,6 +1,6 @@
 # T4: Background export, staged rollout (H3, guardrail H7)
 
-- **Tests:** H3: background exports lift large-export success from ~32% to ≥95%; H7 guardrail: personal-data exports per account don't rise more than 10%
+- **Tests:** H3: background exports lift large-export success from ~51% to ≥95% (baseline corrected from 32%, see results.md); H7 guardrail: personal-data exports per account don't rise more than 10%
 - **Runs only if** T1–T3 choose H3 over H4, and after the `export_completed` event is live with 4 weeks of baseline (data-checks.md)
 - **Report back:** the dashboard below, exported weekly → EXP-02
 

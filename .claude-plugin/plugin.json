@@ -1,6 +1,6 @@
 {
   "name": "product-harness",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A harness for product decisions: turn raw evidence into tested hypotheses, reviewed PRDs and coding-agent-ready specs. Evidence-traced, playbook-driven, human-decided.",
   "author": {
     "name": "Product Harness Contributors"

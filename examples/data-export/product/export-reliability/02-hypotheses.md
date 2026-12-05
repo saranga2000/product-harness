@@ -1,10 +1,10 @@
 ---
 initiative: export-reliability
 stage: hypothesize
-version: 1
+version: 2
 status: draft
 playbook: scaling-feature
-inputs: [01-insights.md, decisions.md]
+inputs: [01-insights.md, decisions.md, 03-validation/results.md]
 updated: 2026-12-05
 ---
 
@@ -22,16 +22,33 @@ We are betting that fixing large exports matters to a meaningful share of revenu
 |---|---|---|---|---|---|
 | H1 | Problem size | Accounts hitting large-export failures hold ≥15% of enterprise + mid-market ARR | P1 [MET-01, MET-02, DOC-01] | Low: units conflict (C1), no account-level data | Priority is wrong in either direction |
 | H2 | Value | Export reliability is a stated reason in ≥3 at-risk renewals in the next two quarters | P1, P2 [INT-03, DOC-01] | Low: one confirmed renewal; "6 of 10 calls" is second-hand | Business case shrinks to one account |
-| H3 | Solution A | Background exports (job runs on the server, user gets a link when done) lift large-export success from ~32% to ≥95% | P1 [MET-01, MET-02], CMP-01 | Medium: failures stop at the 60 s cutoff, but that cause is an **Assumption** | Engineering effort wasted; failures persist |
+| H3 | Solution A | Background exports (job runs on the server, user gets a link when done) lift large-export success from ~51% to ≥95% | P1 [MET-01, MET-02], CMP-01 | Medium: failures stop at the 60 s cutoff, but that cause is an **Assumption** | Engineering effort wasted; failures persist |
 | H4 | Solution B | Streaming exports capped at 100k rows (no background job) fix most failures at a fraction of H3's cost: 1,353 of 1,600 large-export failures (85%) are at or under 100k rows | P1 [MET-01], CMP-01 | Medium: the count is solid [MET-01]; whether the >100k exporters are the high-value accounts is unknown | We under-build and the largest customers stay broken |
 | H5 | Solution (governance) | Export permission by role, PII masking and an audit log are required by every regulated account and unblock the $210k renewal | P2 [INT-03, TKT-02#T-4112, #T-4181] | Medium for the one account; Low for breadth (G4) | Renewal lost; or we build compliance features few need |
 | H6 | Value (paid add-on) | ≥10% of mid-market and enterprise accounts shown a "Schedule export" option try to use it, and ≥3 agree to pay | P3 [INT-02, TKT-02#T-4150] | Low: two accounts | Scheduled exports built as a free feature, or not needed |
 | H7 | Guardrail | Making bulk export easier increases exports of unmasked personal data unless H5 ships alongside | P2 + persona conflict in 01-insights | Medium: follows from the conflicting needs; untested | A fix to P1 creates a compliance incident |
 
 ### Expected impact and what might get worse (solution hypotheses)
-- **H3:** large-export success 32% → 95–99%; ~400 failed exports a week → under 40 [MET-01]. **Might get worse:** storage cost for finished files; volume of personal data leaving the product (H7); "my link expired" support tickets.
+- **H3:** large-export success 51% → 95–99% (v1 said 32%: corrected, see results.md); ~400 failed exports a week → under 40 [MET-01]. **Might get worse:** storage cost for finished files; volume of personal data leaving the product (H7); "my link expired" support tickets.
 - **H4:** fixes exports up to 100k rows: 93% of large attempts and 85% of failures [MET-01]. **Might get worse:** customers above 100k rows (likely the largest accounts) are told "no"; browser memory crashes on 75k-row downloads persist [INT-02].
 - **H5:** unblocks one $210k renewal [INT-03]; possibly two more enterprise accounts that mask data by hand, ~$300k combined [INT-01, TKT-02#T-4157]. **Might get worse:** analysts in governed accounts get more friction (P1 persona); support load for permission questions.
+
+## Status after validation (v2)
+Results from T1, T2, T3 and T5 are scored in [03-validation/results.md](03-validation/results.md). Criteria were not changed.
+
+| ID | Verdict | Evidence | Confidence now |
+|---|---|---|---|
+| H1 | ✅ Confirmed: failing accounts hold 34% of Ent + MM ARR ($2,035k of $5,970k) | [MET-03#t1] | High |
+| H2 | ⚪ Inconclusive: 2 renewals cite exports (bar 3) | [DOC-05, INT-05] | Low |
+| H3 | ✅ Chosen over H4: cause confirmed; size of effect untested until T4 | [DOC-04, MET-03#t3] | Medium |
+| H4 | ❌ Not enough alone: leaves 7 accounts / $947k broken; possible stopgap | [MET-03#t3, DOC-04] | — |
+| H5 | ✅ Confirmed: requirements signed off; 9 regulated accounts | [DOC-02, DOC-03, MET-03#g4] | High |
+| H6 | ⏳ Not tested (T6 now unblocked) | weak support [DOC-05] | Low |
+| H7 | ⏳ Not tested; 31% of large exports carry personal-data columns | [MET-03#g4] | Medium |
+
+**Riskiest now:** H3's effect size and H7 (both tested by T4 as a staged rollout), then H2 (revenue at risk vs touched).
+
+**Correction:** v1 gave today's large-export success as ~32%. MET-01 shows 51% (1,748 of 3,416); 32.9% was the 10k–50k timeout rate.
 
 ## Riskiest assumption
 **H1 (problem size)**, because it is the most unsure (two sources disagree by more than 2×, and neither counts accounts) and being wrong flips the priority of the whole initiative. Runner-up: **H5**, because a fixed Q3 deadline makes being wrong expensive, but the problem itself is confirmed by the customer directly.

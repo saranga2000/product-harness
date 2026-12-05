@@ -11,6 +11,7 @@ product/product.md      # ph-setup-product: the product, where its code/docs/dat
 product/sources/        # optional copies of docs and screenshots the user chose to bring in
 product/changelog.md    # product-level changes (setup, baseline refreshes)
 product/baseline.md     # ph-baseline-product: what the existing product is today; one per product, cited by every initiative
+product/issues.md       # ph-raise-issues / ph-verify-fixes: problems written up for the builder, and whether they're fixed
 product/<initiative-slug>/
   profile.md            # written by ph-start-initiative: who, what, which playbook
   evidence/
@@ -138,6 +139,10 @@ Artifacts get forwarded to engineers, executives and new team members, so **writ
 - Name the two places consistently: **the Product Harness** (the installed skills) and **the product folder** (`product/` in the user's project, where all artifacts go). Never call the product folder "the harness folder".
 - Keep artifacts as short as the playbook allows. Depth is set by the playbook, not by how much there is to say.
 
-## 9. Connectors
+## 9. The Product Harness doesn't build
+
+No Product Harness skill edits the product's code, settings, data or docs, even when the fix is one line and the user is also the developer. Problems go to the builder as issues (ph-raise-issues) or a spec (ph-handoff-to-developers); the user's coding tool makes the change; ph-verify-fixes checks the result.
+
+## 10. Connectors
 
 Skills refer to tools by category, written as `~~category` (e.g. `~~product analytics`), not by product name. See [CONNECTORS.md](../CONNECTORS.md). If a category isn't connected, ask the user to paste or upload the data instead. The workflow is the same either way.
