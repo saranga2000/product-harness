@@ -3,8 +3,8 @@
 > **The product management equivalent of a coding harness — turning raw customer and market signals into validated strategy, executive alignment, and developer-ready specs.**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-brightgreen.svg)](https://www.python.org/)
-[![Powered by Google GenAI](https://img.shields.io/badge/GenAI-Google%20Gemini-orange.svg)](https://ai.google.dev/)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](docs/QUICKSTART.md)
+[![ChatGPT and Gemini: coming](https://img.shields.io/badge/ChatGPT%20%7C%20Gemini-coming%20in%20v1.1-lightgrey.svg)](ROADMAP.md)
 
 **New here?** Start with the [quickstart](docs/QUICKSTART.md), or see the [user journey](docs/USER-JOURNEY.md): what you type, what you get, and where the files go.
 
@@ -67,6 +67,7 @@ In **Claude Code** (terminal or VS Code), install once:
 Then open **your own product's folder** and start:
 
 ```
+/product-harness:ph-baseline          # existing product? understand it first
 /product-harness:ph-start <your idea or problem in one line>
 /product-harness:ph-discover
 /product-harness:ph-hypothesize

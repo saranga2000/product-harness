@@ -7,6 +7,7 @@ Every Product Harness skill follows these rules. They make the stages work as on
 All work for one initiative lives in one folder, by default `product/<initiative-slug>/` in the user's working directory:
 
 ```
+product/baseline.md     # ph-baseline: what the existing product is today; one per product, cited by every initiative
 product/<initiative-slug>/
   profile.md            # written by ph-start: who, what, which playbook
   evidence/
@@ -44,6 +45,9 @@ Every piece of evidence gets a stable ID, recorded in `evidence/index.md`:
 | `DOC` | Internal documents | strategy docs, past PRDs, postmortems, exec emails |
 | `EXP` | Experiments & tests | A/B results, MVP/prototype results, dogfood data |
 | `USR` | Stated by the user in conversation | facts the PM tells the harness directly |
+| `COD` | Code repository | README, source files, tests, commit history, issue tracker of the product's repo |
+| `SCR` | Screens | screenshots, mockups, design exports, notes from looking at the live product |
+| `BAS` | The product baseline | sections of `product/baseline.md`, cited as `[BAS#features]` |
 
 Format of `evidence/index.md`:
 

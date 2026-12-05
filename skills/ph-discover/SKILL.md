@@ -15,6 +15,7 @@ Read first: [shared conventions](../../shared/conventions.md). Then read the ini
 ### 1. Load the initiative
 - Find `product/<slug>/` (ask if there are several). If none exists, run the ph-start workflow first (briefly).
 - Read `profile.md`, the playbook, and `evidence/index.md`.
+- If `product/baseline.md` exists, use it for what the product does today and cite it (`[BAS#section]`) rather than re-reading the code and docs it covers.
 - If `01-insights.md` already exists, this is a **revision**: read it, work out what's new in the evidence since its `updated` date, and update rather than rewrite.
 
 ### 2. Gather evidence

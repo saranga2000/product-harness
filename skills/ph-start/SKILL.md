@@ -10,6 +10,8 @@ Set up an initiative so every later stage knows **what kind of work this is** an
 
 Read first: [shared conventions](../../shared/conventions.md) (folder layout, evidence IDs, front matter) and the [playbook catalog](../../playbooks/README.md).
 
+**Existing product?** If `product/baseline.md` exists, read it and register it in the new initiative's `evidence/index.md` as `BAS` (source `../baseline.md`). If the product already exists but has no baseline, offer to run ph-baseline first (recommended when the user is new to the product); continue without it if they decline.
+
 ## Workflow
 
 ### 1. Understand the idea in one exchange

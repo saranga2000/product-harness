@@ -16,6 +16,7 @@ Ready to try it? Follow the [quickstart](QUICKSTART.md).
 | Step | You type | You see in chat | Files written (in **your** project) |
 |---|---|---|---|
 | Install | `/plugin marketplace add saranga2000/product-harness` then `/plugin install product-harness@product-harness` | The `ph-*` skills become available | Nothing in your project |
+| Baseline (existing products) | `/ph-baseline` and point it at the repo, PRDs, slides, screenshots or live URL | What the product does today, the 3 most surprising findings, open questions | `product/baseline.md` |
 | Start | `/ph-start <idea in one line>` | A one-sentence restatement of the *problem*, then about 5 questions (who is it for, how early is it, how reversible) and the playbook it picked | `product/<slug>/profile.md`, `evidence/index.md`, `decisions.md`, `changelog.md` |
 | Add evidence | Paste notes, attach files, or say "pull the export tickets from Zendesk" | Each source gets an ID (`INT-01`, `TKT-03`, `MET-02`...) | `product/<slug>/evidence/` |
 | Discover | `/ph-discover` | Top 3 problems with confidence levels, conflicts between sources, a ✅/⚠️/❌ checklist, then a question: Proceed / Revise / Kill / Park? | `01-insights.md` |

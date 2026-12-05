@@ -31,9 +31,19 @@ git -C product-harness checkout <branch>        # optional
 
 After pulling new changes, run `/plugin marketplace update product-harness` to pick them up.
 
-## Step 1: Open your project and start an initiative
+## Step 1 (existing products): Build a baseline
 
-Open **your product's folder** (not the harness folder) in Claude Code, then type:
+If the product already exists (you've joined a team, inherited it, or built it yourself), open **your product's folder** in Claude Code and run:
+
+```
+/product-harness:ph-baseline
+```
+
+Point it at what you have: the code (this folder, or a repo URL on GitHub, GitLab, Bitbucket or any git host), PRDs, docs and slides, screenshots or mockups, a live URL. It writes `product/baseline.md`: what the product does today, for whom, what data it handles, what can be measured, and where the docs and the code disagree. Every initiative after this cites it. Brand-new idea? Skip this step.
+
+## Step 2: Start an initiative
+
+Open **your product's folder** (not the harness folder) in Claude Code, if you haven't already, then type:
 
 ```
 /product-harness:ph-start Parents can't keep track of homework across school and tutoring
@@ -41,7 +51,7 @@ Open **your product's folder** (not the harness folder) in Claude Code, then typ
 
 Describe the idea or problem in one line. The harness restates it as a problem, asks about five short questions (who it's for, how early it is, how easy it is to undo), and picks a playbook. It creates `product/<initiative>/` in your folder.
 
-## Step 2: Add evidence
+## Step 3: Add evidence
 
 Any of these works:
 - paste notes straight into the chat
@@ -50,7 +60,7 @@ Any of these works:
 
 Each source gets an ID (`INT-01` for an interview, `TKT-01` for tickets, `MET-01` for metrics) so every later claim can point back to it.
 
-## Step 3: Run the stages, one at a time
+## Step 4: Run the stages, one at a time
 
 ```
 /product-harness:ph-discover       → 01-insights.md
@@ -62,11 +72,11 @@ After each one, read the file it wrote. When the harness stops and asks **Procee
 
 You don't have to finish in one sitting. Everything is saved in files, so you can close the session and come back next week; the harness picks up from what's in the folder. You can also just say what you want ("let's work out what to test first") instead of typing the command.
 
-## Step 4: Run the tests, then report back
+## Step 5: Run the tests, then report back
 
 `ph-validate` gives you ready-to-use kits: an interview guide with the message to send, a fake-door page, data queries, an MVP spec for a coding agent. Do the tests, then paste or attach the results and run `/product-harness:ph-validate` again. It scores them against the criteria you agreed **before** testing and asks for the next decision.
 
-## Step 5: Decide what to keep in git
+## Step 6: Decide what to keep in git
 
 ![Two places, never mixed](images/where-files-go.svg)
 
