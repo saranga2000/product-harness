@@ -1,10 +1,10 @@
 ---
-name: ph-upgrade
+name: ph-upgrade-product-harness
 description: Update Product Harness itself to the latest version, which also brings in any new ph-* skills, and fix common install problems (installed for one project only, skills not showing up). Use when someone says "update product harness", "upgrade the harness", "get the new skills", "a ph- command isn't available", "the skill wasn't available in this session", or ph-help reports a newer version.
 argument-hint: ""
 ---
 
-# ph-upgrade: Update the harness
+# ph-upgrade-product-harness: Update the harness
 
 Updating the plugin updates **every** ph-* skill and adds new ones; there is nothing to install skill by skill. Your `product/` folders are never touched.
 

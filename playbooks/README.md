@@ -1,6 +1,6 @@
 # Playbooks
 
-A playbook is a preset way of working. It sets **which stages run, how much evidence is enough, which gates apply, which documents get produced, and who reviews**. `ph-start` picks one from the initiative profile; every later stage reads `playbook:` from `profile.md` and follows it.
+A playbook is a preset way of working. It sets **which stages run, how much evidence is enough, which gates apply, which documents get produced, and who reviews**. `ph-start-initiative` picks one from the initiative profile; every later stage reads `playbook:` from `profile.md` and follows it.
 
 Users can override any setting in `profile.md` (e.g. "add a strategy doc", "skip validation, we already ran the test").
 
@@ -16,7 +16,7 @@ Users can override any setting in `profile.md` (e.g. "add a strategy doc", "skip
 
 ## Choosing a playbook
 
-`ph-start` maps the profile to a playbook:
+`ph-start-initiative` maps the profile to a playbook:
 
 | Profile | Suggested playbook |
 |---|---|

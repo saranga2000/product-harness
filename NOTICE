@@ -11,4 +11,4 @@ Each such portion is attributed below with its source and license.
   Copyright Anthropic, licensed under the Apache License 2.0.
   Adapted: the tool-agnostic "~~category" connector placeholder convention (CONNECTORS.md),
   and ideas for confidence levels and triangulation in research synthesis
-  (shared/conventions.md, skills/ph-discover). Text was rewritten, not copied.
+  (shared/conventions.md, skills/ph-discover-problems). Text was rewritten, not copied.

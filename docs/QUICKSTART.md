@@ -22,7 +22,7 @@ When asked where to install, choose **for you (user scope)**, so the skills work
 
 **Lost at any point?** Type `/product-harness:ph-help`. It looks at where things stand, asks what's on your mind and suggests the next step.
 
-**Updates:** type `/product-harness:ph-upgrade` (or run `claude plugin marketplace update product-harness` then `claude plugin update product-harness@product-harness`), then restart Claude Code. New skills arrive with the update.
+**Updates:** type `/product-harness:ph-upgrade-product-harness` (or run `claude plugin marketplace update product-harness` then `claude plugin update product-harness@product-harness`), then restart Claude Code. New skills arrive with the update.
 
 <details><summary>Installing from a local copy (unreleased versions, or working on the harness itself)</summary>
 
@@ -41,7 +41,7 @@ then in Claude Code:
 Open Claude Code **in your product's folder** (not the harness folder) and type:
 
 ```
-/product-harness:ph-setup
+/product-harness:ph-setup-product
 ```
 
 Answer its questions in the chat. Its guesses are pre-filled, so mostly you just confirm:
@@ -55,7 +55,7 @@ You get `product/product.md` and a check that each source can be reached.
 ## 3. Existing product? Build a baseline
 
 ```
-/product-harness:ph-baseline
+/product-harness:ph-baseline-product
 ```
 
 It reads the code, docs, slides and screens from setup and writes `product/baseline.md`: what the product does today, for whom, what data it handles, what can be measured, and where the docs and the code disagree. Read its "surprising findings" first, and fix any **act-now** items it lists (safety, privacy, data loss) directly. Not sure which initiative to pick next? Run `/product-harness:ph-help`. New idea? Skip this step.
@@ -63,7 +63,7 @@ It reads the code, docs, slides and screens from setup and writes `product/basel
 ## 4. Start an initiative and add evidence
 
 ```
-/product-harness:ph-start Parents can't keep track of homework across school and tutoring
+/product-harness:ph-start-initiative Parents can't keep track of homework across school and tutoring
 ```
 
 Describe the problem or idea in one line. It restates it as a problem, asks a few questions about this piece of work (how reversible, any deadline), picks a playbook and creates `product/<initiative>/`.
@@ -73,23 +73,23 @@ Then add evidence: paste notes into the chat, drop files into `product/<initiati
 ## 5. Work through the stages
 
 ```
-/product-harness:ph-discover       → 01-insights.md
-/product-harness:ph-hypothesize    → 02-hypotheses.md
-/product-harness:ph-validate       → 03-validation/
+/product-harness:ph-discover-problems       → 01-insights.md
+/product-harness:ph-write-hypotheses    → 02-hypotheses.md
+/product-harness:ph-validate-hypotheses       → 03-validation/
 ```
 
 Read each file it writes. When it asks **Proceed / Revise / Kill / Park**, that's your call; your answer goes in `decisions.md`. You don't have to finish in one sitting: everything is in files, so you can come back next week. You can also just say what you want ("what should we test first?") instead of typing commands.
 
 ## 6. Run the tests, then report back
 
-`ph-validate` gives you ready-to-use kits: an interview guide with the message to send, a fake-door page, data queries, an MVP spec for a coding agent. Do the tests, paste or attach the results, and run `/product-harness:ph-validate` again. It scores them against the criteria agreed **before** testing and asks for the next decision.
+`ph-validate-hypotheses` gives you ready-to-use kits: an interview guide with the message to send, a fake-door page, data queries, an MVP spec for a coding agent. Do the tests, paste or attach the results, and run `/product-harness:ph-validate-hypotheses` again. It scores them against the criteria agreed **before** testing and asks for the next decision.
 
 ## 7. Then (coming in v1): define, build, learn
 
-- `/ph-define` and `/ph-review`: PRD and critiques; you approve
-- `/ph-handoff`: a spec for the coding tool you or your developers use
-- after launch: add feedback and new metrics, run `/ph-discover` again, and the next round begins
-- anytime: `/ph-run` ("what's next?"), `/ph-export` (Word, PowerPoint, Google Docs)
+- `/ph-write-prd` and `/ph-review-prd`: PRD and critiques; you approve
+- `/ph-handoff-to-developers`: a spec for the coding tool you or your developers use
+- after launch: add feedback and new metrics, run `/ph-discover-problems` again, and the next round begins
+- anytime: `/ph-run-all-stages` ("what's next?"), `/ph-export-documents` (Word, PowerPoint, Google Docs)
 
 ## Where your files go
 
@@ -102,7 +102,7 @@ Read each file it writes. When it asks **Proceed / Revise / Kill / Park**, that'
 The [data-export example](../examples/data-export/README.md) is a fictional company with interviews, tickets and metrics already in place. Open that folder in Claude Code, run the commands in its "Try it yourself" section, and compare your output with ours.
 
 ## If something goes wrong
-- **"Unknown command" or "the skill wasn't available in this session"**: the plugin was probably installed for one project only, or installed after the session started. Install it for you (user scope, see step 1) and restart Claude Code. `/plugin` shows what's installed and where. Commands are namespaced: `/product-harness:ph-setup`, not `/ph-setup`.
+- **"Unknown command" or "the skill wasn't available in this session"**: the plugin was probably installed for one project only, or installed after the session started. Install it for you (user scope, see step 1) and restart Claude Code. `/plugin` shows what's installed and where. Commands are namespaced: `/product-harness:ph-setup-product`, not `/ph-setup-product`.
 - **Files appear in the wrong place**: the harness writes to `product/` in the folder your AI tool was opened in. Reopen it in your product's folder.
-- **It can't read your Drive or repo**: connect Google Drive in your tool's settings, or clone the repo locally, then re-run `/product-harness:ph-setup` to re-check.
+- **It can't read your Drive or repo**: connect Google Drive in your tool's settings, or clone the repo locally, then re-run `/product-harness:ph-setup-product` to re-check.
 - **It asks for things you already gave it**: check the files are inside `product/` and listed in `product/product.md` or the initiative's `evidence/index.md`.

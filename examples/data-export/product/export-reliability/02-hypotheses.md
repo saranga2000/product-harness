@@ -59,7 +59,7 @@ H3 vs H4 is a real trade-off, not a formality: H4 is much cheaper and covers 93%
 - ✅ Each hypothesis states expected impact (with a range) and what might get worse: done for solution hypotheses H3–H5; H7 is the guardrail
 - ✅ Each has a test and a decision rule set before the test (T1–T6, success and kill criteria above)
 
-Hypothesize is not a decision point in the scaling-feature playbook; next step is `ph-validate`.
+Hypothesize is not a decision point in the scaling-feature playbook; next step is `ph-validate-hypotheses`.
 
 ## Terms used
 | Term | Meaning |

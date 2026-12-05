@@ -11,21 +11,21 @@ PHASES = [
         ("0", "Install in your AI tool", "Claude Code, Cowork, VS Code…", ["/plugin marketplace add …", "/plugin install product-harness"], "dark", "nothing in your project yet", "the ph-* skills appear in your tool", None, False),
     ]),
     ("SET UP YOUR PRODUCT · once per product, in chat", [
-        ("1", "Set up the product", "new or existing, where code lives", ["/ph-setup"], "dark", "product/product.md", "product folder created, sources listed", None, False),
-        ("2", "Baseline", "existing products: understand it first", ["/ph-baseline"], "dark", "product/baseline.md", "what it does today; docs vs code gaps", None, False),
+        ("1", "Set up the product", "new or existing, where code lives", ["/ph-setup-product"], "dark", "product/product.md", "product folder created, sources listed", None, False),
+        ("2", "Baseline", "existing products: understand it first", ["/ph-baseline-product"], "dark", "product/baseline.md", "what it does today; docs vs code gaps", None, False),
     ]),
     ("DECIDE WHAT TO BUILD · per initiative", [
-        ("3", "Start an initiative", "add notes, tickets, metrics, docs", ['/ph-start "my idea"'], "dark", "product/<initiative>/", "profile.md, evidence/ with source IDs", None, False),
-        ("4", "Discover", "what the evidence really says", ["/ph-discover"], "dark", "01-insights.md", "real problems, confidence, conflicts, gaps", ["Proceed / Revise", "Kill / Park"], False),
-        ("5", "Hypothesize", "what we're betting on", ["/ph-hypothesize"], "dark", "02-hypotheses.md", "testable bets, riskiest first", ["Which bet to", "test first"], False),
-        ("6", "Validate", "you run the tests, then report back", ["/ph-validate"], "dark", "03-validation/", "interview guide, fake door, results", ["Proceed / Pivot", "Kill"], False),
-        ("7", "Define and review", "PRD, critiques from each function", ["/ph-define", "/ph-review"], "dashed", "05-prd.md  06-reviews/", "every requirement traced to evidence", ["Approve", "the PRD"], True),
+        ("3", "Start an initiative", "add notes, tickets, metrics, docs", ['/ph-start-initiative', '"my idea or problem"'], "dark", "product/<initiative>/", "profile.md, evidence/ with source IDs", None, False),
+        ("4", "Discover", "what the evidence really says", ["/ph-discover-problems"], "dark", "01-insights.md", "real problems, confidence, conflicts, gaps", ["Proceed / Revise", "Kill / Park"], False),
+        ("5", "Hypothesize", "what we're betting on", ["/ph-write-hypotheses"], "dark", "02-hypotheses.md", "testable bets, riskiest first", ["Which bet to", "test first"], False),
+        ("6", "Validate", "you run the tests, then report back", ["/ph-validate-hypotheses"], "dark", "03-validation/", "interview guide, fake door, results", ["Proceed / Pivot", "Kill"], False),
+        ("7", "Define and review", "PRD, critiques from each function", ["/ph-write-prd", "/ph-review-prd"], "dashed", "05-prd.md  06-reviews/", "every requirement traced to evidence", ["Approve", "the PRD"], True),
     ]),
     ("BUILD · you or your developers, in any coding tool", [
-        ("8", "Hand off and build", "Claude Code, Codex, Copilot, Cursor…", ["/ph-handoff"], "dashed", "08-spec/", "spec, acceptance tests, task list", None, True),
+        ("8", "Hand off and build", "Claude Code, Codex, Copilot, Cursor…", ["/ph-handoff-to-developers"], "dashed", "08-spec/", "spec, acceptance tests, task list", None, True),
     ]),
     ("LAUNCH AND LEARN · repeat", [
-        ("9", "Ship, then feed back", "user feedback, updated metrics", ['"here is last month\'s data"', "/ph-discover"], "light", "01-insights.md (v2)", "what changed; next iteration starts", ["Next", "iteration"], False),
+        ("9", "Ship, then feed back", "user feedback, updated metrics", ['"here is last month\'s data"', "/ph-discover-problems"], "light", "01-insights.md (v2)", "what changed; next iteration starts", ["Next", "iteration"], False),
     ]),
 ]
 
@@ -91,7 +91,7 @@ head = [
 cols = [(96, "STEP"), (318, "YOU TYPE"), (566, "YOU GET (IN YOUR PROJECT)"), (806, "YOU DECIDE")]
 head += [text(x, 110, t, 11.5, "#64748b", 700) for x, t in cols]
 foot = [f'<rect x="40" y="{H-52}" width="880" height="34" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>',
-        text(480, H - 30, "Anytime: /ph-help \"what should I do next?\" · /ph-upgrade to get new skills · coming: /ph-run, /ph-export", 12.5, "#334155", anchor="middle")]
+        text(480, H - 30, "Anytime: /ph-help (what next?) · /ph-upgrade-product-harness (new skills) · coming: /ph-run-all-stages, /ph-export-documents", 12.5, "#334155", anchor="middle")]
 
 svg = "\n".join(head + lines + body + foot + ["</svg>"]) + "\n"
 Path(__file__).with_name("user-journey.svg").write_text(svg)

@@ -27,7 +27,7 @@
 <text x="96" y="310" font-size="15" fill="#0f172a" font-weight="700">Set up the product</text>
 <text x="96" y="329" font-size="11.5" fill="#64748b">new or existing, where code lives</text>
 <rect x="318" y="288" width="230" height="52" rx="8" fill="#0f172a" stroke="none"/>
-<text x="330" y="319" font-size="12.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-setup</text>
+<text x="330" y="319" font-size="12.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-setup-product</text>
 <text x="566" y="310" font-size="12.5" fill="#0f766e" font-family="SFMono-Regular, Menlo, Consolas, monospace">product/product.md</text>
 <text x="566" y="329" font-size="11.5" fill="#64748b">product folder created, sources listed</text>
 <circle cx="60" cy="392" r="17" fill="#0f766e"/>
@@ -35,7 +35,7 @@
 <text x="96" y="388" font-size="15" fill="#0f172a" font-weight="700">Baseline</text>
 <text x="96" y="407" font-size="11.5" fill="#64748b">existing products: understand it first</text>
 <rect x="318" y="366" width="230" height="52" rx="8" fill="#0f172a" stroke="none"/>
-<text x="330" y="397" font-size="12.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-baseline</text>
+<text x="330" y="397" font-size="12.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-baseline-product</text>
 <text x="566" y="388" font-size="12.5" fill="#0f766e" font-family="SFMono-Regular, Menlo, Consolas, monospace">product/baseline.md</text>
 <text x="566" y="407" font-size="11.5" fill="#64748b">what it does today; docs vs code gaps</text>
 <rect x="40" y="438" width="880" height="24" rx="6" fill="#f0fdfa"/>
@@ -45,7 +45,8 @@
 <text x="96" y="500" font-size="15" fill="#0f172a" font-weight="700">Start an initiative</text>
 <text x="96" y="519" font-size="11.5" fill="#64748b">add notes, tickets, metrics, docs</text>
 <rect x="318" y="478" width="230" height="52" rx="8" fill="#0f172a" stroke="none"/>
-<text x="330" y="509" font-size="12.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-start "my idea"</text>
+<text x="330" y="500" font-size="11.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-start-initiative</text>
+<text x="330" y="519" font-size="11.5" fill="#e2e8f0">"my idea or problem"</text>
 <text x="566" y="500" font-size="12.5" fill="#0f766e" font-family="SFMono-Regular, Menlo, Consolas, monospace">product/&lt;initiative&gt;/</text>
 <text x="566" y="519" font-size="11.5" fill="#64748b">profile.md, evidence/ with source IDs</text>
 <circle cx="60" cy="582" r="17" fill="#0f766e"/>
@@ -53,7 +54,7 @@
 <text x="96" y="578" font-size="15" fill="#0f172a" font-weight="700">Discover</text>
 <text x="96" y="597" font-size="11.5" fill="#64748b">what the evidence really says</text>
 <rect x="318" y="556" width="230" height="52" rx="8" fill="#0f172a" stroke="none"/>
-<text x="330" y="587" font-size="12.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-discover</text>
+<text x="330" y="587" font-size="12.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-discover-problems</text>
 <text x="566" y="578" font-size="12.5" fill="#0f766e" font-family="SFMono-Regular, Menlo, Consolas, monospace">01-insights.md</text>
 <text x="566" y="597" font-size="11.5" fill="#64748b">real problems, confidence, conflicts, gaps</text>
 <rect x="806" y="562" width="124" height="40" rx="20" fill="#fef3c7" stroke="#f59e0b"/>
@@ -64,7 +65,7 @@
 <text x="96" y="656" font-size="15" fill="#0f172a" font-weight="700">Hypothesize</text>
 <text x="96" y="675" font-size="11.5" fill="#64748b">what we're betting on</text>
 <rect x="318" y="634" width="230" height="52" rx="8" fill="#0f172a" stroke="none"/>
-<text x="330" y="665" font-size="12.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-hypothesize</text>
+<text x="330" y="665" font-size="12.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-write-hypotheses</text>
 <text x="566" y="656" font-size="12.5" fill="#0f766e" font-family="SFMono-Regular, Menlo, Consolas, monospace">02-hypotheses.md</text>
 <text x="566" y="675" font-size="11.5" fill="#64748b">testable bets, riskiest first</text>
 <rect x="806" y="640" width="124" height="40" rx="20" fill="#fef3c7" stroke="#f59e0b"/>
@@ -75,7 +76,7 @@
 <text x="96" y="734" font-size="15" fill="#0f172a" font-weight="700">Validate</text>
 <text x="96" y="753" font-size="11.5" fill="#64748b">you run the tests, then report back</text>
 <rect x="318" y="712" width="230" height="52" rx="8" fill="#0f172a" stroke="none"/>
-<text x="330" y="743" font-size="12.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-validate</text>
+<text x="330" y="743" font-size="12.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-validate-hypotheses</text>
 <text x="566" y="734" font-size="12.5" fill="#0f766e" font-family="SFMono-Regular, Menlo, Consolas, monospace">03-validation/</text>
 <text x="566" y="753" font-size="11.5" fill="#64748b">interview guide, fake door, results</text>
 <rect x="806" y="718" width="124" height="40" rx="20" fill="#fef3c7" stroke="#f59e0b"/>
@@ -86,8 +87,8 @@
 <text x="96" y="812" font-size="15" fill="#0f172a" font-weight="700">Define and review</text>
 <text x="96" y="831" font-size="11.5" fill="#b45309" font-weight="600">coming in v1</text>
 <rect x="318" y="790" width="230" height="52" rx="8" fill="#fff" stroke="#0f172a" stroke-dasharray="5 4"/>
-<text x="330" y="812" font-size="11.5" fill="#0f172a" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-define</text>
-<text x="330" y="831" font-size="11.5" fill="#0f172a" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-review</text>
+<text x="330" y="812" font-size="11.5" fill="#0f172a" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-write-prd</text>
+<text x="330" y="831" font-size="11.5" fill="#0f172a" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-review-prd</text>
 <text x="566" y="812" font-size="12.5" fill="#0f766e" font-family="SFMono-Regular, Menlo, Consolas, monospace">05-prd.md  06-reviews/</text>
 <text x="566" y="831" font-size="11.5" fill="#64748b">every requirement traced to evidence</text>
 <rect x="806" y="796" width="124" height="40" rx="20" fill="#fef3c7" stroke="#f59e0b"/>
@@ -100,7 +101,7 @@
 <text x="96" y="924" font-size="15" fill="#0f172a" font-weight="700">Hand off and build</text>
 <text x="96" y="943" font-size="11.5" fill="#b45309" font-weight="600">coming in v1</text>
 <rect x="318" y="902" width="230" height="52" rx="8" fill="#fff" stroke="#0f172a" stroke-dasharray="5 4"/>
-<text x="330" y="933" font-size="12.5" fill="#0f172a" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-handoff</text>
+<text x="330" y="933" font-size="12.5" fill="#0f172a" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-handoff-to-developers</text>
 <text x="566" y="924" font-size="12.5" fill="#0f766e" font-family="SFMono-Regular, Menlo, Consolas, monospace">08-spec/</text>
 <text x="566" y="943" font-size="11.5" fill="#64748b">spec, acceptance tests, task list</text>
 <rect x="40" y="974" width="880" height="24" rx="6" fill="#f0fdfa"/>
@@ -111,12 +112,12 @@
 <text x="96" y="1055" font-size="11.5" fill="#64748b">user feedback, updated metrics</text>
 <rect x="318" y="1014" width="230" height="52" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
 <text x="330" y="1036" font-size="11.5" fill="#334155">"here is last month's data"</text>
-<text x="330" y="1055" font-size="11.5" fill="#334155">/ph-discover</text>
+<text x="330" y="1055" font-size="11.5" fill="#334155">/ph-discover-problems</text>
 <text x="566" y="1036" font-size="12.5" fill="#0f766e" font-family="SFMono-Regular, Menlo, Consolas, monospace">01-insights.md (v2)</text>
 <text x="566" y="1055" font-size="11.5" fill="#64748b">what changed; next iteration starts</text>
 <rect x="806" y="1020" width="124" height="40" rx="20" fill="#fef3c7" stroke="#f59e0b"/>
 <text x="868" y="1036" font-size="11" fill="#92400e" font-weight="600" text-anchor="middle">Next</text>
 <text x="868" y="1051" font-size="11" fill="#92400e" font-weight="600" text-anchor="middle">iteration</text>
 <rect x="40" y="1098" width="880" height="34" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
-<text x="480" y="1120" font-size="12.5" fill="#334155" text-anchor="middle">Anytime: /ph-help "what should I do next?" · /ph-upgrade to get new skills · coming: /ph-run, /ph-export</text>
+<text x="480" y="1120" font-size="12.5" fill="#334155" text-anchor="middle">Anytime: /ph-help (what next?) · /ph-upgrade-product-harness (new skills) · coming: /ph-run-all-stages, /ph-export-documents</text>
 </svg>

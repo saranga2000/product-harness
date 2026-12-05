@@ -68,12 +68,12 @@ Then open **your own product's folder** and set it up in chat (new or existing, 
 
 ```
 /product-harness:ph-help              # anytime: "what should I do next?"
-/product-harness:ph-setup             # once per product
-/product-harness:ph-baseline          # existing product? understand it first
-/product-harness:ph-start <your idea or problem in one line>
-/product-harness:ph-discover
-/product-harness:ph-hypothesize
-/product-harness:ph-validate
+/product-harness:ph-setup-product             # once per product
+/product-harness:ph-baseline-product          # existing product? understand it first
+/product-harness:ph-start-initiative <your idea or problem in one line>
+/product-harness:ph-discover-problems
+/product-harness:ph-write-hypotheses
+/product-harness:ph-validate-hypotheses
 ```
 
 Full steps, local installs and troubleshooting: **[docs/QUICKSTART.md](docs/QUICKSTART.md)**. The whole journey, including where files go: **[docs/USER-JOURNEY.md](docs/USER-JOURNEY.md)**. The original Python baseline script now lives in [learn/module-00-baseline/](learn/module-00-baseline/README.md).

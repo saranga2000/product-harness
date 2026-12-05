@@ -1,18 +1,18 @@
 ---
-name: ph-start
+name: ph-start-initiative
 description: Start a new product initiative with Product Harness. Captures a short initiative profile (audience, product stage, type of work, org context, reversibility), picks the right playbook, and creates the initiative folder and evidence register. Use when someone wants to explore, define or build a new product, feature, fix or bet, says "new initiative", "help me figure out what to build", "I have customer notes / feedback / an idea", or before any other ph-* skill when no initiative folder exists yet.
 argument-hint: "<initiative name or one-line idea>"
 ---
 
-# ph-start: Start an initiative
+# ph-start-initiative: Start an initiative
 
 Set up an initiative so every later stage knows **what kind of work this is** and **how much rigour it needs**.
 
 Read first: [shared conventions](../../shared/conventions.md) (folder layout, evidence IDs, front matter) and the [playbook catalog](../../playbooks/README.md).
 
-**Product set up?** Read `product/product.md` (written by ph-setup) and take the audience, organisation, product stage, decision-maker and house rules from it; don't ask them again. If it's missing, ask those few product questions inside step 2 below and write a minimal `product/product.md`, or offer ph-setup if the user wants the full setup.
+**Product set up?** Read `product/product.md` (written by ph-setup-product) and take the audience, organisation, product stage, decision-maker and house rules from it; don't ask them again. If it's missing, ask those few product questions inside step 2 below and write a minimal `product/product.md`, or offer ph-setup-product if the user wants the full setup.
 
-**Existing product?** If `product/baseline.md` exists, read it and register it in the new initiative's `evidence/index.md` as `BAS` (source `../baseline.md`). If the product already exists but has no baseline, offer to run ph-baseline first (recommended when the user is new to the product); continue without it if they decline.
+**Existing product?** If `product/baseline.md` exists, read it and register it in the new initiative's `evidence/index.md` as `BAS` (source `../baseline.md`). If the product already exists but has no baseline, offer to run ph-baseline-product first (recommended when the user is new to the product); continue without it if they decline.
 
 ## Workflow
 
@@ -52,7 +52,7 @@ Create `product/<slug>/` (short kebab-case slug, ask only if the user cares) wit
 - `evidence/index.md` with the register table header (see conventions §2)
 - empty `decisions.md` and `changelog.md` with a title line
 
-If the user already shared evidence (files, pasted notes), **save it into `evidence/`** (pasted text → a markdown file; files → copied or referenced) and register each source with an ID. Don't analyse it yet; that's ph-discover's job.
+If the user already shared evidence (files, pasted notes), **save it into `evidence/`** (pasted text → a markdown file; files → copied or referenced) and register each source with an ID. Don't analyse it yet; that's ph-discover-problems's job.
 
 If `product/<slug>/` already exists, do not overwrite: show the existing profile and ask whether to update it or start a new initiative.
 
@@ -61,7 +61,7 @@ End with a short summary:
 - the problem statement
 - the playbook and the stages ahead
 - the evidence registered so far (count by type) and **what evidence would help most next** (be specific: "3–5 calls with churned enterprise accounts", "export failure rate by row count for the last 30 days")
-- next step: `ph-discover` (or `ph-run` to go stage by stage)
+- next step: `ph-discover-problems` (or `ph-run-all-stages` to go stage by stage)
 - add the initiative to the **Initiatives** table in `product/product.md`
 
 ## Rules

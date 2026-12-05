@@ -28,7 +28,7 @@ updated: <YYYY-MM-DD>
 **<playbook name>**, chosen because <one line>.
 
 Overrides:
-- <e.g. "add strategy doc", "skip ph-validate: test already run (EXP-01)", or none>
+- <e.g. "add strategy doc", "skip ph-validate-hypotheses: test already run (EXP-01)", or none>
 
 ## Stages ahead
 <list the stages this playbook runs, with the documents each produces>

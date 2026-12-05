@@ -1,6 +1,6 @@
 ---
 name: ph-help
-description: Interactive guide for Product Harness. Reads where the product and its initiatives stand, asks what's on the user's mind, and helps them choose the next step - including what to do right now, which initiative to start, and how to fill gaps in evidence and hypotheses before spending engineering time - then explains or runs the right command. Also lists the commands. Use when someone says "help", "what now", "what should I do next", "I'm not sure how to proceed", "which initiative", "how do I use this", after ph-baseline or any stage when the path isn't obvious, or seems stuck or overwhelmed.
+description: Interactive guide for Product Harness. Reads where the product and its initiatives stand, asks what's on the user's mind, and helps them choose the next step - including what to do right now, which initiative to start, and how to fill gaps in evidence and hypotheses before spending engineering time - then explains or runs the right command. Also lists the commands. Use when someone says "help", "what now", "what should I do next", "I'm not sure how to proceed", "which initiative", "how do I use this", after ph-baseline-product or any stage when the path isn't obvious, or seems stuck or overwhelmed.
 argument-hint: "[what's on your mind, optional]"
 ---
 
@@ -18,7 +18,7 @@ Read only front matter and summaries:
 - `product/baseline.md`: summary, "where docs and code disagree", open questions. Missing on an existing product → no baseline yet.
 - Each `product/<initiative>/`: latest stage file, its `status`, the last entry in `decisions.md`, and whether anything is **stale** (inputs newer than the artifact) or **waiting** (a decision not yet made, tests planned but no results).
 
-If there's no `product/` folder here, check whether the user opened their AI tool in the wrong folder (look for `product/product.md` one level down or ask where their product folder is) before suggesting ph-setup.
+If there's no `product/` folder here, check whether the user opened their AI tool in the wrong folder (look for `product/product.md` one level down or ask where their product folder is) before suggesting ph-setup-product.
 
 ### 2. Sort what you found
 - **Act now:** safety, privacy, legal or data-loss risks the baseline or insights found, especially anything affecting real users today (e.g. a safety rule switched off, a deletion promise not kept, personal data in a public repo). These are **not initiatives**: recommend handling them directly first (a code fix, a setting, a doc correction), in a sentence each.
@@ -41,15 +41,15 @@ If the user already said what's on their mind (`$ARGUMENTS`), skip the menu: ref
 ### 4. Map their answer to a path
 | They want to… | Path |
 |---|---|
-| Understand an existing product | ph-setup (if missing) → ph-baseline |
-| **Backfill** a product built without validation ("fill the holes, biggest risks first, before more engineering") | ph-start with the initiative framed as the question the product bets on (e.g. "Will parents outside our household use this?"), cite the baseline → ph-discover (baseline + any feedback as evidence) → ph-hypothesize in **backfill mode** (every built feature is an untested bet) → ph-validate (interview guide, survey, fake door: no code) |
+| Understand an existing product | ph-setup-product (if missing) → ph-baseline-product |
+| **Backfill** a product built without validation ("fill the holes, biggest risks first, before more engineering") | ph-start-initiative with the initiative framed as the question the product bets on (e.g. "Will parents outside our household use this?"), cite the baseline → ph-discover-problems (baseline + any feedback as evidence) → ph-write-hypotheses in **backfill mode** (every built feature is an untested bet) → ph-validate-hypotheses (interview guide, survey, fake door: no code) |
 | Choose between several possible initiatives | Compare the candidates in a small table: what decision each unlocks, cost of being wrong, cheapest first step. Recommend one; the user picks |
-| Explore a new idea | ph-start → ph-discover |
-| Bring back results, feedback or new metrics | ph-validate (results) or ph-discover (revision) |
-| Get a document for others | ph-define / ph-export (say if not available yet) |
+| Explore a new idea | ph-start-initiative → ph-discover-problems |
+| Bring back results, feedback or new metrics | ph-validate-hypotheses (results) or ph-discover-problems (revision) |
+| Get a document for others | ph-write-prd / ph-export-documents (say if not available yet) |
 | Learn the commands | the command list below |
 
-Recommend **one** path and say **why in one line**, tied to what you saw (e.g. "nobody outside the household has used it, so the cheapest big risk to test is demand, before more code"). Mention the main alternative. Ask before running anything: "Shall I start with `ph-start "<framed question>"`?"
+Recommend **one** path and say **why in one line**, tied to what you saw (e.g. "nobody outside the household has used it, so the cheapest big risk to test is demand, before more code"). Mention the main alternative. Ask before running anything: "Shall I start with `ph-start-initiative "<framed question>"`?"
 
 ### 5. Hand over
 When the user agrees, continue straight into that skill's workflow in the same conversation (or tell them the exact command if the host needs it typed). If they're not ready, end with the one command to run next time.
@@ -58,16 +58,16 @@ When the user agrees, continue straight into that skill's workflow in the same c
 | Command | What it does | When |
 |---|---|---|
 | `ph-help` | This guide: where things stand and what to do next | Anytime |
-| `ph-upgrade` | Update the harness; new skills arrive with it | When told a newer version exists, or a skill is missing |
-| `ph-setup` | Product set-up: new/existing, where code and docs live, house rules | Once per product |
-| `ph-baseline` | What the existing product does today, from code, docs and screens | Once, refresh anytime |
-| `ph-start` | Start an initiative: the problem, a few questions, the playbook | Per initiative |
-| `ph-discover` | Evidence → real problems, conflicts, gaps | After adding evidence |
-| `ph-hypothesize` | Testable bets, riskiest first, kill criteria | After discover |
-| `ph-validate` | Data checks, research kits, MVP spec; then score results | After hypothesize, and when results come back |
-| `ph-define`, `ph-review`, `ph-handoff`, `ph-export`, `ph-run` | PRD, reviews, coding-agent spec, export, run all stages | Coming in v1 |
+| `ph-upgrade-product-harness` | Update the harness; new skills arrive with it | When told a newer version exists, or a skill is missing |
+| `ph-setup-product` | Product set-up: new/existing, where code and docs live, house rules | Once per product |
+| `ph-baseline-product` | What the existing product does today, from code, docs and screens | Once, refresh anytime |
+| `ph-start-initiative` | Start an initiative: the problem, a few questions, the playbook | Per initiative |
+| `ph-discover-problems` | Evidence → real problems, conflicts, gaps | After adding evidence |
+| `ph-write-hypotheses` | Testable bets, riskiest first, kill criteria | After discover |
+| `ph-validate-hypotheses` | Data checks, research kits, MVP spec; then score results | After hypothesize, and when results come back |
+| `ph-write-prd`, `ph-review-prd`, `ph-handoff-to-developers`, `ph-export-documents`, `ph-run-all-stages` | PRD, reviews, coding-agent spec, export, run all stages | Coming in v1 |
 
-In Claude Code, prefix with the plugin name: `/product-harness:ph-start`. Plain requests work too ("help me decide what to test first").
+In Claude Code, prefix with the plugin name: `/product-harness:ph-start-initiative`. Plain requests work too ("help me decide what to test first").
 
 ## Rules
 - Look before asking; never ask what the files already answer.
