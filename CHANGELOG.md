@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.1 (unreleased)
+- `ph-verify-fixes`: checks first whether the builder has done anything yet; new verdicts "in progress" and "waiting on a decision"; asks the owner for pending decisions; never runs the product's own scripts or opens secrets files
+- `ph-setup-product`: asks where issues go (tracker, project, fields from an example ticket, public or private)
+- README: plain "Who this is for"; the course plan moved to `learn/`
+
+## 0.3.0
 - New: `ph-write-prd` (lean PRD for solo builders, full PRD for teams; every requirement traced; metrics with baselines and counter-metrics; revision mode after review)
 - New: `ph-review-prd` (evidence check first, define checklist, critique personas incl. privacy/legal when needed, optional rubric, Proceed / Revise / Kill / Park)
 - New: `ph-raise-issues` and `ph-verify-fixes`: the Product Harness writes problems up as issues for the builder and later checks they're fixed. It never edits the product's code itself (conventions §9); `ph-help` act-now items now become issues
