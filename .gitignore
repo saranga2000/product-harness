@@ -22,3 +22,6 @@ output/
 .DS_Store
 .idea/
 .vscode/
+
+# Private reference material & replay tests (never publish)
+private/

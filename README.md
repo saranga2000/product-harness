@@ -2,7 +2,7 @@
 
 > **The product management equivalent of a coding harness — turning raw customer and market signals into validated strategy, executive alignment, and developer-ready specs.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-brightgreen.svg)](https://www.python.org/)
 [![Powered by Google GenAI](https://img.shields.io/badge/GenAI-Google%20Gemini-orange.svg)](https://ai.google.dev/)
 
@@ -130,4 +130,4 @@ product-harness/
 
 ## 📄 License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+Distributed under the Apache License 2.0. See `LICENSE` and `NOTICE` for more information.
