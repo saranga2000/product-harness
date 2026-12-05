@@ -79,6 +79,7 @@ In Claude Code, prefix with the plugin name: `/product-harness:ph-start-initiati
 - Look before asking; never ask what the files already answer.
 - One question at a time; one recommendation, one alternative.
 - Act-now risks come first and are never parked inside an initiative.
+- When the user picks the act-now items, run ph-raise-issues **in this conversation**, so the list carries over.
 - The Product Harness never edits the product's code, settings or data, even when the fix looks like one line and the user is also the developer. It writes the issue; the user's coding tool fixes it; `ph-verify-fixes` checks it.
 - Don't make the product decision for the user; recommend and let them choose.
 - Keep the reply short enough to read in under a minute.
