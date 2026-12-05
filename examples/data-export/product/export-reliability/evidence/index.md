@@ -13,3 +13,10 @@ Raw files live in `../../../inputs/` (this example references them rather than c
 | MET-02 | inputs/account-usage-note.md#analytics | Metrics (dashboard summary) | 30 days to 2026-02-28 | by plan | Direct | % workspaces exporting; 60s gateway timeout |
 | DOC-01 | inputs/account-usage-note.md#sales | Sales leadership email | 2026-02-20 | enterprise accounts | Second-hand | "~40% export weekly"; "6 of 10 renewal calls" |
 | CMP-01 | inputs/competitor-notes.md | Competitive | Feb 2026 | 2 competitors | Direct (public docs) | |
+| MET-03 | inputs/results/query-results.md | Metrics (SQL results: T1, T3, G4) | 8 weeks to 2026-03-01 | Enterprise, Mid-Market, Growth accounts | Direct | `#t1`, `#t3`, `#g4`; G3 not run (logs kept 14 days) |
+| DOC-02 | inputs/results/governance-review.md#call | Customer-confirmed requirements (email) | 2026-03-05 | Compliance & Security Director, enterprise, $210k ARR | Direct | auditor's requirements, deadline 2026-09-30 |
+| INT-04 | inputs/results/governance-review.md#call | Call notes (T5) | 2026-03-03 | same account as INT-03 + their audit lead | Direct | "nice to have" approval step |
+| DOC-03 | inputs/results/governance-review.md#internal | Security + privacy counsel written answers | 2026-03-06 | internal | Direct | file retention 7 days, encryption, terms §4.2 |
+| DOC-04 | inputs/results/engineering-note.md | Engineering root-cause note | 2026-03-04 | engineering lead | Direct (logs) / estimates are Inferred | 60 s cutoff confirmed; preview crash; effort |
+| DOC-05 | inputs/results/renewal-check.md#crm | CRM renewal notes | renewals 2026-04-01 – 09-30 | 11 Enterprise + Mid-Market accounts | Direct | |
+| INT-05 | inputs/results/renewal-check.md#am-calls | Account-manager calls (3) | 2026-03-05 | 3 AMs covering 41 accounts | Second-hand | AMs' view of customers |

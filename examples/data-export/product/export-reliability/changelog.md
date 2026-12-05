@@ -5,3 +5,5 @@
 - 2026-12-05: 01-insights.md v2: added Context and Terms used, plainer wording (no change to findings).
 - 2026-12-05: 02-hypotheses.md v1 created (ph-generate-hypotheses). 7 hypotheses; riskiest = H1 (revenue touched, conflict C1); 6 tests with success/kill criteria. Not a decision point in scaling-feature.
 - 2026-12-05: 03-validation/ created (ph-validate-hypotheses, plan mode). Data checks D1–D4 run on MET-01/TKT-02 (D1, D2 support; D3, D4 can't decide); kits for T1/T3 queries, T5 review, T6 fake door, T4 experiment. Awaiting results; validate decision not yet asked.
+- 2026-12-05: Results mode (ph-validate-hypotheses): registered MET-03, DOC-02..05, INT-04..05 from inputs/results/. 03-validation/results.md v1 created: H1, H3 (over H4), H5 confirmed; H2 inconclusive; C1 resolved (36% of Enterprise accounts vs 19% of workspaces). 02-hypotheses.md v2 (verdicts; large-export success baseline corrected 32% → 51%), plan.md v2, experiment.md baseline corrected. Awaiting Validate decision.
+- 2026-12-05: Validate → Define decision recorded: Proceed (decisions.md). results.md status → approved.
