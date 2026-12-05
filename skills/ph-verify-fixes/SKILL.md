@@ -15,15 +15,23 @@ Read first: [shared conventions](../../shared/conventions.md). Then `product/pro
 ### 1. Pick the issues
 The IDs the user names, or every issue that is `open` or marked done in the tracker. If the tracker is connected, read each issue's current state and comments: the builder may have explained what they changed, or argued the issue is wrong.
 
+**Has the builder done anything yet?** Before running checks, look for signs of work since the issue was raised: new commits on the main branch, a linked pull request, comments, a status change. If there are none, say so in one line and skip the full check run: tell the user the fix step hasn't happened yet and how to start it (open the coding tool on the code repo and ask it to fix the issues, pointing at `product/issues.md` or the tracker). Still handle decision issues (below).
+
+**Decision issues** ("Decide: …") can't be fixed by the builder until the owner decides. If the user is the owner (see `product.md`), show the options from the issue and ask for the decision now. Record it in the issue (and in `decisions.md` if it belongs to an initiative), then turn it into a normal issue for the builder with a "fixed when" that matches the choice.
+
 ### 2. Run each check
 For every **fixed when** item:
-- **Can check directly**: read the code or docs at the current commit, run the named command or test (read-only commands only: tests, linters, `git ls-files`, `grep`, the product's own eval scripts if the user agrees to the cost), look at the screen if the host can open it. Record the commit and what you saw.
+- **Can check directly**: read the code or docs at the current commit, run the named command or test, look at the screen if the host can open it. Record the commit and what you saw.
+- **Only commands that can't change anything:** the test suite, linters, `git log`/`ls-files`/`show`, `grep`, the product's eval scripts if the user agrees to the cost. **Never run the product's own code or scripts directly** (a deletion job, a migration, a sync) even if it seems to default to a dry run; ask the user to run it, or read its output. Never open secrets files; if a check needs a setting from one, ask the user for that one value.
+- **Check what was shipped** (the main branch, or the release), but notice work in progress: uncommitted or unmerged changes, an open pull request.
 - **Can't check without a person** (e.g. "the photos are really deleted on the laptop", "the auditor accepts it"): say exactly what the user should look at, and ask them.
 - Don't trust a description of the fix: check the result. Don't widen the check either: judge only against the "fixed when" written when the issue was raised. If you think the check was wrong, say so separately and offer to raise a new issue.
 
 ### 3. Verdict per issue
 - ✅ **Verified**: every check passed. Note the evidence (commit, test output, file and line).
 - ❌ **Not fixed**: at least one check failed. Say which and what you saw.
+- 🟡 **In progress**: the fix exists but isn't shipped yet (uncommitted, unmerged, not deployed). Say what's left; don't run the full checks against unshipped work.
+- 🗳️ **Waiting on a decision**: a decision issue with no decision yet. Not a failure of the builder.
 - ⚪ **Can't check**: needs a person or access the host lacks. Say what's needed.
 - Also flag **side effects** you noticed while checking (a doc now disagrees with code, a test was deleted or skipped instead of fixed). Raise them as new issues with ph-raise-issues if the user agrees.
 
