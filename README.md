@@ -6,7 +6,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-brightgreen.svg)](https://www.python.org/)
 [![Powered by Google GenAI](https://img.shields.io/badge/GenAI-Google%20Gemini-orange.svg)](https://ai.google.dev/)
 
-**New here?** See the [user journey](docs/USER-JOURNEY.md): install, what you type, what you get, and where the files go.
+**New here?** Start with the [quickstart](docs/QUICKSTART.md), or see the [user journey](docs/USER-JOURNEY.md): what you type, what you get, and where the files go.
 
 ---
 
@@ -55,47 +55,25 @@ Traditional AI Agent tutorials teach agent architecture through dry, academic de
 
 ## ⚡ Quick Start
 
-### 1. Prerequisites
-- **Python 3.10+**
-- A **Google Gemini API Key** (Free tier available at [Google AI Studio](https://aistudio.google.com/))
+![Using Product Harness, start to finish](docs/images/user-journey.svg)
 
-### 2. Installation
+In **Claude Code** (terminal or VS Code), install once:
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/your-org/product-harness.git
-cd product-harness
-
-# 2. Create and activate a virtual environment
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# 3. Install required dependencies
-pip install -r requirements.txt
+```
+/plugin marketplace add saranga2000/product-harness
+/plugin install product-harness@product-harness
 ```
 
-### 3. Configure API Credentials
+Then open **your own product's folder** and start:
 
-Copy the `.env.example` file to `.env` and add your Gemini API key:
-
-```bash
-cp .env.example .env
+```
+/product-harness:ph-start <your idea or problem in one line>
+/product-harness:ph-discover
+/product-harness:ph-hypothesize
+/product-harness:ph-validate
 ```
 
-Edit `.env`:
-```env
-GEMINI_API_KEY=AIzaSyYourActualKeyHere
-```
-
-### 4. Run Module 00 (Baseline Signal Synthesis)
-
-Run the initial agent to synthesize messy customer notes into your first 1-pager PRD:
-
-```bash
-python learn/module-00-baseline/01_raw_draft_agent.py
-```
-
-The agent will read `sample_notes.txt`, filter out distractions, perform root cause analysis, and output `draft_prd.md`.
+Full steps, local installs and troubleshooting: **[docs/QUICKSTART.md](docs/QUICKSTART.md)**. The whole journey, including where files go: **[docs/USER-JOURNEY.md](docs/USER-JOURNEY.md)**. The original Python baseline script now lives in [learn/module-00-baseline/](learn/module-00-baseline/README.md).
 
 ---
 

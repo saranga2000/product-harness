@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+  <rect width="960" height="420" rx="16" fill="#ffffff"/>
+  <rect x="1" y="1" width="958" height="418" rx="16" fill="none" stroke="#e2e8f0"/>
+
+  <text x="40" y="46" font-size="22" font-weight="700" fill="#0f172a">Two places, never mixed</text>
+  <text x="40" y="70" font-size="14" fill="#475569">The harness is the method. Your project holds your product's documents.</text>
+
+  <!-- Harness box -->
+  <rect x="40" y="100" width="300" height="250" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="60" y="132" font-size="16" font-weight="700" fill="#0f172a">Product Harness</text>
+  <text x="60" y="152" font-size="12" fill="#64748b">installed once, like any plugin</text>
+  <g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#334155">
+    <text x="60" y="190">skills/ph-*</text>
+    <text x="60" y="230">playbooks/</text>
+    <text x="60" y="270">shared/conventions.md</text>
+  </g>
+  <g font-size="12" fill="#64748b">
+    <text x="60" y="207">how each stage works</text>
+    <text x="60" y="247">how much rigour, which checks</text>
+    <text x="60" y="287">evidence IDs, citations, style</text>
+  </g>
+  <text x="60" y="330" font-size="12.5" fill="#0f766e" font-weight="600">Never stores your data</text>
+
+  <!-- Agent -->
+  <circle cx="480" cy="225" r="66" fill="#0f766e"/>
+  <text x="480" y="220" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Your AI agent</text>
+  <text x="480" y="240" font-size="11.5" fill="#ccfbf1" text-anchor="middle">Claude Code, Cowork</text>
+
+  <line x1="344" y1="225" x2="408" y2="225" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="376" y="212" font-size="11.5" fill="#0f766e" text-anchor="middle">reads</text>
+  <line x1="550" y1="225" x2="612" y2="225" stroke="#0f766e" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="581" y="212" font-size="11.5" fill="#0f766e" text-anchor="middle">writes</text>
+
+  <!-- Project box -->
+  <rect x="620" y="100" width="300" height="250" rx="12" fill="#f0fdfa" stroke="#5eead4"/>
+  <text x="640" y="132" font-size="16" font-weight="700" fill="#0f172a">Your project</text>
+  <text x="640" y="152" font-size="12" fill="#64748b">your repo, your laptop</text>
+  <g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#334155">
+    <text x="640" y="182">my-app/</text>
+    <text x="656" y="202" fill="#94a3b8">src/  (your code)</text>
+    <text x="656" y="222" font-weight="700" fill="#0f766e">product/</text>
+    <text x="672" y="242" font-weight="700" fill="#0f766e">my-initiative/</text>
+    <text x="688" y="262">profile.md  evidence/</text>
+    <text x="688" y="282">01-insights.md</text>
+    <text x="688" y="302">02-hypotheses.md  …</text>
+    <text x="688" y="322">decisions.md</text>
+  </g>
+
+  <text x="480" y="388" font-size="13" fill="#475569" text-anchor="middle">Commit <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">product/</tspan> next to your code, or add it to <tspan font-family="SFMono-Regular, Menlo, Consolas, monospace">.gitignore</tspan> if the evidence is private.</text>
+</svg>
