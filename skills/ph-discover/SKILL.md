@@ -49,6 +49,12 @@ Rank insights by **severity × breadth**, adjusted by confidence. Show the ranki
 ### 6. Check qualitative claims against data
 Where metrics exist, test what people said against them ("users say exports time out above 7 days of data" vs the error rate by date range). Record whether the data **supports**, **contradicts** or **can't test** each top insight. Record contradictions in **Conflicts** (conventions §5); never smooth them over.
 
+Also check **staleness and changed intent**:
+- **Stale evidence:** a status table, metric or eval that is older than other sources contradicting it (e.g. a README saying "not started" for something shipped since) is a conflict. Record it, and prefer the newer, more direct source.
+- **Changed intent:** when the user's current goals contradict the principles written in their own docs (e.g. "local-first" vs "now a web app"), record it as a conflict and note what the old principle was protecting, so it isn't silently lost.
+
+**Legal, regulatory and safety implications** (children's data, health data, payments, privacy law): flag them as high severity, state them as `**Assumption:** … needs review by someone qualified`, and add a gap to get that review. Never present a legal conclusion as fact.
+
 ### 7. Reject noise, explicitly
 List requests or observations you are **not** carrying forward, each with a reason:
 - one-off with no pattern **and** low severity
