@@ -6,6 +6,8 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-brightgreen.svg)](https://www.python.org/)
 [![Powered by Google GenAI](https://img.shields.io/badge/GenAI-Google%20Gemini-orange.svg)](https://ai.google.dev/)
 
+**New here?** See the [user journey](docs/USER-JOURNEY.md): install, what you type, what you get, and where the files go.
+
 ---
 
 ## 💡 Philosophy & Context
