@@ -71,7 +71,9 @@ When the user agrees, continue straight into that skill's workflow in the same c
 | `ph-review-prd` | Evidence check, checklist, critiques from each function; you decide | After the PRD |
 | `ph-raise-issues` | Write problems up as issues for the builder (tracker or `product/issues.md`); never fixes them itself | Act-now items, baseline gaps, bugs found along the way |
 | `ph-verify-fixes` | Check raised issues are really fixed, against their "fixed when" checks | When the builder says it's done |
-| `ph-handoff-to-developers`, `ph-export-documents`, `ph-run-all-stages` | Coding-agent spec, export, run all stages | Coming in v1 |
+| `ph-handoff-to-developers` | Spec, acceptance tests and task list for your coding tool | After the PRD review says Proceed |
+| `ph-export-documents` | Word or Google Docs copies of any document, with a sources table | When someone outside needs to read it |
+| `ph-run-all-stages` | Runs the next stages for you, stopping at every decision | When you just want to keep going |
 
 In Claude Code, prefix with the plugin name: `/product-harness:ph-start-initiative`. Plain requests work too ("help me decide what to test first").
 

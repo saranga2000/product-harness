@@ -38,6 +38,8 @@ The harness's output for each stage is in `product/export-reliability/`:
 | `03-validation/results.md` | ph-validate-hypotheses (results) | Results from fictional query outputs, an engineering note, a renewal check and a customer call (`inputs/results/`), scored against criteria fixed beforehand: 3 confirmed, 1 inconclusive |
 | `05-prd.md` | ph-write-prd | Full PRD (v2): background exports plus export controls in one release, metrics with baselines and guardrails, rejected options with reasons, revision notes |
 | `06-reviews/` | ph-review-prd | `review-v1.md` (evidence check, checklist, six reviewers, 1 blocker → Revise) and `review-v2.md` (re-review → Ready) |
+| `08-spec/` | ph-handoff-to-developers | `SPEC.md` (what to build, constraints, not in scope, questions to ask before building), `acceptance.feature` (11 plain-language tests), `tasks.md` (10 ordered tasks, each with a check) |
+| `exports/` | ph-export-documents | The PRD as a Word reader copy (sources table, working notes in an appendix) and the spec as a draft |
 | `decisions.md` | all | Decisions only the user can make: Discover, Validate, two PRD reviews |
 | `changelog.md` | all | What changed in which document, and why |
 

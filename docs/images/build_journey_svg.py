@@ -22,7 +22,7 @@ PHASES = [
         ("7", "Define and review", "PRD, critiques from each function", ["/ph-write-prd", "/ph-review-prd"], "dark", "05-prd.md  06-reviews/", "every requirement traced to evidence", ["Proceed / Revise", "Kill / Park"], False),
     ]),
     ("BUILD · you or your developers, in any coding tool", [
-        ("8", "Hand off and build", "Claude Code, Codex, Copilot, Cursor…", ["/ph-handoff-to-developers"], "dashed", "08-spec/", "spec, acceptance tests, task list", None, True),
+        ("8", "Hand off and build", "Claude Code, Codex, Copilot, Cursor…", ["/ph-handoff-to-developers"], "dark", "08-spec/", "spec, acceptance tests, task list", None, False),
     ]),
     ("LAUNCH AND LEARN · repeat", [
         ("9", "Ship, then feed back", "user feedback, updated metrics", ['"here is last month\'s data"', "/ph-discover-problems"], "light", "01-insights.md (v2)", "what changed; next iteration starts", ["Next", "iteration"], False),

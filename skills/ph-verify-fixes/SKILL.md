@@ -1,6 +1,6 @@
 ---
 name: ph-verify-fixes
-description: Check that issues raised by the Product Harness are really fixed, after the builder or coding agent says they're done. Re-runs each issue's "fixed when" checks against the code, docs, tests and screens, marks each issue verified, not fixed, or can't check (needs a person), and updates the issue and the tracker with the evidence. Never fixes anything itself. Use when someone says "verify the fixes", "check the issues are resolved", "the developer says it's done", "did they fix it", or after a coding session that worked on ph-raise-issues issues.
+description: Check that issues raised by the Product Harness, or tasks handed off with ph-handoff-to-developers, are really fixed or done, after the builder or coding agent says they're done. Re-runs each issue's "fixed when" checks against the code, docs, tests and screens, marks each issue verified, not fixed, or can't check (needs a person), and updates the issue and the tracker with the evidence. Never fixes anything itself. Use when someone says "verify the fixes", "check the issues are resolved", "the developer says it's done", "did they fix it", or after a coding session that worked on ph-raise-issues issues.
 argument-hint: "[issue IDs, or 'all open']"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "[issue IDs, or 'all open']"
 
 "Done" means the issue's **fixed when** checks pass, not that someone closed the ticket. This skill reads and runs checks; it never edits the product's code, settings or data.
 
-Read first: [shared conventions](../../shared/conventions.md). Then `product/product.md` (where code lives, house rules) and `product/issues.md`.
+Read first: [shared conventions](../../shared/conventions.md). Then `product/product.md` (where code lives, house rules), `product/issues.md`, and, after a build from a handoff, the initiative's `08-spec/tasks.md` (tasks have the same "Fixed when" shape as issues; check them the same way, and run `08-spec/acceptance.feature` scenarios where they're automated).
 
 ## Workflow
 
