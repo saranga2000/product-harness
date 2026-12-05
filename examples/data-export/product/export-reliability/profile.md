@@ -31,7 +31,7 @@ Overrides:
 - none
 
 ## Stages ahead
-ph-discover → `01-insights.md` · ph-hypothesize → `02-hypotheses.md` · ph-validate → `03-validation/` · ph-define → `05-prd.md` · ph-review → `06-reviews/` (UX, Eng, Data, GTM) · ph-handoff → `08-spec/`
+ph-discover-problems → `01-insights.md` · ph-generate-hypotheses → `02-hypotheses.md` · ph-validate-hypotheses → `03-validation/` · ph-write-prd → `05-prd.md` · ph-review-prd → `06-reviews/` (UX, Eng, Data, GTM) · ph-handoff-to-developers → `08-spec/`
 
 ## Evidence so far
 3 × INT, 2 × TKT, 2 × MET, 1 × DOC, 1 × CMP; see `evidence/index.md`.

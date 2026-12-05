@@ -1,10 +1,10 @@
 ---
-name: ph-baseline
-description: Build a baseline of an existing product before working on what to change. Reads the code repository (local or on GitHub, GitLab, Bitbucket or any git host), existing PRDs, specs, docs and slides, screenshots or mockups, and the live product where the host can open it, then writes product/baseline.md - what the product does today, for whom, how it works in plain words, what data it handles, what can be measured, where docs and code disagree, and open questions. Use when someone joins a team or inherits a product, says "help me understand this product", "get up to speed on this codebase/product", "what does our product actually do", points at a repo or a folder of PRDs, or before ph-start on a product that already exists.
+name: ph-baseline-product
+description: Build a baseline of an existing product before working on what to change. Reads the code repository (local or on GitHub, GitLab, Bitbucket or any git host), existing PRDs, specs, docs and slides, screenshots or mockups, and the live product where the host can open it, then writes product/baseline.md - what the product does today, for whom, how it works in plain words, what data it handles, what can be measured, where docs and code disagree, and open questions. Use when someone joins a team or inherits a product, says "help me understand this product", "get up to speed on this codebase/product", "what does our product actually do", points at a repo or a folder of PRDs, or before ph-start-initiative on a product that already exists.
 argument-hint: "<repo path or URL, doc folder, screenshots, live URL...>"
 ---
 
-# ph-baseline: Understand the product as it is today
+# ph-baseline-product: Understand the product as it is today
 
 Write down **what the product is today**, from what it is actually built from, so every initiative starts from the same facts instead of each one rediscovering them.
 
@@ -15,7 +15,7 @@ The baseline is **per product**, not per initiative: `product/baseline.md` in th
 ## Workflow
 
 ### 1. Scope the product and the sources
-Start from `product/product.md` (written by ph-setup): it lists the code, documents, screens and data sources and the house rules. If it's missing, offer ph-setup, or ask the questions below and record the answers in a minimal `product/product.md`.
+Start from `product/product.md` (written by ph-setup-product): it lists the code, documents, screens and data sources and the house rules. If it's missing, offer ph-setup-product, or ask the questions below and record the answers in a minimal `product/product.md`.
 
 Ask once, in a single message, for whatever the user hasn't already given:
 - **The product** in one line, and who the user is to it (new PM, founder, inherited it, builder)
@@ -52,10 +52,10 @@ Use [the template](templates/baseline.md). Every statement cites its sources; ma
 ### 5. Check and hand off
 - Run a short self-check, shown as ✅ / ⚠️ / ❌: every feature row has a source; every status comes from code or screens, not docs alone; doc/code disagreements recorded; no personal data or secrets copied; open questions listed.
 - Front matter: `stage: baseline`, `version`, `updated`, `inputs` (sources).
-- Reply in chat with: the product in two sentences, the 3 most surprising findings (usually doc/code disagreements or missing pieces), the open questions, and the next step: `ph-start` for an initiative, which will cite this baseline.
+- Reply in chat with: the product in two sentences, the 3 most surprising findings (usually doc/code disagreements or missing pieces), the open questions, and the next step: `ph-help` to choose what to work on (or `ph-start-initiative "<question>"` if the user already knows), which will cite this baseline. List any **act-now** risks (safety, privacy, data loss affecting real users today) separately at the top.
 
 ## Rules
-- Describe what is there; don't judge or propose changes. Opinions belong in ph-discover and later stages.
+- Describe what is there; don't judge or propose changes. Opinions belong in ph-discover-problems and later stages.
 - Code and screens beat documents for "what exists"; documents beat code for "what was intended". Say which one each statement relies on.
 - Never copy secrets (keys, tokens, passwords, connection strings) or personal data into the baseline, even if they're in the repo. If you see a committed secret, tell the user privately in chat that it should be rotated, without repeating it.
 - Keep it to what a newcomer needs in their first week: usually 2–4 pages.

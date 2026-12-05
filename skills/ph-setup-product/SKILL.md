@@ -1,10 +1,10 @@
 ---
-name: ph-setup
-description: Set up Product Harness for a product, once, in conversation. Asks whether the product is new or existing, who it is for, the organisation context, where its code lives (local folders or repos on GitHub, GitLab, Bitbucket or any git host), where its documents live (Google Drive, a local folder, or copied in), screens and live URLs, which data and feedback tools exist, privacy rules, and which coding tool will build it. Creates the product folder and product/product.md, then points to ph-baseline (existing product) or ph-start (new idea). Use the first time someone uses Product Harness on a product, says "set up product harness", "configure this for my product", "I just installed this, what now", or when product/product.md is missing.
+name: ph-setup-product
+description: Set up Product Harness for a product, once, in conversation. Asks whether the product is new or existing, who it is for, the organisation context, where its code lives (local folders or repos on GitHub, GitLab, Bitbucket or any git host), where its documents live (Google Drive, a local folder, or copied in), screens and live URLs, which data and feedback tools exist, privacy rules, and which coding tool will build it. Creates the product folder and product/product.md, then points to ph-baseline-product (existing product) or ph-start-initiative (new idea). Use the first time someone uses Product Harness on a product, says "set up product harness", "configure this for my product", "I just installed this, what now", or when product/product.md is missing.
 argument-hint: "<product name or one-line description>"
 ---
 
-# ph-setup: Set up a product
+# ph-setup-product: Set up a product
 
 Capture, **once per product**, everything later stages would otherwise ask again: what the product is, where its code and documents live, and the house rules. Done in chat, in one or two rounds of questions.
 
@@ -35,7 +35,7 @@ One message, grouped, each with your guess so the user can say "yes" or correct 
 **House rules**
 - **Sensitive data:** anything that must never be copied into documents (customer names, children's data, health or payment data, secrets). Default: summarise people by role; never copy personal data or secrets
 - **Keep `product/` in git?** commit it with the code (shared reasoning) · or add it to `.gitignore` (private evidence). Recommend `.gitignore` when sensitive data is likely
-- **Who builds:** you or other developers, and with which coding tool (Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI, other). ph-handoff writes the spec for that tool
+- **Who builds:** you or other developers, and with which coding tool (Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI, other). ph-handoff-to-developers writes the spec for that tool
 - **Where documents get shared:** Google Docs, Word/PowerPoint, or markdown only
 
 ### 3. Decide where the product folder lives
@@ -50,12 +50,12 @@ One message, grouped, each with your guess so the user can say "yes" or correct 
 
 ### 5. Hand off
 Reply with a short summary and **one** recommended next step:
-- **Existing product** (built or live): `ph-baseline`, which uses the sources just listed
-- **New idea:** `ph-start "<the idea or problem in one line>"`
-- Mention `ph-run` ("what's next?") for anyone who prefers to be guided step by step.
+- **Existing product** (built or live): `ph-baseline-product`, which uses the sources just listed
+- **New idea:** `ph-start-initiative "<the idea or problem in one line>"`
+- Mention `ph-help` ("what should I do next?") for anyone who prefers to be guided step by step.
 
 ## Rules
-- One or two rounds of questions, never an interrogation. Defaults are fine and can be changed later by re-running ph-setup.
-- Don't analyse the product here; that's ph-baseline. Only check that the sources can be reached.
+- One or two rounds of questions, never an interrogation. Defaults are fine and can be changed later by re-running ph-setup-product.
+- Don't analyse the product here; that's ph-baseline-product. Only check that the sources can be reached.
 - Never copy secrets or personal data into `product.md`. Store locations (paths, URLs, folder names), not contents.
-- Initiative-level questions (the problem, reversibility, deadline) belong to ph-start, not here.
+- Initiative-level questions (the problem, reversibility, deadline) belong to ph-start-initiative, not here.

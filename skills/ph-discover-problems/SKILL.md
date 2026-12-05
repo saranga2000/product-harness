@@ -1,10 +1,10 @@
 ---
-name: ph-discover
-description: Turn raw product evidence (interview notes, call transcripts, support tickets, Slack feedback, survey verbatims, analytics exports, competitor notes) into evidence-traced insights. Separates real problems from feature requests and noise, sizes problems, triangulates with metrics, flags conflicting sources, and lists the evidence gaps to close next. Use when someone has a pile of customer feedback or research to make sense of, asks "what are customers really asking for", "synthesize these notes", "what problem should we solve", or after ph-start.
+name: ph-discover-problems
+description: Turn raw product evidence (interview notes, call transcripts, support tickets, Slack feedback, survey verbatims, analytics exports, competitor notes) into evidence-traced insights. Separates real problems from feature requests and noise, sizes problems, triangulates with metrics, flags conflicting sources, and lists the evidence gaps to close next. Use when someone has a pile of customer feedback or research to make sense of, asks "what are customers really asking for", "synthesize these notes", "what problem should we solve", or after ph-start-initiative.
 argument-hint: "<initiative slug, or paste/attach evidence>"
 ---
 
-# ph-discover: From evidence to insights
+# ph-discover-problems: From evidence to insights
 
 Find the **real problems** in the evidence, say how sure we are about each one and why, and list what we still need to find out.
 
@@ -13,7 +13,7 @@ Read first: [shared conventions](../../shared/conventions.md). Then read the ini
 ## Workflow
 
 ### 1. Load the initiative
-- Find `product/<slug>/` (ask if there are several). If none exists, run the ph-start workflow first (briefly).
+- Find `product/<slug>/` (ask if there are several). If none exists, run the ph-start-initiative workflow first (briefly).
 - Read `profile.md`, the playbook, and `evidence/index.md`.
 - If `product/baseline.md` exists, use it for what the product does today and cite it (`[BAS#section]`) rather than re-reading the code and docs it covers.
 - If `01-insights.md` already exists, this is a **revision**: read it, work out what's new in the evidence since its `updated` date, and update rather than rewrite.
@@ -69,7 +69,7 @@ A bug that is **severe or widespread** stays as an insight, marked "route to bug
 Describe 2–4 personas or segments that actually appear in the evidence (not invented ones): role, context, the job they're trying to get done, their main pain, and how they differ from each other. Note where their needs **conflict**.
 
 ### 9. Evidence gaps
-List what we **don't know but need to**, most decision-relevant first. For each gap, say why it matters and the **cheapest way to close it** (a query, 3 calls with a specific segment, a survey question, an instrumentation change). These feed ph-hypothesize and ph-validate.
+List what we **don't know but need to**, most decision-relevant first. For each gap, say why it matters and the **cheapest way to close it** (a query, 3 calls with a specific segment, a survey question, an instrumentation change). These feed ph-generate-hypotheses and ph-validate-hypotheses.
 
 ### 10. Write `01-insights.md` and run the gate
 - Write the artifact from [the template](templates/insights.md) with front matter (conventions §6). Keep it as short as the playbook allows. Write for a reader outside the team (conventions §8): a **Context** paragraph first, plain wording, and a **Terms used** glossary at the end.
@@ -82,11 +82,11 @@ Reply with a short summary in chat (the artifact has the detail):
 - top 3 problems, each with its confidence
 - the most important conflict or gap
 - checklist result
-- next step: `ph-hypothesize`
+- next step: `ph-generate-hypotheses`
 
 ## Rules
 - Every claim cites evidence IDs or is labelled `**Assumption:**`.
-- Don't propose solutions or features here, beyond recording what users asked for. That's ph-hypothesize's job.
+- Don't propose solutions or features here, beyond recording what users asked for. That's ph-generate-hypotheses's job.
 - Don't inflate confidence because the story is tidy. Many quotes from one segment is still one segment.
 - Summarise people by role and segment; leave out personal data.
 

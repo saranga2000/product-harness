@@ -1,10 +1,10 @@
 ---
-name: ph-validate
-description: Test product hypotheses. First checks them against data that already exists (files, analytics, warehouse, tickets via connectors); for the rest, produces ready-to-run research kits (interview guide, survey, fake-door or pre-sale page, data queries, instrumentation request, review checklist) and a minimal MVP or prototype spec a coding agent can build. When results come back, scores them against the success and kill criteria set beforehand and asks for a Proceed / Pivot / Kill decision. Use after ph-hypothesize, or when someone asks "how do I test this", "write me an interview guide", "is there data for this", "spec the smallest MVP", or comes back with interview notes or experiment results.
+name: ph-validate-hypotheses
+description: Test product hypotheses. First checks them against data that already exists (files, analytics, warehouse, tickets via connectors); for the rest, produces ready-to-run research kits (interview guide, survey, fake-door or pre-sale page, data queries, instrumentation request, review checklist) and a minimal MVP or prototype spec a coding agent can build. When results come back, scores them against the success and kill criteria set beforehand and asks for a Proceed / Pivot / Kill decision. Use after ph-generate-hypotheses, or when someone asks "how do I test this", "write me an interview guide", "is there data for this", "spec the smallest MVP", or comes back with interview notes or experiment results.
 argument-hint: "<initiative slug> [results: paste or attach]"
 ---
 
-# ph-validate: Test the bets
+# ph-validate-hypotheses: Test the bets
 
 Find out cheaply whether the riskiest hypotheses hold, using **data we already have first**, then the smallest tests that can answer the rest. Results are judged against criteria set **before** the test.
 
@@ -53,7 +53,7 @@ Write `03-validation/mvp-spec.md` for a coding agent (Claude Code, Codex, Cursor
 - **Constraints:** data handling, privacy, cost ceiling, time box
 - **Done when:** acceptance checks a person can verify in minutes
 - **Throwaway or keep:** say which, so the coding agent picks the right level of care
-This is not the full SPEC; that comes from ph-handoff after Define.
+This is not the full SPEC; that comes from ph-handoff-to-developers after Define.
 
 ### 5. Write `03-validation/plan.md`
 An index: each test, its status (`planned / running / done / dropped`), its kit file, the owner (usually the user), a target date, and what will happen on each outcome. Front matter `stage: validate`.
@@ -66,18 +66,18 @@ Save notes, transcripts, numbers into `evidence/` with new IDs (interviews `INT-
 ### 7. Score against the pre-set criteria
 In `03-validation/results.md`, for each test: the criteria (unchanged), what happened (cited), and the verdict **confirmed / killed / inconclusive**. If the evidence doesn't meet either criterion, it's inconclusive; don't round it up. If you think the criteria were wrong, say so separately and propose new ones **for a re-test**; never re-score the old test against new criteria.
 
-Also record **surprises**: new problems, segments or objections the test surfaced. They may send the user back to ph-discover.
+Also record **surprises**: new problems, segments or objections the test surfaced. They may send the user back to ph-discover-problems.
 
 ### 8. Update hypotheses
 Bump `02-hypotheses.md`: mark each tested hypothesis with its verdict and evidence, adjust confidence, and note which hypotheses are now the riskiest.
 
 ### 9. Gate and decision
 - Run the playbook's **validate checklist** and evidence bar (✅ / ⚠️ / ❌).
-- If it's a decision point, present: what was confirmed, what was killed, what's inconclusive, and the recommendation. Ask **Proceed / Pivot / Kill / Park** (Pivot = back to ph-hypothesize with what we learned). "Inconclusive, proceeding with eyes open" is valid only when the user accepts it as a risk in `decisions.md`.
+- If it's a decision point, present: what was confirmed, what was killed, what's inconclusive, and the recommendation. Ask **Proceed / Pivot / Kill / Park** (Pivot = back to ph-generate-hypotheses with what we learned). "Inconclusive, proceeding with eyes open" is valid only when the user accepts it as a risk in `decisions.md`.
 - Add a line to `changelog.md`.
 
 ### 10. Hand off
-Chat summary. Plan mode: the data-check results, the kits written, what the user needs to do this week. Results mode: verdicts, recommendation, and next step (`ph-define` on Proceed).
+Chat summary. Plan mode: the data-check results, the kits written, what the user needs to do this week. Results mode: verdicts, recommendation, and next step (`ph-write-prd` on Proceed).
 
 ## Rules
 - Data first, then talk to people, then build. Building to learn is the most expensive test.

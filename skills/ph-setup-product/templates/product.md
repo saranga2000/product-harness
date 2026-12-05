@@ -37,4 +37,4 @@ updated: <YYYY-MM-DD>
 |---|---|---|---|
 
 ## Next step
-<ph-baseline (existing product) or ph-start "<idea>" (new)>
+<ph-baseline-product (existing product) or ph-start-initiative "<idea>" (new)>

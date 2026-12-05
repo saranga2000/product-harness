@@ -13,13 +13,13 @@ version: 1
 
 | Stage | Runs? | Depth | Gate | Decision point? |
 |---|---|---|---|---|
-| ph-start | yes | full profile | none | no |
-| ph-discover | yes | **full**: triangulate qualitative evidence with metrics; size each problem; flag conflicts | checklist | **yes** |
-| ph-hypothesize | yes | medium: problem-size and solution-impact hypotheses, with expected impact *and* expected regression | checklist | no |
-| ph-validate | yes | **data-first**: query existing analytics/warehouse; then experiment designs (A/B, dogfood, staged rollout) | checklist | **yes** |
-| ph-define | yes | **full PRD**; strategy doc only if overridden | checklist + rubric (optional) | no |
-| ph-review | yes | **cross-functional**: 4 critique personas | checklist + critique | **yes**: Proceed / Revise / Kill |
-| ph-handoff | yes | full + rollout plan, feature flags, guardrail monitoring | checklist | no |
+| ph-start-initiative | yes | full profile | none | no |
+| ph-discover-problems | yes | **full**: triangulate qualitative evidence with metrics; size each problem; flag conflicts | checklist | **yes** |
+| ph-generate-hypotheses | yes | medium: problem-size and solution-impact hypotheses, with expected impact *and* expected regression | checklist | no |
+| ph-validate-hypotheses | yes | **data-first**: query existing analytics/warehouse; then experiment designs (A/B, dogfood, staged rollout) | checklist | **yes** |
+| ph-write-prd | yes | **full PRD**; strategy doc only if overridden | checklist + rubric (optional) | no |
+| ph-review-prd | yes | **cross-functional**: 4 critique personas | checklist + critique | **yes**: Proceed / Revise / Kill |
+| ph-handoff-to-developers | yes | full + rollout plan, feature flags, guardrail monitoring | checklist | no |
 
 ## Evidence bar
 

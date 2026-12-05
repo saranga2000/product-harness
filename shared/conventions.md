@@ -7,31 +7,31 @@ Every Product Harness skill follows these rules. They make the stages work as on
 All work for one initiative lives in one folder, by default `product/<initiative-slug>/` in the user's working directory:
 
 ```
-product/product.md      # ph-setup: the product, where its code/docs/data live, house rules, list of initiatives
+product/product.md      # ph-setup-product: the product, where its code/docs/data live, house rules, list of initiatives
 product/sources/        # optional copies of docs and screenshots the user chose to bring in
 product/changelog.md    # product-level changes (setup, baseline refreshes)
-product/baseline.md     # ph-baseline: what the existing product is today; one per product, cited by every initiative
+product/baseline.md     # ph-baseline-product: what the existing product is today; one per product, cited by every initiative
 product/<initiative-slug>/
-  profile.md            # written by ph-start: who, what, which playbook
+  profile.md            # written by ph-start-initiative: who, what, which playbook
   evidence/
     index.md            # register of every evidence source (see §2)
     ...                 # raw files the user dropped in, or notes captured from connectors
-  01-insights.md        # ph-discover
-  02-hypotheses.md      # ph-hypothesize
-  03-validation/        # ph-validate: research plans, test designs, results
-  04-strategy.md        # ph-define (only if the playbook asks for it)
-  05-prd.md             # ph-define
-  06-reviews/           # ph-review
-  07-deck.md            # ph-present (v1.1)
-  08-spec/              # ph-handoff: SPEC.md, acceptance.feature, tasks.md
+  01-insights.md        # ph-discover-problems
+  02-hypotheses.md      # ph-generate-hypotheses
+  03-validation/        # ph-validate-hypotheses: research plans, test designs, results
+  04-strategy.md        # ph-write-prd (only if the playbook asks for it)
+  05-prd.md             # ph-write-prd
+  06-reviews/           # ph-review-prd
+  07-deck.md            # ph-make-leadership-deck (v1.1)
+  08-spec/              # ph-handoff-to-developers: SPEC.md, acceptance.feature, tasks.md
   decisions.md          # append-only log of human decisions
   changelog.md          # append-only log of what changed in which artifact and why
-  exports/              # ph-export output
+  exports/              # ph-export-documents output
 ```
 
 Rules:
 - **Never delete or silently overwrite** a stage artifact. When revising, update the file, bump `version` in its front matter, and add a line to `changelog.md`.
-- If the folder does not exist, tell the user to run `ph-start` first. If they decline, create a minimal `profile.md` with the defaults you are using, and say so.
+- If the folder does not exist, tell the user to run `ph-start-initiative` first. If they decline, create a minimal `profile.md` with the defaults you are using, and say so.
 - A child initiative names its parent in `profile.md` (`parent: <slug>`). It may cite the parent's evidence as `../<parent-slug>/evidence/...`.
 
 ## 2. Evidence register and IDs
@@ -72,7 +72,7 @@ Every factual claim in every artifact cites evidence IDs in square brackets:
 
 > Enterprise customers cannot export more than ~7 days of data without timeouts [INT-01, TKT-03, MET-01].
 
-- A claim with **no citation is an assumption**. Label it explicitly: `**Assumption:**`. Assumptions are allowed, but they must be visible, and they flow into ph-hypothesize.
+- A claim with **no citation is an assumption**. Label it explicitly: `**Assumption:**`. Assumptions are allowed, but they must be visible, and they flow into ph-generate-hypotheses.
 - Quote verbatim when the wording matters, and attribute it: `"…we stitch 7 CSVs together in Python…" [INT-01]`.
 - Numbers always cite their source, and state units and time window.
 
@@ -135,6 +135,7 @@ Artifacts get forwarded to engineers, executives and new team members, so **writ
 - Plain language. Prefer the plain phrase to the jargon ("the server cuts requests off after 60 seconds" rather than "p95 hits the gateway timeout"). Where a technical or business term is needed, keep it and explain it in a closing **Terms used** section (only the terms actually used).
 - Tables for comparisons; bullets for lists; short paragraphs for reasoning.
 - Separate **what we know** (cited), **what we believe** (assumptions) and **what we must find out** (gaps).
+- Name the two places consistently: **the Product Harness** (the installed skills) and **the product folder** (`product/` in the user's project, where all artifacts go). Never call the product folder "the harness folder".
 - Keep artifacts as short as the playbook allows. Depth is set by the playbook, not by how much there is to say.
 
 ## 9. Connectors
