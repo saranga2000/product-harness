@@ -11,7 +11,7 @@ Product Harness skills are **tool-agnostic**. They refer to tool *categories* wi
 | Product analytics | `~~product analytics` | Usage, funnels, retention, feature adoption | Amplitude, Mixpanel, PostHog, Pendo, Google Analytics |
 | Data warehouse | `~~data warehouse` | SQL over raw data to test hypotheses | BigQuery, Snowflake, Databricks, Postgres |
 | User feedback | `~~user feedback` | Support tickets, feature requests, NPS verbatims | Zendesk, Intercom, Productboard, Canny |
-| Project tracker | `~~project tracker` | Existing backlog, bugs, epics; creating tasks at handoff | Jira, Linear, Asana, GitHub Issues |
+| Project tracker | `~~project tracker` | Existing backlog, bugs, epics; filing issues (ph-raise-issues) and checking them (ph-verify-fixes); creating tasks at handoff | Jira, Linear, GitHub Issues, GitLab, Azure DevOps, Asana, Shortcut, custom web tools (via the browser) |
 | Chat | `~~chat` | Customer and internal channel chatter | Slack, Microsoft Teams |
 | Meeting transcription | `~~meeting transcription` | Interview and sales-call transcripts | Gong, Fireflies, Otter.ai, Dovetail |
 | Competitive intelligence | `~~competitive intelligence` | Competitor positioning, pricing, launches | web search, Crayon, Klue, Similarweb |

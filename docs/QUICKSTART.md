@@ -84,9 +84,14 @@ Read each file it writes. When it asks **Proceed / Revise / Kill / Park**, that'
 
 `ph-validate-hypotheses` gives you ready-to-use kits: an interview guide with the message to send, a fake-door page, data queries, an MVP spec for a coding agent. Do the tests, paste or attach the results, and run `/product-harness:ph-validate-hypotheses` again. It scores them against the criteria agreed **before** testing and asks for the next decision.
 
-## 7. Then (coming in v1): define, build, learn
+## 7. Define and review
 
-- `/ph-write-prd` and `/ph-review-prd`: PRD and critiques; you approve
+- `/ph-write-prd`: the PRD, lean (solo) or full (team), every requirement traced to evidence
+- `/ph-review-prd`: an evidence check, then critiques from design, engineering, data, go-to-market (and privacy or legal when needed); you choose **Proceed / Revise / Kill / Park**
+- `/ph-raise-issues` and `/ph-verify-fixes`: anytime the Product Harness finds a bug or risk, it writes it up for whoever builds the product, and later checks it's fixed. It never edits your code itself
+
+## 8. Then (coming in v1): build and learn
+
 - `/ph-handoff-to-developers`: a spec for the coding tool you or your developers use
 - after launch: add feedback and new metrics, run `/ph-discover-problems` again, and the next round begins
 - anytime: `/ph-run-all-stages` ("what's next?"), `/ph-export-documents` (Word, PowerPoint, Google Docs)

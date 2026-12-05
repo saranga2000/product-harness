@@ -10,7 +10,7 @@
 
 ---
 
-## 💡 Philosophy & Context
+## 💡 Why this exists
 
 In the modern software landscape, **Coding Harnesses** (like SWE-bench, Claude Code, Cursor, and agentic IDEs) take unambiguous technical specifications and orchestrate coding agents to write, test, and deploy code.
 
@@ -33,23 +33,17 @@ In the modern software landscape, **Coding Harnesses** (like SWE-bench, Claude C
 └─────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Traditional AI Agent tutorials teach agent architecture through dry, academic developer abstractions: vector store embeddings, abstract graph nodes, AST parsing, and synthetic math benchmarks.
-
-**Product Harness flips this paradigm.** We teach **AI Agents 101 from First Principles**, using the natural journey of **Product Managers and Product Builders** as the curriculum backbone. Each AI agent primitive is introduced as a direct, intuitive solution to a high-stakes PM bottleneck.
+Product Harness is the step before the coding tool: it helps you work out what to build and why, from real evidence, and hands a clear spec to whatever builds it.
 
 ---
 
-## 🗺️ Curriculum: The 7-Layer Agent Stack
+## 🎯 Who this is for
 
-| Module | PM Real-World Workflow | Target Audience Value | Core AI Agent Primitive | Code Deliverable |
-| :--- | :--- | :--- | :--- | :--- |
-| **Module 00: Baseline** | **Raw Signal Synthesis**<br>Sorting through customer discovery calls, noisy Slack channels, and angry support tickets. | Stop wasting 10+ hours manually aggregating feedback; eliminate feature-request bias. | **System Prompting & Role Constraints**<br>Context window management, persona injection, noise rejection heuristics. | [`01_raw_draft_agent.py`](learn/module-00-baseline/01_raw_draft_agent.py)<br>Turns messy interview logs into a structured 1-page PRD. |
-| **Module 01: Grounding** | **Grounded Insights**<br>Validating customer complaints against live analytics metrics and competitor offerings. | Ground hypotheses in hard data; eliminate hallucinations and unverified claims. | **Tools, Function Calling & RAG**<br>External API connectors, SQL query tools, web search retrieval. | `02_grounded_researcher.py`<br>Agent querying database metrics & competitor docs to validate problem severity. |
-| **Module 02: Collaboration** | **Specialist Inputs**<br>Getting structured feedback from UX Design, Data Engineering, and Go-To-Market leads. | Replicate a 4-person cross-functional PM review panel asynchronously in seconds. | **Multi-Agent Sub-Tasking & Swarms**<br>Specialized subagent personas, communication protocols, role boundaries. | `03_cross_functional_panel.py`<br>Specialized UX, Tech, and Business agents red-teaming the PRD. |
-| **Module 03: Governance** | **Executive Greenlight**<br>Presenting to the VP of Product and CPO for budget approval and strategic alignment. | Prepare bulletproof proposals; catch blind spots before executive reviews. | **Evaluator-Optimizer Review Loops**<br>Self-reflection loops, critique scoring rubrics, iterative revision cycles. | `04_executive_review_loop.py`<br>CPO Gatekeeper agent demanding revisions until rubric threshold is met. |
-| **Module 04: Orchestration** | **Execution Roadmap**<br>Managing dependencies, milestones, launch gates, and rollback criteria. | Dynamic project tracking that self-adjusts when blockers arise. | **Agent State & Event Loops**<br>State machines, memory persistence, checkpoint transitions. | `05_stateful_roadmap_engine.py`<br>Stateful event engine tracking milestone progress and gate approvals. |
-| **Module 05: Handoff** | **Developer Handoff**<br>Translating the approved PRD into Cursor / Claude Code developer specs and test suites. | Bridge the PM-to-Engineering gap with machine-readable, testable specs. | **Spec-to-Code Translation & Schema Generation**<br>Structured JSON/YAML generation, acceptance criteria synthesis. | `06_dev_handoff_generator.py`<br>Produces `SPEC.md`, JSON schemas, and automated Gherkin test scenarios. |
-| **Module 06: Quality** | **Enterprise Hardening**<br>Standardizing PRD quality benchmarks across an entire enterprise PM organization. | Automated quality scoring and PRD linting against organizational guidelines. | **Custom Schemas, Rule Tuning & Evals**<br>Pydantic validation, LLM-as-a-judge evaluation benchmarks. | `07_enterprise_prd_linter.py`<br>Automated quality harness scoring PRDs on clarity, feasibility, and impact. |
+- **People building a product on their own:** founders, indie hackers, side projects. Find out whether people actually need it before you spend weeks building it.
+- **Product managers at a company:** turn customer notes, support tickets and data into decisions, PRDs and specs you can defend, with every claim traced to where it came from.
+- **Anyone who builds with an AI coding tool** (Claude Code, Cursor, Codex, Copilot): give it a clear spec of what to build and why, instead of a vague idea.
+
+You don't need to know how AI agents work to use it. If you'd like to learn, see [learn/](learn/README.md).
 
 ---
 
@@ -74,40 +68,28 @@ Then open **your own product's folder** and set it up in chat (new or existing, 
 /product-harness:ph-discover-problems
 /product-harness:ph-generate-hypotheses
 /product-harness:ph-validate-hypotheses
+/product-harness:ph-write-prd
+/product-harness:ph-review-prd
 ```
 
-Full steps, local installs and troubleshooting: **[docs/QUICKSTART.md](docs/QUICKSTART.md)**. The whole journey, including where files go: **[docs/USER-JOURNEY.md](docs/USER-JOURNEY.md)**. The original Python baseline script now lives in [learn/module-00-baseline/](learn/module-00-baseline/README.md).
+Full steps, local installs and troubleshooting: **[docs/QUICKSTART.md](docs/QUICKSTART.md)**. The whole journey, including where files go: **[docs/USER-JOURNEY.md](docs/USER-JOURNEY.md)**.
 
 ---
 
-## 📂 Repository Structure
+## 📂 What's in this repo
 
 ```text
 product-harness/
-├── README.md                      # Core documentation & curriculum map
-├── requirements.txt               # Dependencies (google-genai, pydantic, python-dotenv)
-├── .env.example                   # Environment template for API keys
-├── .gitignore                     # Standard git exclusions
-└── modules/
-    ├── module-00-baseline/        # Module 0: System Prompting & Role Constraints
-    │   ├── sample_notes.txt       # Raw, noisy customer discovery interview notes
-    │   ├── 01_raw_draft_agent.py  # First-principles signal synthesis agent
-    │   └── draft_prd.md           # Output generated by the agent
-    ├── module-01-grounding/       # Module 1: Tools, SQL & RAG (Coming next)
-    ├── module-02-collaboration/   # Module 2: Multi-Agent Sub-Tasking (Coming soon)
-    ├── module-03-governance/      # Module 3: Evaluator-Optimizer Review Loops
-    ├── module-04-orchestration/   # Module 4: Agent State & Event Loops
-    ├── module-05-handoff/         # Module 5: Spec-to-Code Translation for Claude/Cursor
-    └── module-06-quality/         # Module 6: Enterprise PRD Linter & Evals
+├── skills/            # the ph-* skills: one folder each, with templates
+├── playbooks/         # preset ways of working (solo 0→1, scaling feature) with checklists and reviewers
+├── shared/            # conventions every skill follows (evidence IDs, citations, decisions)
+├── examples/          # a fictional worked example, from raw notes to an approved PRD
+├── docs/              # quickstart and user journey
+├── learn/             # optional: how AI agents work, through product work
+├── CONNECTORS.md      # which tools it can read from (Drive, analytics, trackers…)
+├── ROADMAP.md         # what's coming
+└── CHANGELOG.md
 ```
-
----
-
-## 🎯 Who Is This For?
-
-- **Product Managers & Builders**: Learn how to build and orchestrate AI agent workflows that automate repetitive discovery, research, review, and spec-writing tasks.
-- **AI Engineers & Architects**: Understand the product-side lifecycle to build better developer tooling, agents, and autonomous workflows.
-- **Technical Founders & Leaders**: Establish an end-to-end autonomous pipeline from customer discovery to shipping code.
 
 ---
 

@@ -82,18 +82,18 @@
 <rect x="806" y="718" width="124" height="40" rx="20" fill="#fef3c7" stroke="#f59e0b"/>
 <text x="868" y="734" font-size="11" fill="#92400e" font-weight="600" text-anchor="middle">Proceed / Pivot</text>
 <text x="868" y="749" font-size="11" fill="#92400e" font-weight="600" text-anchor="middle">Kill</text>
-<circle cx="60" cy="816" r="17" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3"/>
-<text x="60" y="821" font-size="14" fill="#0f766e" font-weight="700" text-anchor="middle">7</text>
+<circle cx="60" cy="816" r="17" fill="#0f766e"/>
+<text x="60" y="821" font-size="14" fill="#fff" font-weight="700" text-anchor="middle">7</text>
 <text x="96" y="812" font-size="15" fill="#0f172a" font-weight="700">Define and review</text>
-<text x="96" y="831" font-size="11.5" fill="#b45309" font-weight="600">coming in v1</text>
-<rect x="318" y="790" width="230" height="52" rx="8" fill="#fff" stroke="#0f172a" stroke-dasharray="5 4"/>
-<text x="330" y="812" font-size="11.5" fill="#0f172a" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-write-prd</text>
-<text x="330" y="831" font-size="11.5" fill="#0f172a" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-review-prd</text>
+<text x="96" y="831" font-size="11.5" fill="#64748b">PRD, critiques from each function</text>
+<rect x="318" y="790" width="230" height="52" rx="8" fill="#0f172a" stroke="none"/>
+<text x="330" y="812" font-size="11.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-write-prd</text>
+<text x="330" y="831" font-size="11.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-review-prd</text>
 <text x="566" y="812" font-size="12.5" fill="#0f766e" font-family="SFMono-Regular, Menlo, Consolas, monospace">05-prd.md  06-reviews/</text>
 <text x="566" y="831" font-size="11.5" fill="#64748b">every requirement traced to evidence</text>
 <rect x="806" y="796" width="124" height="40" rx="20" fill="#fef3c7" stroke="#f59e0b"/>
-<text x="868" y="812" font-size="11" fill="#92400e" font-weight="600" text-anchor="middle">Approve</text>
-<text x="868" y="827" font-size="11" fill="#92400e" font-weight="600" text-anchor="middle">the PRD</text>
+<text x="868" y="812" font-size="11" fill="#92400e" font-weight="600" text-anchor="middle">Proceed / Revise</text>
+<text x="868" y="827" font-size="11" fill="#92400e" font-weight="600" text-anchor="middle">Kill / Park</text>
 <rect x="40" y="862" width="880" height="24" rx="6" fill="#f0fdfa"/>
 <text x="52" y="879" font-size="11" fill="#115e59" font-weight="700">BUILD · you or your developers, in any coding tool</text>
 <circle cx="60" cy="928" r="17" fill="#fff" stroke="#0f766e" stroke-width="2" stroke-dasharray="4 3"/>

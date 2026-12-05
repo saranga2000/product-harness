@@ -19,7 +19,7 @@ PHASES = [
         ("4", "Discover", "what the evidence really says", ["/ph-discover-problems"], "dark", "01-insights.md", "real problems, confidence, conflicts, gaps", ["Proceed / Revise", "Kill / Park"], False),
         ("5", "Hypothesize", "what we're betting on", ["/ph-generate-hypotheses"], "dark", "02-hypotheses.md", "testable bets, riskiest first", ["Which bet to", "test first"], False),
         ("6", "Validate", "you run the tests, then report back", ["/ph-validate-hypotheses"], "dark", "03-validation/", "interview guide, fake door, results", ["Proceed / Pivot", "Kill"], False),
-        ("7", "Define and review", "PRD, critiques from each function", ["/ph-write-prd", "/ph-review-prd"], "dashed", "05-prd.md  06-reviews/", "every requirement traced to evidence", ["Approve", "the PRD"], True),
+        ("7", "Define and review", "PRD, critiques from each function", ["/ph-write-prd", "/ph-review-prd"], "dark", "05-prd.md  06-reviews/", "every requirement traced to evidence", ["Proceed / Revise", "Kill / Park"], False),
     ]),
     ("BUILD · you or your developers, in any coding tool", [
         ("8", "Hand off and build", "Claude Code, Codex, Copilot, Cursor…", ["/ph-handoff-to-developers"], "dashed", "08-spec/", "spec, acceptance tests, task list", None, True),

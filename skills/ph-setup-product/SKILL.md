@@ -1,6 +1,6 @@
 ---
 name: ph-setup-product
-description: Set up Product Harness for a product, once, in conversation. Asks whether the product is new or existing, who it is for, the organisation context, where its code lives (local folders or repos on GitHub, GitLab, Bitbucket or any git host), where its documents live (Google Drive, a local folder, or copied in), screens and live URLs, which data and feedback tools exist, privacy rules, and which coding tool will build it. Creates the product folder and product/product.md, then points to ph-baseline-product (existing product) or ph-start-initiative (new idea). Use the first time someone uses Product Harness on a product, says "set up product harness", "configure this for my product", "I just installed this, what now", or when product/product.md is missing.
+description: Set up Product Harness for a product, once, in conversation. Asks whether the product is new or existing, who it is for, the organisation context, where its code lives (local folders or repos on GitHub, GitLab, Bitbucket or any git host), where its documents live (Google Drive, a local folder, or copied in), screens and live URLs, which data and feedback tools exist, where issues and tickets go (GitHub Issues, Jira, Linear, Azure DevOps, a custom web tool, or a local file) and their fields, privacy rules, and which coding tool will build it. Creates the product folder and product/product.md, then points to ph-baseline-product (existing product) or ph-start-initiative (new idea). Use the first time someone uses Product Harness on a product, says "set up product harness", "configure this for my product", "I just installed this, what now", or when product/product.md is missing.
 argument-hint: "<product name or one-line description>"
 ---
 
@@ -32,6 +32,14 @@ One message, grouped, each with your guess so the user can say "yes" or correct 
 - **Screens:** screenshots or mockups (to drop into `product/sources/screens/`), a design-tool link, a live or staging URL
 - **Data and feedback:** analytics, dashboards, support tickets, chat channels, app-store reviews: name the tools, and whether they're connected here
 
+**Issues and tickets** (where ph-raise-issues sends problems for the builder)
+- **Tool:** GitHub Issues · GitLab Issues · Jira · Linear · Azure DevOps Boards · Asana · Shortcut · ClickUp · Trello · a Notion database or spreadsheet · a custom or in-house web tool · none (use `product/issues.md`). Guess from the code repo's host
+- **Where:** repo, project key, team or board; the issue type to use (Bug, Task…)
+- **How the harness reaches it:** a connector in this host (`~~project tracker`), a command-line tool already signed in (`gh`, `glab`, `az`, `jira`), the user's browser (Claude in Chrome or the host's browser) for web-only or custom tools, or "I'll paste them in myself"
+- **Fields:** ask for **one existing ticket of the same kind** (a link, a screenshot or a paste). From it, record the field names, which are required, allowed values (priority scale, components, labels), the title style and the description layout. Record the **structure only**, never the example ticket's content. For a custom tool, ask for the "new ticket" page URL; if the host can open it in a browser, read the form's fields from the page
+- **Visible to whom:** public or private. Public trackers get no security or privacy issues; those stay in `product/issues.md`
+- **Filing:** show me the list and ask each time (default) · file without asking
+
 **House rules**
 - **Sensitive data:** anything that must never be copied into documents (customer names, children's data, health or payment data, secrets). Default: summarise people by role; never copy personal data or secrets
 - **Keep `product/` in git?** commit it with the code (shared reasoning) · or add it to `.gitignore` (private evidence). Recommend `.gitignore` when sensitive data is likely
@@ -45,7 +53,7 @@ One message, grouped, each with your guess so the user can say "yes" or correct 
 
 ### 4. Write `product/product.md` and check access
 - Create `product/` and `product/sources/` (only if they want copies), and write `product/product.md` from [the template](templates/product.md).
-- **Check each source once:** can you read the code path, open the repo URL, list the Drive folder, reach the live URL? Mark each ✅ reachable / ⚠️ needs a connector or access / ❌ not found, and say how to fix any that aren't reachable (connect Drive in the host's settings, clone the repo, export the slides to PDF). Never ask for passwords or tokens in chat.
+- **Check each source once:** can you read the code path, open the repo URL, list the Drive folder, reach the live URL? Mark each ✅ reachable / ⚠️ needs a connector or access / ❌ not found (for the tracker: can you list issues in the project? don't create a test issue), and say how to fix any that aren't reachable (connect Drive in the host's settings, clone the repo, export the slides to PDF). Never ask for passwords or tokens in chat.
 - Add a first line to `product/changelog.md`.
 
 ### 5. Hand off

@@ -14,6 +14,7 @@ Read first: [shared conventions](../../shared/conventions.md). Then `product/pro
 
 ### 1. Collect the items
 - Take the items the user pointed at. If they said "the act-now items" or "the baseline gaps", list them back in one line each and ask which to raise (default: all act-now items).
+- **The act-now list isn't in this conversation** (ph-help ran in another session): rebuild it from `product/baseline.md` and initiative files with ph-help's act-now rule (safety, privacy, legal or data-loss risks affecting real users today), then check `product/changelog.md` and the code repo for anything already handled. Show the rebuilt list and ask before writing anything.
 - Skip anything already raised: check `product/issues.md` and, if connected, search the `~~project tracker` for the same title or ID.
 - Each item that is really a **product decision** (e.g. "build the deletion or change the policy") is still raised, but as a decision issue for the owner, with the options; say so in the title ("Decide: …").
 
@@ -33,8 +34,11 @@ Before filing, check every issue against the house rules in `product.md`:
 - If the tracker or repo is **public**, say so and ask before filing anything that describes a security or privacy weakness; offer a private tracker, a private note, or `product/issues.md` instead.
 
 ### 4. File them
-- **Tracker connected** (`~~project tracker`, or `gh` for GitHub Issues when the code repo is on GitHub): show the user the list of titles and where they'll go, ask once, then create them. Add a label `product-harness` so they can be found later.
-- **No tracker**: write them to `product/issues.md` (append; IDs `ISS-001`…). A coding agent can be pointed at this file.
+- **Where:** read the **Issue tracker** section of `product/product.md`. If it's missing, ask the tracker questions from ph-setup-product (tool, where, how it's reached, an example ticket for the fields, public or private) in one message, and save the answers to `product.md`.
+- **Ask once, before filing,** unless `product.md` says "file without asking": show the titles and the destination for each (tracker, or `product/issues.md` only for anything kept off a public tracker). Then file them all. Don't finish the run with "should I also file these?"
+- **Fill the tracker's own fields** from the field table in `product.md` (issue type, priority scale, components, title style); put the template's sections into the description. Add the label `product-harness` so the issues can be found later.
+- **How to file**, by what `product.md` says: the host's connector; a signed-in command-line tool (`gh issue create`, `glab issue create`, `az boards work-item create`, `jira issue create`); or, for web-only and custom tools, the user's browser: open the new-ticket page, fill the fields, and **let the user press submit** (never submit a form in someone's browser without them seeing it). If none works, write paste-ready text per issue.
+- **No tracker** (`none`): `product/issues.md` is the destination. A coding agent can be pointed at this file.
 - Either way, record each issue in `product/issues.md` with its tracker link and status `open`, so `ph-verify-fixes` can find them.
 - Add a line to `product/changelog.md` (or the initiative's `changelog.md` if the items came from an initiative).
 

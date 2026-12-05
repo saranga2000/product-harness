@@ -26,6 +26,23 @@ updated: <YYYY-MM-DD>
 | Analytics / dashboards | <tool, connected or not> | |
 | Feedback (tickets, chat, reviews) | <tool, connected or not> | |
 
+## Issue tracker
+| Setting | Value |
+|---|---|
+| Tool | <GitHub Issues / Jira / Linear / Azure DevOps / custom web tool / none: product/issues.md> |
+| Where | <repo, project key, team or board; issue type> |
+| Reached by | <connector / gh, glab, az, jira CLI / browser / user pastes> · <✅ / ⚠️ / ❌> |
+| Visible to | <public / private> |
+| Filing | <ask each time / file without asking> |
+
+**Fields** (structure copied from an example ticket, not its content):
+| Field | Required | Allowed values / format |
+|---|---|---|
+| Title | yes | <style, e.g. "Area: problem"> |
+| Description | yes | <section layout> |
+| <Priority> | | <scale> |
+| <Labels / components> | | <values; always add `product-harness`> |
+
 ## House rules
 - **Never copy:** <e.g. children's names and work, customer names, secrets>; people are summarised by role
 - **`product/` in git:** <committed / in .gitignore>
