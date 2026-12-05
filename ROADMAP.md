@@ -85,6 +85,9 @@ product/<initiative>/
   08-spec/ (SPEC.md, acceptance.feature, tasks.md)  exports/
 ```
 Each file has front matter (`stage`, `status`, `sources`, `gate`) so the pipeline can tell what is done and what is out of date.
+Initiatives can nest: `profile.md` may name a `parent:` initiative (e.g. a war-room whose biggest funnel step becomes its own initiative). Child initiatives inherit the parent's evidence and metrics; the full portfolio view comes in v2.
+
+**Evidence conflicts:** when sources disagree (same metric, different values, definitions or dates), the harness flags the conflict in the insights and asks which to trust. It never quietly picks one.
 
 ## 4. Releases
 
@@ -142,5 +145,5 @@ Built in focused sessions on a Claude Pro plan, one stage per session (≈1–3 
 - v1 playbooks: Solo 0→1 feature, Scaling feature; others tracked in v1.1 / Later
 - Past-role documents: OK to use as private reference and private replay tests; never published
 
-## 8. Open questions
-1. Which 2–3 past initiatives from the private library make the best replay tests? (Candidates tracked privately.)
+- Private replay tests chosen (details tracked privately): (1) a cross-team war-room plus a drill-down into its largest component (parent + child initiative), (2) a 0→1 multi-domain enterprise platform (prioritisation + pricing), (3) an internal platform's strategic options review
+- The replay tests mostly match v1.1 / Later playbooks. In v1.0 they run under the Scaling playbook as stress tests; later they become the acceptance tests for their own playbooks.
