@@ -41,7 +41,7 @@ Traditional AI Agent tutorials teach agent architecture through dry, academic de
 
 | Module | PM Real-World Workflow | Target Audience Value | Core AI Agent Primitive | Code Deliverable |
 | :--- | :--- | :--- | :--- | :--- |
-| **Module 00: Baseline** | **Raw Signal Synthesis**<br>Sorting through customer discovery calls, noisy Slack channels, and angry support tickets. | Stop wasting 10+ hours manually aggregating feedback; eliminate feature-request bias. | **System Prompting & Role Constraints**<br>Context window management, persona injection, noise rejection heuristics. | [`01_raw_draft_agent.py`](modules/module-00-baseline/01_raw_draft_agent.py)<br>Turns messy interview logs into a structured 1-page PRD. |
+| **Module 00: Baseline** | **Raw Signal Synthesis**<br>Sorting through customer discovery calls, noisy Slack channels, and angry support tickets. | Stop wasting 10+ hours manually aggregating feedback; eliminate feature-request bias. | **System Prompting & Role Constraints**<br>Context window management, persona injection, noise rejection heuristics. | [`01_raw_draft_agent.py`](learn/module-00-baseline/01_raw_draft_agent.py)<br>Turns messy interview logs into a structured 1-page PRD. |
 | **Module 01: Grounding** | **Grounded Insights**<br>Validating customer complaints against live analytics metrics and competitor offerings. | Ground hypotheses in hard data; eliminate hallucinations and unverified claims. | **Tools, Function Calling & RAG**<br>External API connectors, SQL query tools, web search retrieval. | `02_grounded_researcher.py`<br>Agent querying database metrics & competitor docs to validate problem severity. |
 | **Module 02: Collaboration** | **Specialist Inputs**<br>Getting structured feedback from UX Design, Data Engineering, and Go-To-Market leads. | Replicate a 4-person cross-functional PM review panel asynchronously in seconds. | **Multi-Agent Sub-Tasking & Swarms**<br>Specialized subagent personas, communication protocols, role boundaries. | `03_cross_functional_panel.py`<br>Specialized UX, Tech, and Business agents red-teaming the PRD. |
 | **Module 03: Governance** | **Executive Greenlight**<br>Presenting to the VP of Product and CPO for budget approval and strategic alignment. | Prepare bulletproof proposals; catch blind spots before executive reviews. | **Evaluator-Optimizer Review Loops**<br>Self-reflection loops, critique scoring rubrics, iterative revision cycles. | `04_executive_review_loop.py`<br>CPO Gatekeeper agent demanding revisions until rubric threshold is met. |
@@ -90,7 +90,7 @@ GEMINI_API_KEY=AIzaSyYourActualKeyHere
 Run the initial agent to synthesize messy customer notes into your first 1-pager PRD:
 
 ```bash
-python modules/module-00-baseline/01_raw_draft_agent.py
+python learn/module-00-baseline/01_raw_draft_agent.py
 ```
 
 The agent will read `sample_notes.txt`, filter out distractions, perform root cause analysis, and output `draft_prd.md`.

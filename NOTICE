@@ -6,3 +6,9 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 Third-party content:
 Portions of this project may be adapted from Apache-2.0 licensed works.
 Each such portion is attributed below with its source and license.
+
+- Anthropic knowledge-work-plugins (https://github.com/anthropics/knowledge-work-plugins),
+  Copyright Anthropic, licensed under the Apache License 2.0.
+  Adapted: the tool-agnostic "~~category" connector placeholder convention (CONNECTORS.md),
+  and ideas for confidence levels and triangulation in research synthesis
+  (shared/conventions.md, skills/ph-discover). Text was rewritten, not copied.
