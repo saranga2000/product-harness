@@ -1,14 +1,29 @@
 ---
 initiative: export-reliability
 stage: define
-version: 1
-status: draft
+version: 2
+status: approved
 playbook: scaling-feature
-inputs: [01-insights.md, 02-hypotheses.md (v2), 03-validation/results.md, decisions.md, evidence/index.md]
+inputs: [01-insights.md, 02-hypotheses.md (v2), 03-validation/results.md, 06-reviews/review-v1.md, decisions.md, evidence/index.md]
 updated: 2026-12-05
 ---
 
 # PRD: Export reliability
+
+## Revision notes (v2, after review v1)
+| Review issue | What changed |
+|---|---|
+| 1 (blocker) masking covers only 3 field types | **Addressed:** R5 now masks every column an admin tags as personal data; email, phone and name are tagged by default. Getting the auditor's field list is a dependency before stage 1 (owner: PM) |
+| 2 unsourced 2-million-row limit | **Addressed:** limit removed from R1; Engineering sets it from the largest export of the last 8 weeks (open question, owner: Data) |
+| 3 metric definition vs baseline | **Addressed:** primary metric is "finished", as in the baseline; "link opened within 7 days" added as a leading indicator |
+| 4 preview crash in the PRD | **Addressed:** R8 removed; raised as a bug with P4 and the Safari bug (Non-goals) |
+| 5 small stage-1 sample | **Addressed:** stage 1 is 25% of accounts with large exports; guardrail measured on all stage-1 exports together |
+| 6 masking not visible | **Addressed:** R5 acceptance check: masked exports say so |
+| 9 permission changes not logged | **Addressed:** added to R6 |
+| 11 written date to the customer | **Addressed:** added to Risks |
+| 7 10k-row line | **Deferred** to technical design: Engineering may try in-page first; R2's check stays |
+| 8 R9 priority | **Declined** for now: email and in-app notice suffice for stage 1; "can't find my export" tickets measured as a counter-metric |
+| 10 packaging of controls | **Deferred:** owner Head of Sales, by 2026-05-01 (Risks) |
 
 ## Context
 We sell an analytics product to companies; their analysts export raw data as CSV files for reports in Excel, Python and their own tools. Large exports usually fail, and nobody on the customer's side can control who exports personal data. A $210k customer's renewal depends on fixing the second problem by 30 September 2026 [INT-03, DOC-02].
@@ -26,13 +41,14 @@ Accounts that hit failed exports hold **34% of our Enterprise and Mid-Market rev
 ## Goals and metrics
 | Metric | Kind | Baseline (value, source, window) | Target | Measured when |
 |---|---|---|---|---|
-| Large-export success rate (exports of 10k+ rows that finish and are downloaded) | Primary | 51%: 1,748 of 3,416 [MET-01], 4 weeks from 2026-02-02 | ≥95% in rollout stage 1; 95–99% at full rollout | End of each rollout stage |
+| Large-export success rate (exports of 10k+ rows that finish) | Primary | 51%: 1,748 of 3,416 [MET-01], 4 weeks from 2026-02-02 | ≥95% in rollout stage 1; 95–99% at full rollout | End of each rollout stage |
+| Finished large exports whose link is opened within 7 days | Leading | none (new) | ≥90% | Weekly from stage 1 |
 | Failed large exports per week | Leading | ~400 [MET-01] | <40 | Weekly from stage 1 |
 | Enterprise + Mid-Market accounts with a failed export in 8 weeks | Leading | 29 accounts, $2,035k ARR [MET-03#t1] | ≤3 | 8 weeks after full rollout |
 | Export controls live for the $210k account | Business | not available [DOC-02] | In production and confirmed by the customer by 2026-09-30 | Before 2026-09-30 |
-| Exports containing personal-data columns, per account | Counter-metric: **pause rollout if up >10%** vs the 4 weeks before | No baseline yet: needs the `export_completed` event (R7) | ≤ +10% | Weekly during rollout |
+| Share of exports containing personal-data columns, across all exports in the rollout group | Counter-metric: **pause rollout if up >10%** vs the same accounts in the 4 weeks before | No baseline yet: needs the `export_completed` event (R7) | ≤ +10% | Weekly during rollout |
 | Small-export success rate (<10k rows) | Counter-metric: **roll back if <99.5%** | 99.6% [MET-01] | ≥99.5% | Daily during rollout |
-| Tickets about expired or missing export links | Counter-metric: **investigate if >10 a week** | 0 (new failure type) | <10 a week | Weekly |
+| Tickets about expired, missing or can't-find exports | Counter-metric: **investigate if >10 a week** | 0 (new failure type) | <10 a week | Weekly |
 | Storage cost of finished export files | Counter-metric | none (new cost) | **Assumption:** a monthly cap set by Engineering before stage 1 | Monthly |
 
 ## Who it's for
@@ -60,14 +76,13 @@ Accounts that hit failed exports hold **34% of our Enterprise and Mid-Market rev
 ## Requirements
 | ID | Priority | Requirement (observable behaviour) | Traces to | Acceptance check | Confidence |
 |---|---|---|---|---|---|
-| R1 | P0 | An export of any size up to 2 million rows finishes in the background; the user can leave the page and is notified in the product and by email with a link when the file is ready | H3, P1 [MET-01, MET-03#t3, DOC-04] | A 500k-row export started and the tab closed: email and in-app notice arrive, file opens with the right row count | Medium (effect untested until stage 1) |
+| R1 | P0 | An export of any size up to the limit Engineering sets (from the largest export of the last 8 weeks) finishes in the background; the user can leave the page and is notified in the product and by email with a link when the file is ready | H3, P1 [MET-01, MET-03#t3, DOC-04] | A 500k-row export started and the tab closed: email and in-app notice arrive, file opens with the right row count | Medium (effect untested until stage 1) |
 | R2 | P0 | Exports under 10k rows still download immediately, as today | counter-metric [MET-01] | 5k-row export downloads in under 10 s | High |
 | R3 | P0 | Export links work only for the signed-in user who requested the export (and admins); files are encrypted and deleted after 7 days; an expired link says so and offers to re-run | [DOC-03] | Link opened signed out → sign-in page; day-8 link → "expired, run again" | High |
 | R4 | P0 | Customer admins can choose which roles may export | H5 [DOC-02, INT-04] | A role without permission sees export disabled, with who to ask | High |
-| R5 | P0 | Columns tagged as personal data (email, phone, name) are masked in exports unless the user's role has "export unmasked" | H5, H7 [DOC-02, MET-03#g4] | Export by a role without the permission shows masked values in tagged columns | High |
-| R6 | P0 | Every export is recorded: who, when, which columns, row count, masked or not, delivery; kept 13 months; customer admins can view and download the record | H5 [DOC-02, DOC-03] | Admin downloads the log; it contains the test export with all fields | High |
+| R5 | P0 | Every column tagged as personal data is masked in exports unless the user's role has "export unmasked". Admins can tag any column; email, phone and name are tagged by default. A masked export says so in its file name and on the export screen, naming the masked columns and who can grant access | H5, H7 [DOC-02, INT-04, MET-03#g4] | An admin tags a custom column; an export by a role without the permission shows it masked, and the file name and screen say it's masked | Medium: the auditor's field list isn't confirmed yet |
+| R6 | P0 | Every export, and every change to export permissions or personal-data tags, is recorded: who, when, what; kept 13 months; customer admins can view and download the record; nobody can edit or delete entries | H5 [DOC-02, DOC-03] | Admin downloads the log; it contains the test export and a permission change | High |
 | R7 | P0 | A tracking event `export_completed` (account, row count, duration, delivery, personal-data columns yes/no, role) is live 4 weeks before rollout stage 1 | H7 guardrail [data-checks, experiment.md] | The event appears in analytics for both delivery types | High |
-| R8 | P1 | The export screen shows a preview of the first 100 rows only | [DOC-04, INT-02] | A 75k-row preview doesn't crash the tab on an 8 GB laptop | High |
 | R9 | P1 | A user can see their exports from the last 7 days and their status (running, ready, failed, expired) | **Assumption:** needed once exports leave the page | List shows a running and a finished export | Low |
 
 **Assumption (rollout of controls):** existing accounts keep today's behaviour at launch (everyone who can export still can; nothing masked) until an admin turns controls on; new accounts start with masking on. Changing existing accounts' defaults would break analysts' workflows without warning.
@@ -85,12 +100,12 @@ Accounts that hit failed exports hold **34% of our Enterprise and Mid-Market rev
 | Masking inside product screens | Not required by the customer's contract [DOC-03] |
 | Detecting or blocking bot logins | Breach of terms §4.2; handled by account managers [DOC-03] |
 | Slack notifications | Email and in-app notice cover R1; no evidence Slack is needed beyond one request [TKT-01] |
-| CSV columns shifting in Excel (commas in text, P4); export button missing on Safari mobile | Bugs, not product decisions: raise as issues for engineering now [01-insights] |
+| Export preview crashing above ~70k rows; CSV columns shifting in Excel (P4); export button missing on Safari mobile | Bugs, not product decisions: raised as issues for engineering now with ph-raise-issues [DOC-04, 01-insights] |
 | Weather data in exports, Python inside the export dialog, Tableau connector | Rejected as noise in discovery [01-insights] |
 
 ## Rollout and measurement
 1. **Before stage 1:** R7 live for 4 weeks (the guardrail baseline); data-processing terms updated (Legal).
-2. **Stage 1 (2 weeks):** background exports for 10% of accounts with large exports, chosen at random, plus the $210k account (with its agreement) for controls. This is test T4 [experiment.md]. **Stop if** large-export success <80%, personal-data exports per account up >10%, or small-export success <99.5%.
+2. **Stage 1 (2 weeks):** background exports for 25% of accounts with large exports, chosen at random (about 15 accounts and ~430 large exports [MET-03#t3]), plus the $210k account (with its agreement) for controls. This is test T4 [experiment.md], widened from 10% to 25% after review v1. **Stop if** large-export success <80%, personal-data exports up >10% across all stage-1 exports, or small-export success <99.5%.
 3. **Stage 2:** all Enterprise and Mid-Market accounts. **Stage 3:** Growth.
 4. Behind a feature flag per account, so any account can be switched back to today's export in minutes. The PM decides when to widen, from the stage-1 numbers.
 
@@ -98,7 +113,8 @@ Accounts that hit failed exports hold **34% of our Enterprise and Mid-Market rev
 - Legal: data-processing terms cover stored export files, before stage 1 [DOC-03]
 - Data: `export_completed` event (R7), 4 weeks before stage 1
 - Customer: the $210k account agrees to join stage 1 and confirms the controls meet its auditor's list [DOC-02]
-- Field tagging: personal-data columns must already be tagged for R5. **Assumption:** tags exist for email, phone and name (G4 counted them [MET-03#g4]); other personal fields are not covered
+- Customer: the auditor's list of fields that count as identifiers, confirmed in writing, and tagged in the customer's account before stage 1 (owner: PM; asked in T5 but not in DOC-02)
+- Field tagging: email, phone and name are already tagged [MET-03#g4]; R5 lets admins tag the rest
 
 ## Risks and open questions
 | Risk / question | Owner | How it gets resolved | By when |
@@ -106,6 +122,9 @@ Accounts that hit failed exports hold **34% of our Enterprise and Mid-Market rev
 | Background exports may not reach 95% (effect untested) | Eng lead | Stage 1 = T4 measures it | Stage 1 end |
 | Revenue at risk is confirmed only for $252k (2 renewals); the case rests on revenue touched (H2 inconclusive, accepted) | PM | Re-check renewal notes next quarter | 2026-07-01 |
 | The 9-week estimate is rough; a slip eats the buffer to the 30 Sep deadline | Eng lead | Estimate after technical design; controls (R4–R6) first if it slips | 2026-04-17 |
+| Largest export we must support (sets R1's limit) | Data | Largest row count requested in the last 8 weeks | 2026-04-17 |
+| No written delivery date to the customer before the technical design confirms the estimate | PM, Legal | Date shared after 2026-04-17 | 2026-04-17 |
+| Are controls in every plan or Enterprise-only? | Head of Sales | Packaging decision | 2026-05-01 |
 | Storage cost unknown | Eng lead | Cap set before stage 1 | Before stage 1 |
 | Bot exports unmeasured (G3): session logs kept only 14 days | Data | Keep logs longer, or drop G3 | 2026-05-01 |
 | Do other regulated accounts need more than the $210k customer's list? | PM | Share R4–R6 with 2 more regulated accounts before stage 2 | Before stage 2 |
@@ -117,12 +136,11 @@ Accounts that hit failed exports hold **34% of our Enterprise and Mid-Market rev
 | R3 | — (constraint) | DOC-03 | T5 internal review |
 | R4, R5, R6 | H5 | DOC-02, DOC-03, INT-04, MET-03#g4 | T5 confirmed |
 | R5, R7 | H7 (guardrail) | MET-03#g4 | Not tested; R7 enables it |
-| R8 | — (bug found in T3) | DOC-04, INT-02 | — |
 | R9 | — | none | **Assumption** |
 
 ## Checklist (scaling-feature, define)
-- ✅ ⛔ Every P0 requirement cites evidence or a validated hypothesis (R1–R7; R1's effect size is untested, marked Medium)
-- ✅ Primary metric, leading indicators and counter-metrics defined, with baselines; one counter-metric (personal-data exports) has no baseline yet, and R7 creates it
+- ✅ ⛔ Every P0 requirement cites evidence or a validated hypothesis (R1–R7; R1's effect size and R5's field list are open, marked Medium)
+- ✅ Primary metric, leading indicators and counter-metrics defined, with baselines; the primary metric now matches its baseline's definition; one counter-metric (personal-data exports) has no baseline yet, and R7 creates it
 - ✅ Each requirement group lists expected impact **and** expected regression
 - ✅ Constraints stated before solutions
 - ✅ Non-goals and rejected requests listed with reasons

@@ -35,7 +35,10 @@ The harness's output for each stage is in `product/export-reliability/`:
 | `01-insights.md` | ph-discover-problems | The analysis: see below |
 | `02-hypotheses.md` | ph-generate-hypotheses | Seven testable bets, the riskiest one (how much revenue is affected), and a test for each with success and kill criteria fixed in advance |
 | `03-validation/` | ph-validate-hypotheses | `plan.md` (status of every test), `data-checks.md` (checks already run on the metrics, plus queries for the data team), and ready-to-use kits: customer review call, fake-door button, staged experiment |
-| `decisions.md` | all | Decisions only the user can make (Discover → Hypothesize: Proceed) |
+| `03-validation/results.md` | ph-validate-hypotheses (results) | Results from fictional query outputs, an engineering note, a renewal check and a customer call (`inputs/results/`), scored against criteria fixed beforehand: 3 confirmed, 1 inconclusive |
+| `05-prd.md` | ph-write-prd | Full PRD (v2): background exports plus export controls in one release, metrics with baselines and guardrails, rejected options with reasons, revision notes |
+| `06-reviews/` | ph-review-prd | `review-v1.md` (evidence check, checklist, six reviewers, 1 blocker → Revise) and `review-v2.md` (re-review → Ready) |
+| `decisions.md` | all | Decisions only the user can make: Discover, Validate, two PRD reviews |
 | `changelog.md` | all | What changed in which document, and why |
 
 **In `01-insights.md`, notice how the harness:**
