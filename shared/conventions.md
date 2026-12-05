@@ -135,6 +135,7 @@ Artifacts get forwarded to engineers, executives and new team members, so **writ
 - Plain language. Prefer the plain phrase to the jargon ("the server cuts requests off after 60 seconds" rather than "p95 hits the gateway timeout"). Where a technical or business term is needed, keep it and explain it in a closing **Terms used** section (only the terms actually used).
 - Tables for comparisons; bullets for lists; short paragraphs for reasoning.
 - Separate **what we know** (cited), **what we believe** (assumptions) and **what we must find out** (gaps).
+- Name the two places consistently: **the Product Harness** (the installed skills) and **the product folder** (`product/` in the user's project, where all artifacts go). Never call the product folder "the harness folder".
 - Keep artifacts as short as the playbook allows. Depth is set by the playbook, not by how much there is to say.
 
 ## 9. Connectors

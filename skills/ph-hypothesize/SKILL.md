@@ -17,6 +17,7 @@ Read first: [shared conventions](../../shared/conventions.md). Then the initiati
 - Check staleness (conventions §6): if `evidence/index.md` or `profile.md` changed after `01-insights.md` was written, warn before relying on it.
 - Read `decisions.md`: respect what the user decided at the discover gate (scope cuts, accepted risks, overrides).
 - If `02-hypotheses.md` exists, this is a **revision**: update it, bump `version`, keep killed hypotheses visible with their result.
+- **Backfill mode** (the product is already built, but its bets were never written down or tested; `product/baseline.md` exists): every built feature and design choice is an **untested bet** that someone needs it and it works for them. Extract these from the baseline (cite `[BAS#…]`), state them as hypotheses with `Confidence today` based on real outside evidence only (usage by the builder's own household or team counts as one source), and mark which ones further engineering depends on. Tests in backfill mode should need **no new code** where possible: conversations, surveys, fake doors, looking at existing usage. Say plainly how much has been built on untested bets; that's useful, not a criticism.
 
 ### 2. Draft hypotheses in layers
 Work through the layers in order; a later layer is pointless if an earlier one is false.

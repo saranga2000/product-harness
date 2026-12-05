@@ -18,7 +18,11 @@ In Claude Code, type:
 /plugin install product-harness@product-harness
 ```
 
-To get updates later: `/plugin marketplace update product-harness`.
+When asked where to install, choose **for you (user scope)**, so the skills work in every folder, including a separate product folder. From a terminal the same is `claude plugin install product-harness@product-harness --scope user`.
+
+**Lost at any point?** Type `/product-harness:ph-help`. It looks at where things stand, asks what's on your mind and suggests the next step.
+
+**Updates:** type `/product-harness:ph-upgrade` (or run `claude plugin marketplace update product-harness` then `claude plugin update product-harness@product-harness`), then restart Claude Code. New skills arrive with the update.
 
 <details><summary>Installing from a local copy (unreleased versions, or working on the harness itself)</summary>
 
@@ -54,7 +58,7 @@ You get `product/product.md` and a check that each source can be reached.
 /product-harness:ph-baseline
 ```
 
-It reads the code, docs, slides and screens from setup and writes `product/baseline.md`: what the product does today, for whom, what data it handles, what can be measured, and where the docs and the code disagree. Read its "surprising findings" first. New idea? Skip this step.
+It reads the code, docs, slides and screens from setup and writes `product/baseline.md`: what the product does today, for whom, what data it handles, what can be measured, and where the docs and the code disagree. Read its "surprising findings" first, and fix any **act-now** items it lists (safety, privacy, data loss) directly. Not sure which initiative to pick next? Run `/product-harness:ph-help`. New idea? Skip this step.
 
 ## 4. Start an initiative and add evidence
 
@@ -98,7 +102,7 @@ Read each file it writes. When it asks **Proceed / Revise / Kill / Park**, that'
 The [data-export example](../examples/data-export/README.md) is a fictional company with interviews, tickets and metrics already in place. Open that folder in Claude Code, run the commands in its "Try it yourself" section, and compare your output with ours.
 
 ## If something goes wrong
-- **"Unknown command"**: check the install with `/plugin` and make sure the plugin is enabled. Commands are namespaced: `/product-harness:ph-setup`, not `/ph-setup`.
+- **"Unknown command" or "the skill wasn't available in this session"**: the plugin was probably installed for one project only, or installed after the session started. Install it for you (user scope, see step 1) and restart Claude Code. `/plugin` shows what's installed and where. Commands are namespaced: `/product-harness:ph-setup`, not `/ph-setup`.
 - **Files appear in the wrong place**: the harness writes to `product/` in the folder your AI tool was opened in. Reopen it in your product's folder.
 - **It can't read your Drive or repo**: connect Google Drive in your tool's settings, or clone the repo locally, then re-run `/product-harness:ph-setup` to re-check.
 - **It asks for things you already gave it**: check the files are inside `product/` and listed in `product/product.md` or the initiative's `evidence/index.md`.

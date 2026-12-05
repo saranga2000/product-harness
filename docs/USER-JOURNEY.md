@@ -21,7 +21,7 @@ Install it into your AI tool of choice. Claude tools work today; the others get 
 | **ChatGPT, Gemini, Microsoft Copilot** chat apps | Uploaded as a project / custom instructions; fewer automatic steps | v1.1 beta |
 | Company agent platforms from OpenAI, Google, Microsoft | Org-wide deployment | Later (v2) |
 
-All of them use the same skills, so the documents look the same whichever tool you use.
+All of them use the same skills, so the documents look the same whichever tool you use. To update later, type `/ph-upgrade`: new skills come with it.
 
 ## Phase 2: Set up your product (once per product, in chat)
 
@@ -45,7 +45,7 @@ It creates `product/product.md`, checks it can reach each source, and tells you 
 | Report back | "Talked to 4 parents, here are my notes" + `/ph-validate` | Results scored against the criteria set *before* the test; **Proceed / Pivot / Kill?** | `03-validation/results.md` |
 | Define and review *(coming in v1)* | `/ph-define`, `/ph-review` | A PRD, then critiques from each function's point of view (design, engineering, data, legal…); **approve?** | `05-prd.md`, `06-reviews/` |
 
-Not sure what's next? Ask `/ph-run` *(coming in v1)*: it reads the folder, shows where each initiative stands and what's missing, and suggests the next step.
+Not sure what's next? Type `/ph-help`. It reads the product folder, shows where things stand and anything that needs fixing now, asks **"what's on your mind?"** and recommends one next step. For a product that was built before anyone validated it, it suggests **backfilling**: write down the bets the product already makes, find the riskiest, and test them with real users before spending more engineering time. Later, `/ph-run` *(coming in v1)* will run the stages one after another for you.
 
 ## Phase 4: Build (you or your developers, any coding tool)
 

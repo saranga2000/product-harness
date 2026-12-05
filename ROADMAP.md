@@ -35,6 +35,8 @@
 8. LEARN         (loop)           after launch: feedback + updated metrics → /ph-discover revision → next iteration
    anytime       /ph-export       → .docx / .pptx / Google Docs / Google Slides (via the host's Drive connector)
    anytime       /ph-update       stakeholder status update from current artifacts
+   anytime       /ph-help         interactive guide: where things stand, "what's on your mind?", recommends the next step (incl. backfilling hypotheses for products built before validation)
+   anytime       /ph-upgrade      update the harness itself (all skills, new ones included); fixes install-scope problems
    orchestrator  /ph-run          runs the playbook end to end, pausing at each human decision
 ```
 
@@ -110,6 +112,7 @@ Initiatives can nest: `profile.md` may name a `parent:` initiative (e.g. a war-r
 **Connectors:** files (always), Google Drive / Docs / Sheets (also export and comment collection), product analytics, tickets & chat. All through the host's existing connectors/MCP, with file fallback.
 
 ### v1.0: core (week 1)
+- `/ph-help` (interactive next-step guide) and `/ph-upgrade` (update the harness)
 - `/ph-setup`: product set-up in chat (new/existing, audience, org, code/doc/screen/data locations, house rules, coding tool) → `product/product.md`
 - `/ph-baseline`: understand an existing product (code in any git host, PRDs, docs, slides, screenshots, mocks or the live UI) before starting initiatives
 - `/ph-start` intake with **2 playbooks: Solo 0→1 feature, Scaling feature**
@@ -147,7 +150,7 @@ Each day ends with a commit on a `feat/` branch (Claude commits, the user pushes
 |---|---|---|---|---|---|---|
 | 1 | v1.0 | Plugin manifests, `shared/conventions.md`, `CONNECTORS.md`, playbook catalog + **solo-0to1** + **scaling-feature**, **ph-start**, **ph-discover**, fictional example inputs, Module 00 → `learn/` | Intake + playbooks; evidence-first insights; conflict flagging; nested initiatives (convention) | Smoke test: example through start + discover | Review `01-insights.md` quality | ✅ done |
 | 2 | v1.0 | Dogfood: run **ph-start** + **ph-discover** on the K-12 app. Then **ph-hypothesize**, **ph-validate** (check against existing data; research plans for gaps: interview guide, survey, queries, instrumentation; MVP/prototype spec for a coding agent) | Hypotheses + validation loop; grounding in data; "no evidence → plan to get it" | Both examples through hypothesize + validate | Pick the K-12 initiative; decide its gates | ✅ skills + export example done; K-12 run moves to a product-builder session |
-| 3 | v1.0 | **ph-setup** (product set-up in chat → `product/product.md`; ph-start inherits it) + **ph-baseline** (existing product → `product/baseline.md`: feature inventory from code + docs, users, data handled, metrics available, docs vs code disagreements, open questions; screenshots/live UI where the host can see them) | Works for existing products, not only new ideas (the PM-joins-a-company case) | K-12 TA run fresh **in its own session, by the product builder** (installed per QUICKSTART): baseline → start → discover → hypothesize → validate; private test on another unreleased app | Run the K-12 session as the product builder; report friction | |
+| 3 | v1.0 | **ph-help** (interactive guide; backfill mode in ph-hypothesize), **ph-upgrade** (self-update), **ph-setup** (product set-up in chat → `product/product.md`; ph-start inherits it) + **ph-baseline** (existing product → `product/baseline.md`: feature inventory from code + docs, users, data handled, metrics available, docs vs code disagreements, open questions; screenshots/live UI where the host can see them) | Works for existing products, not only new ideas (the PM-joins-a-company case) | K-12 TA run fresh **in its own session, by the product builder** (installed per QUICKSTART): baseline → start → discover → hypothesize → validate; private test on another unreleased app | Run the K-12 session as the product builder; report friction | |
 | 4 | v1.0 | **ph-define** (PRD: lean for solo, full for scaling; impact *and* regression; counter-metrics), **ph-review** (checklist, critique personas, optional rubric, human decision → `decisions.md`) | PRD; cross-functional review; four gate kinds; human-decided gates | Example through define + review | Play decision-maker at the review gate | |
 | 5 | v1.0 | **ph-handoff** (SPEC.md, acceptance.feature, tasks.md, written for the coding tool chosen at setup), **ph-export** (docx / pptx locally; Google Docs via host connector), **ph-run** (orchestrator) | Coding-agent handoff; one-command export; end-to-end run | Example complete end to end; export to Word and Google Docs | Open the exported docs | |
 | 6 | v1.0 | Install and run in real hosts; first eval cases (`evals/`, `claude plugin eval`); private replay test 1 (war-room → drill-down) under scaling-feature | Verified Claude Code + Cowork support; evals | Plugin runs for you, not just for me | Run it in Claude Code **and** Cowork; judge replay output vs what your team concluded | |

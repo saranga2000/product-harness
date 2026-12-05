@@ -91,7 +91,7 @@ head = [
 cols = [(96, "STEP"), (318, "YOU TYPE"), (566, "YOU GET (IN YOUR PROJECT)"), (806, "YOU DECIDE")]
 head += [text(x, 110, t, 11.5, "#64748b", 700) for x, t in cols]
 foot = [f'<rect x="40" y="{H-52}" width="880" height="34" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>',
-        text(480, H - 30, "Anytime (coming in v1): /ph-run \"what's next?\" · /ph-export to Word, PowerPoint or Google Docs · every claim cites a source", 12.5, "#334155", anchor="middle")]
+        text(480, H - 30, "Anytime: /ph-help \"what should I do next?\" · /ph-upgrade to get new skills · coming: /ph-run, /ph-export", 12.5, "#334155", anchor="middle")]
 
 svg = "\n".join(head + lines + body + foot + ["</svg>"]) + "\n"
 Path(__file__).with_name("user-journey.svg").write_text(svg)

@@ -52,7 +52,7 @@ One message, grouped, each with your guess so the user can say "yes" or correct 
 Reply with a short summary and **one** recommended next step:
 - **Existing product** (built or live): `ph-baseline`, which uses the sources just listed
 - **New idea:** `ph-start "<the idea or problem in one line>"`
-- Mention `ph-run` ("what's next?") for anyone who prefers to be guided step by step.
+- Mention `ph-help` ("what should I do next?") for anyone who prefers to be guided step by step.
 
 ## Rules
 - One or two rounds of questions, never an interrogation. Defaults are fine and can be changed later by re-running ph-setup.

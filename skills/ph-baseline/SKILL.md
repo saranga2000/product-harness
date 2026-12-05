@@ -52,7 +52,7 @@ Use [the template](templates/baseline.md). Every statement cites its sources; ma
 ### 5. Check and hand off
 - Run a short self-check, shown as ✅ / ⚠️ / ❌: every feature row has a source; every status comes from code or screens, not docs alone; doc/code disagreements recorded; no personal data or secrets copied; open questions listed.
 - Front matter: `stage: baseline`, `version`, `updated`, `inputs` (sources).
-- Reply in chat with: the product in two sentences, the 3 most surprising findings (usually doc/code disagreements or missing pieces), the open questions, and the next step: `ph-start` for an initiative, which will cite this baseline.
+- Reply in chat with: the product in two sentences, the 3 most surprising findings (usually doc/code disagreements or missing pieces), the open questions, and the next step: `ph-help` to choose what to work on (or `ph-start "<question>"` if the user already knows), which will cite this baseline. List any **act-now** risks (safety, privacy, data loss affecting real users today) separately at the top.
 
 ## Rules
 - Describe what is there; don't judge or propose changes. Opinions belong in ph-discover and later stages.
