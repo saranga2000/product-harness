@@ -56,6 +56,7 @@ Before writing, check that you have these. Ask the user for anything missing, in
 - **Context, Summary and Terms used** per conventions §8. The summary states the ask: what decision or support is needed from readers.
 
 ### 7. Check and save
+- **Self-check before the checklist:** (1) every number in the requirements and metrics (limits, thresholds, sizes) has a citation or an **Assumption** label; (2) each metric's target is defined the same way as its baseline; (3) bugs that validation or discovery said to fix now are **not** requirements: list them under Non-goals as "raise with ph-raise-issues".
 - Run the playbook's **define checklist** (✅ / ⚠️ / ❌), plus production readiness if it applies. Put the results at the end of the PRD. Blocking (⛔) failures are listed first.
 - If the playbook offers a rubric and the profile or user wants it, add it, levels in words, no averaged score.
 - Save `05-prd.md` with front matter `stage: define`, `status: draft`. Add a line to `changelog.md`. Define is not a decision point in v1 playbooks; review is.
