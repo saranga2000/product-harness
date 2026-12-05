@@ -33,7 +33,9 @@ The harness's output for each stage is in `product/export-reliability/`:
 | `profile.md` | ph-start | The initiative framed as a problem (not a feature), and the playbook chosen (*scaling-feature*) with the reason |
 | `evidence/index.md` | ph-start | Every source registered with an ID (`INT-01` = interview 1, `MET-01` = metrics file …) and a reliability rating |
 | `01-insights.md` | ph-discover | The analysis: see below |
-| `decisions.md` | all | Decisions only the user can make; the Discover → Hypothesize one is still *pending* |
+| `02-hypotheses.md` | ph-hypothesize | Seven testable bets, the riskiest one (how much revenue is affected), and a test for each with success and kill criteria fixed in advance |
+| `03-validation/` | ph-validate | `plan.md` (status of every test), `data-checks.md` (checks already run on the metrics, plus queries for the data team), and ready-to-use kits: customer review call, fake-door button, staged experiment |
+| `decisions.md` | all | Decisions only the user can make (Discover → Hypothesize: Proceed) |
 | `changelog.md` | all | What changed in which document, and why |
 
 **In `01-insights.md`, notice how the harness:**
@@ -45,10 +47,19 @@ The harness's output for each stage is in `product/export-reliability/`:
 6. **Names the gaps** that matter for the decision, each with the cheapest way to close it.
 7. **Cites everything.** Every claim carries evidence IDs in [brackets]; anything without evidence is labelled an assumption.
 
+**In `02-hypotheses.md` and `03-validation/`, notice how the harness:**
+1. **Picks the riskiest bet, not the most exciting one.** Revenue affected (H1) goes first because Sales and analytics disagree by more than 2×, and the answer decides whether this is a priority at all.
+2. **Puts a cheap option next to the expensive one.** Streaming exports capped at 100k rows (H4) would fix 85% of failures; background exports (H3) must earn their extra cost.
+3. **Names what might get worse.** Making bulk export easier could make uncontrolled export of personal data easier (H7), so it gets a guardrail metric.
+4. **Uses existing data before asking for anything.** Four checks run on the metrics file first; one of them already confirms the 60-second cutoff.
+5. **Writes kits you can use as-is:** a real message to the customer, real button copy with honesty rules, an experiment with a stop rule.
+
 ## Try it yourself
 In Claude Code or Cowork with the Product Harness plugin installed, from this folder:
 ```
 /product-harness:ph-start Enterprise customers can't export data reliably (evidence in inputs/)
 /product-harness:ph-discover
+/product-harness:ph-hypothesize
+/product-harness:ph-validate
 ```
 Then compare your output with `product/export-reliability/`.
