@@ -10,6 +10,9 @@ updated: <YYYY-MM-DD>
 
 # Insights: <initiative name>
 
+## Context
+<2–3 sentences for a reader outside the team: what the product is, who uses it, what triggered this work.>
+
 ## Summary
 <3–5 sentences: the core problem, who it hurts most, how big it is, how sure we are, and the biggest open question.>
 
@@ -57,3 +60,8 @@ updated: <YYYY-MM-DD>
 
 ## Gate: <playbook> discover checklist
 - ✅/⚠️/❌ <item>: <one line>
+
+## Terms used
+| Term | Meaning |
+|---|---|
+| <only jargon actually used above> | <plain-language explanation> |

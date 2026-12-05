@@ -1,7 +1,7 @@
 ---
 initiative: export-reliability
 stage: discover
-version: 1
+version: 2
 status: in-review
 playbook: scaling-feature
 inputs: [profile.md, evidence/index.md]
@@ -10,8 +10,11 @@ updated: 2026-12-05
 
 # Insights: Export reliability
 
+## Context
+We sell an analytics product that records what people do in our customers' apps and websites (clicks, sign-ups, purchases). Customers' analysts regularly **export** that data as spreadsheet files (CSV) to use in Excel, Python or their own reporting tools. In February, complaints about exports grew, so we ran three customer interviews and pulled support tickets, export statistics and competitor information. This document is what that evidence says.
+
 ## Summary
-Bulk export is broken for anything above ~10k rows: nearly half of those exports time out, and every export above 100k rows fails [MET-01]. Enterprise customers absorb this with manual work and risky workarounds (day-by-day slicing, bots logging in with shared admin passwords) [INT-01, INT-02, TKT-02#T-4175]. A second, smaller but more severe problem is **uncontrolled access to exported data**: unmasked PII and no audit trail, which is blocking at least one $210k renewal [INT-03]. How much revenue is at risk overall is the biggest open question: the only estimate is second-hand and conflicts with usage data (C1).
+Exporting large amounts of data is broken. Exports above ~10,000 rows fail almost half the time, and every export above 100,000 rows fails [MET-01]. Larger customers work around this with hours of manual work and risky shortcuts, such as scripts that log in with a shared admin password [INT-01, INT-02, TKT-02#T-4175]. A second, smaller but more serious problem is that **nobody controls who exports what**: files contain customers' personal data unmasked, and there is no record of who downloaded them. This is blocking at least one $210k-a-year renewal [INT-03]. The biggest open question is how much revenue is at risk overall: the only estimate comes second-hand from Sales and contradicts our usage data (C1).
 
 **Evidence base:** 9 sources: 3 INT, 2 TKT (14 tickets + 5 chat messages), 2 MET, 1 DOC, 1 CMP · **Date range:** Feb 2026
 
@@ -19,7 +22,7 @@ Bulk export is broken for anything above ~10k rows: nearly half of those exports
 
 ### P1. Large exports fail, so customers can't get their own data out in bulk
 - **Who:** enterprise and mid-market analysts and data engineers · **Sources:** 2 interviews, 4 tickets, 1 chat message, metrics (3 methods)
-- **Evidence:** exports of 10k–50k rows time out 32.9% of the time, 50k–100k rows 84.4%, >100k rows 100%; small exports (<10k) succeed 99.6% [MET-01]. p95 duration sits at the 60-second gateway timeout [MET-01, MET-02]. About **400 large exports time out every week** (1,600 of 3,416 over 4 weeks) [MET-01].
+- **Evidence:** exports of 10k–50k rows time out 32.9% of the time, 50k–100k rows 84.4%, and over 100k rows every time; small exports (under 10k rows) succeed 99.6% [MET-01]. The server cuts any request off after 60 seconds, and the slowest exports all stop at exactly 60 seconds, so large exports are simply running out of time [MET-01, MET-02]. About **400 large exports fail every week** (1,600 of 3,416 over 4 weeks) [MET-01].
   > "My team literally has to slice dates day-by-day and stitch 7 separate CSVs together in Python." [INT-01]
 - **Severity:** high: a junior data engineer spends ~1.5 hours every Monday on manual exports before an exec meeting [INT-01]; browsers crash on 75k-row exports [INT-02, TKT-02#T-4126]; customers repeat complaints [TKT-02#T-4101, #T-4144]
 - **Size:** ~854 large-export attempts per week across all workspaces [MET-01]. **Gap G1:** how many *accounts* (and how much ARR) this represents
@@ -102,3 +105,18 @@ Bulk export is broken for anything above ~10k rows: nearly half of those exports
 - ✅ Segments/personas distinguished, including conflicting needs
 
 **Decision needed (playbook decision point):** Proceed to ph-hypothesize / Revise / Kill / Park, pending the user's choice.
+
+## Terms used
+| Term | Meaning |
+|---|---|
+| CSV | A plain-text spreadsheet file; opens in Excel or Google Sheets |
+| Timeout / 504 error | The server gives up on a request that takes too long (here, 60 seconds) and returns an error instead of the file |
+| ARR | Annual recurring revenue: what a customer pays per year |
+| Enterprise / Mid-Market / Growth | Our pricing plans, from largest customers to smallest |
+| PII | Personally identifiable information: names, emails, phone numbers and similar |
+| Viewer role | The lowest permission level in a customer's account, meant for looking at data, not taking it out |
+| Audit log / audit trail | A record of who did what and when, which regulated customers must be able to show auditors |
+| Renewal | When a customer's yearly contract comes up to be signed again |
+| S3 / webhook | Ways to send data automatically to a customer's own storage or systems |
+| Workspace vs account | One customer (account) can have several workspaces (separate projects), so counts of each differ |
+| Triangulation | Checking a finding with different kinds of evidence (e.g. interviews *and* metrics) |

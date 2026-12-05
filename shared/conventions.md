@@ -122,8 +122,10 @@ Never record a decision the user did not make.
 
 ## 8. Writing style for artifacts
 
+Artifacts get forwarded to engineers, executives and new team members, so **write for a smart reader from outside the team**:
+- Open with a short **Context** paragraph: what the product is, who uses it, and what triggered this work. Take it from `profile.md`; two or three sentences.
 - Lead with the conclusion, then the evidence.
-- Plain language. Define any acronym on first use.
+- Plain language. Prefer the plain phrase to the jargon ("the server cuts requests off after 60 seconds" rather than "p95 hits the gateway timeout"). Where a technical or business term is needed, keep it and explain it in a closing **Terms used** section (only the terms actually used).
 - Tables for comparisons; bullets for lists; short paragraphs for reasoning.
 - Separate **what we know** (cited), **what we believe** (assumptions) and **what we must find out** (gaps).
 - Keep artifacts as short as the playbook allows. Depth is set by the playbook, not by how much there is to say.

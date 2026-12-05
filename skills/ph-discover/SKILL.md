@@ -65,7 +65,7 @@ Describe 2–4 personas or segments that actually appear in the evidence (not in
 List what we **don't know but need to**, most decision-relevant first. For each gap, say why it matters and the **cheapest way to close it** (a query, 3 calls with a specific segment, a survey question, an instrumentation change). These feed ph-hypothesize and ph-validate.
 
 ### 10. Write `01-insights.md` and run the gate
-- Write the artifact from [the template](templates/insights.md) with front matter (conventions §6). Keep it as short as the playbook allows.
+- Write the artifact from [the template](templates/insights.md) with front matter (conventions §6). Keep it as short as the playbook allows. Write for a reader outside the team (conventions §8): a **Context** paragraph first, plain wording, and a **Terms used** glossary at the end.
 - Run this stage's **checklist from the playbook**. Show results as ✅ / ⚠️ / ❌ with one line each. Blocking (⛔) items that fail must be fixed or explicitly overridden by the user (log overrides in `decisions.md`).
 - If the playbook marks discover as a **decision point**, ask the user Proceed / Revise / Kill / Park and record it in `decisions.md`.
 - Add a line to `changelog.md`.

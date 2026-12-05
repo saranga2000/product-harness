@@ -1,23 +1,54 @@
 # Example: Data export reliability (fictional)
 
-A fictional B2B event-analytics company. Its enterprise customers are struggling to get data out.
-Every name, company and number here is made up.
+Every company, person and number here is made up.
+
+## The scenario
+**The company** sells a B2B analytics product: it records what people do in its customers' apps and websites (clicks, sign-ups, purchases) and shows dashboards about it. It has three pricing plans: **Enterprise** (large companies, $90k–$210k a year), **Mid-Market** ($25k–$45k) and **Growth** (small teams, under $10k).
+
+**The feature in question is export.** Customers' analysts download their raw data as CSV files (spreadsheets) to use in Excel, Python or their own reporting tools: for Monday exec reports, marketing analysis, or sharing with outside agencies.
+
+**What happened:** in February 2026, complaints about exports piled up. The product manager:
+- ran three customer interviews: a VP of Analytics at a fintech company, a growth PM at an e-commerce company, and a compliance director at a health-data company
+- pulled the month's export-related support tickets and in-app feedback
+- got export success and failure statistics from the analytics team
+- received an email from Sales leadership claiming export problems come up in most renewal conversations
+- looked at how two competitors handle export
+
+The PM now has a messy pile of evidence: real problems, loud one-off requests, a couple of bugs, and two sources that disagree. **The question for the harness:** what is actually going on, how big is it, and what do we still need to find out before deciding what to build?
 
 ## Inputs (`inputs/`)
 | File | What it is |
 |---|---|
-| `interviews.txt` | 3 customer discovery calls + unfiltered Slack/in-app feedback |
-| `tickets.csv` | 14 support tickets (Feb 2026) with plan and account value |
-| `export-metrics.csv` | Weekly export attempts, successes and timeouts by row count |
-| `account-usage-note.md` | Analytics usage stats **and** a Sales claim that disagree (a deliberate conflict) |
-| `competitor-notes.md` | Two competitors' export capabilities |
+| `interviews.txt` | Notes from the 3 customer interviews + unfiltered Slack / in-app feedback |
+| `tickets.csv` | 14 support tickets (Feb 2026) with each customer's plan and annual value |
+| `export-metrics.csv` | Weekly export attempts, successes and timeouts, grouped by export size |
+| `account-usage-note.md` | Usage statistics from Analytics **and** a Sales claim that contradicts them |
+| `competitor-notes.md` | How two competitors handle export |
 
-## Try it
+## What to look for in the output
+The harness's output for each stage is in `product/export-reliability/`:
+
+| File | Stage | What it shows |
+|---|---|---|
+| `profile.md` | ph-start | The initiative framed as a problem (not a feature), and the playbook chosen (*scaling-feature*) with the reason |
+| `evidence/index.md` | ph-start | Every source registered with an ID (`INT-01` = interview 1, `MET-01` = metrics file …) and a reliability rating |
+| `01-insights.md` | ph-discover | The analysis: see below |
+| `decisions.md` | all | Decisions only the user can make; the Discover → Hypothesize one is still *pending* |
+| `changelog.md` | all | What changed in which document, and why |
+
+**In `01-insights.md`, notice how the harness:**
+1. **Turns requests into problems.** "Send it to S3", "email me a link" and "notify me on Slack" become one problem: *large exports fail, so customers can't get their data out* (P1).
+2. **Checks what people say against data.** Customers say exports time out; the metrics confirm it and show exactly where: above ~10k rows.
+3. **Keeps a rare but serious problem.** Only 3 customers raised data-governance issues (P2), but one has a $210k renewal blocked on it, so it stays near the top.
+4. **Flags the conflict instead of picking a side.** Analytics says 18% of enterprise *workspaces* export; Sales says ~40% of enterprise *accounts* export weekly (C1). The harness explains why they may differ and how to resolve it.
+5. **Rejects noise, with reasons.** Weather data in exports and running Python inside the export dialog are dropped, each with a one-line reason.
+6. **Names the gaps** that matter for the decision, each with the cheapest way to close it.
+7. **Cites everything.** Every claim carries evidence IDs in [brackets]; anything without evidence is labelled an assumption.
+
+## Try it yourself
 In Claude Code or Cowork with the Product Harness plugin installed, from this folder:
 ```
 /product-harness:ph-start Enterprise customers can't export data reliably (evidence in inputs/)
 /product-harness:ph-discover
 ```
-
-## Reference output
-`product/export-reliability/` holds the harness's own output for this example, committed so you can see what each stage produces without running it.
+Then compare your output with `product/export-reliability/`.
