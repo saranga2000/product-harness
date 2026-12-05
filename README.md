@@ -70,6 +70,8 @@ Then open **your own product's folder** and set it up in chat (new or existing, 
 /product-harness:ph-validate-hypotheses
 /product-harness:ph-write-prd
 /product-harness:ph-review-prd
+/product-harness:ph-handoff-to-developers   # spec + tests + tasks for your coding tool
+/product-harness:ph-export-documents        # Word or Google Docs
 ```
 
 Full steps, local installs and troubleshooting: **[docs/QUICKSTART.md](docs/QUICKSTART.md)**. The whole journey, including where files go: **[docs/USER-JOURNEY.md](docs/USER-JOURNEY.md)**.

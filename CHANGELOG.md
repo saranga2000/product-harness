@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.3.1 (unreleased)
+## 0.4.0 (unreleased)
+- New: `ph-handoff-to-developers`: SPEC.md, acceptance.feature (plain Given/When/Then) and tasks.md for your coding tool; gaps become "ask before building" questions, never guesses; tasks can be filed in your tracker and checked by `ph-verify-fixes`
+- New: `ph-export-documents`: Word (built-in converter, standard Python only) or Google Docs via your Drive connector; sources table; reader copies move working notes to an appendix; exports are logged and flagged when stale
+- New: `ph-run-all-stages`: runs the playbook's stages in order and stops at every decision, real-world test and missing input
+- Example: export-reliability now goes end to end (handoff and Word exports)
+
+## 0.3.1
 - `ph-verify-fixes`: checks first whether the builder has done anything yet; new verdicts "in progress" and "waiting on a decision"; asks the owner for pending decisions; never runs the product's own scripts or opens secrets files
 - `ph-setup-product`: asks where issues go (tracker, project, fields from an example ticket, public or private)
 - README: plain "Who this is for"; the course plan moved to `learn/`

@@ -90,11 +90,12 @@ Read each file it writes. When it asks **Proceed / Revise / Kill / Park**, that'
 - `/ph-review-prd`: an evidence check, then critiques from design, engineering, data, go-to-market (and privacy or legal when needed); you choose **Proceed / Revise / Kill / Park**
 - `/ph-raise-issues` and `/ph-verify-fixes`: anytime the Product Harness finds a bug or risk, it writes it up for whoever builds the product, and later checks it's fixed. It never edits your code itself
 
-## 8. Then (coming in v1): build and learn
+## 8. Build, share and learn
 
-- `/ph-handoff-to-developers`: a spec for the coding tool you or your developers use
+- `/ph-handoff-to-developers`: a spec, plain-language acceptance tests and a task list, for the coding tool you or your developers use. Open that tool in your code repo and point it at the files; when it's done, `/ph-verify-fixes` checks each task
+- `/ph-export-documents`: Word or Google Docs copies for people who don't read markdown, with a table of the sources cited (PowerPoint arrives with the leadership deck in v1.1)
+- `/ph-run-all-stages`: runs the next stages for you and stops at every decision
 - after launch: add feedback and new metrics, run `/ph-discover-problems` again, and the next round begins
-- anytime: `/ph-run-all-stages` ("what's next?"), `/ph-export-documents` (Word, PowerPoint, Google Docs)
 
 ## Where your files go
 
