@@ -3,8 +3,10 @@
 > **The product management equivalent of a coding harness — turning raw customer and market signals into validated strategy, executive alignment, and developer-ready specs.**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-brightgreen.svg)](https://www.python.org/)
-[![Powered by Google GenAI](https://img.shields.io/badge/GenAI-Google%20Gemini-orange.svg)](https://ai.google.dev/)
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757.svg)](docs/QUICKSTART.md)
+[![ChatGPT and Gemini: coming](https://img.shields.io/badge/ChatGPT%20%7C%20Gemini-coming%20in%20v1.1-lightgrey.svg)](ROADMAP.md)
+
+**New here?** Start with the [quickstart](docs/QUICKSTART.md), or see the [user journey](docs/USER-JOURNEY.md): what you type, what you get, and where the files go.
 
 ---
 
@@ -41,7 +43,7 @@ Traditional AI Agent tutorials teach agent architecture through dry, academic de
 
 | Module | PM Real-World Workflow | Target Audience Value | Core AI Agent Primitive | Code Deliverable |
 | :--- | :--- | :--- | :--- | :--- |
-| **Module 00: Baseline** | **Raw Signal Synthesis**<br>Sorting through customer discovery calls, noisy Slack channels, and angry support tickets. | Stop wasting 10+ hours manually aggregating feedback; eliminate feature-request bias. | **System Prompting & Role Constraints**<br>Context window management, persona injection, noise rejection heuristics. | [`01_raw_draft_agent.py`](modules/module-00-baseline/01_raw_draft_agent.py)<br>Turns messy interview logs into a structured 1-page PRD. |
+| **Module 00: Baseline** | **Raw Signal Synthesis**<br>Sorting through customer discovery calls, noisy Slack channels, and angry support tickets. | Stop wasting 10+ hours manually aggregating feedback; eliminate feature-request bias. | **System Prompting & Role Constraints**<br>Context window management, persona injection, noise rejection heuristics. | [`01_raw_draft_agent.py`](learn/module-00-baseline/01_raw_draft_agent.py)<br>Turns messy interview logs into a structured 1-page PRD. |
 | **Module 01: Grounding** | **Grounded Insights**<br>Validating customer complaints against live analytics metrics and competitor offerings. | Ground hypotheses in hard data; eliminate hallucinations and unverified claims. | **Tools, Function Calling & RAG**<br>External API connectors, SQL query tools, web search retrieval. | `02_grounded_researcher.py`<br>Agent querying database metrics & competitor docs to validate problem severity. |
 | **Module 02: Collaboration** | **Specialist Inputs**<br>Getting structured feedback from UX Design, Data Engineering, and Go-To-Market leads. | Replicate a 4-person cross-functional PM review panel asynchronously in seconds. | **Multi-Agent Sub-Tasking & Swarms**<br>Specialized subagent personas, communication protocols, role boundaries. | `03_cross_functional_panel.py`<br>Specialized UX, Tech, and Business agents red-teaming the PRD. |
 | **Module 03: Governance** | **Executive Greenlight**<br>Presenting to the VP of Product and CPO for budget approval and strategic alignment. | Prepare bulletproof proposals; catch blind spots before executive reviews. | **Evaluator-Optimizer Review Loops**<br>Self-reflection loops, critique scoring rubrics, iterative revision cycles. | `04_executive_review_loop.py`<br>CPO Gatekeeper agent demanding revisions until rubric threshold is met. |
@@ -53,47 +55,26 @@ Traditional AI Agent tutorials teach agent architecture through dry, academic de
 
 ## ⚡ Quick Start
 
-### 1. Prerequisites
-- **Python 3.10+**
-- A **Google Gemini API Key** (Free tier available at [Google AI Studio](https://aistudio.google.com/))
+![Using Product Harness, start to finish](docs/images/user-journey.svg)
 
-### 2. Installation
+In **Claude Code** (terminal or VS Code), install once:
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/your-org/product-harness.git
-cd product-harness
-
-# 2. Create and activate a virtual environment
-python3 -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# 3. Install required dependencies
-pip install -r requirements.txt
+```
+/plugin marketplace add saranga2000/product-harness
+/plugin install product-harness@product-harness
 ```
 
-### 3. Configure API Credentials
+Then open **your own product's folder** and start:
 
-Copy the `.env.example` file to `.env` and add your Gemini API key:
-
-```bash
-cp .env.example .env
+```
+/product-harness:ph-baseline          # existing product? understand it first
+/product-harness:ph-start <your idea or problem in one line>
+/product-harness:ph-discover
+/product-harness:ph-hypothesize
+/product-harness:ph-validate
 ```
 
-Edit `.env`:
-```env
-GEMINI_API_KEY=AIzaSyYourActualKeyHere
-```
-
-### 4. Run Module 00 (Baseline Signal Synthesis)
-
-Run the initial agent to synthesize messy customer notes into your first 1-pager PRD:
-
-```bash
-python modules/module-00-baseline/01_raw_draft_agent.py
-```
-
-The agent will read `sample_notes.txt`, filter out distractions, perform root cause analysis, and output `draft_prd.md`.
+Full steps, local installs and troubleshooting: **[docs/QUICKSTART.md](docs/QUICKSTART.md)**. The whole journey, including where files go: **[docs/USER-JOURNEY.md](docs/USER-JOURNEY.md)**. The original Python baseline script now lives in [learn/module-00-baseline/](learn/module-00-baseline/README.md).
 
 ---
 

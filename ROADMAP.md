@@ -18,6 +18,7 @@
 ## 2. The pipeline
 
 ```
+   BASELINE      /ph-baseline     existing product → product/baseline.md (code repo, PRDs, docs, slides, screenshots/live UI); once per product, refresh anytime
 0. INTAKE        /ph-start        initiative profile → picks the playbook (stages, evidence bar, docs, reviewers)
 1. DISCOVER      /ph-discover     evidence → insights, personas, JTBD, noise rejected, EVIDENCE GAPS
 2. HYPOTHESIZE   /ph-hypothesize  problem & solution hypotheses, riskiest assumption, cheapest test, kill criteria
@@ -64,21 +65,31 @@ ENGINE    skills/ (SKILL.md per stage: instructions, templates, gates, personas,
 BRAIN     whichever LLM the host provides: Claude, GPT, Gemini, Qwen...
 ```
 
-### Repo layout (target)
-```
-skills/          ph-start, ph-discover, ph-hypothesize, ph-validate, ph-define, ph-review,
-                 ph-present, ph-feedback, ph-handoff, ph-export, ph-update, ph-run
-playbooks/       preset initiative profiles → stages, gates, documents, reviewers
-connectors/      CONNECTORS.md (tool categories), .mcp.json defaults
-packaging/       skills/ → Claude plugin, Codex, ChatGPT, Gemini bundles
-examples/        fictional end-to-end initiative, inputs AND outputs committed
-evals/           cases run across Claude / GPT / Gemini
-learn/           original "agents 101 for PMs" track (Module 00 moves here)
-```
+### Repository map
+There are **two different places** to keep apart:
+1. **This repo**: the harness itself (instructions, templates, playbooks). People install it.
+2. **The user's own project folder**: where the harness writes their work (`product/<initiative>/`). It is never part of this repo, except as examples.
+
+**This repo:**
+| Folder / file | What it is | Who reads it | Status |
+|---|---|---|---|
+| `.claude-plugin/` | Manifests that make the repo installable as a Claude plugin and marketplace | Claude Code / Cowork | ✅ Day 1 |
+| `skills/` | **The product.** One folder per stage (`ph-start`, `ph-discover`, …): a `SKILL.md` with step-by-step instructions, plus `templates/` for the documents that stage writes | The AI host, when the user runs a stage | 2 of 10 done |
+| `shared/` | Rules every skill follows: folder layout, evidence IDs, citations, confidence, conflicts, decisions (`conventions.md`) | Every skill, at the start of each stage | ✅ Day 1 |
+| `playbooks/` | Presets for **how much process** a kind of work needs: which stages run, the evidence bar, checklists (⛔ = blocking), rubric, reviewer personas, documents produced | Every skill, via `playbook:` in the initiative's `profile.md` | 2 of 7 done |
+| `CONNECTORS.md` | Tool categories (`~~product analytics`, `~~documents` …) the skills refer to instead of naming products | Skills, when pulling evidence | ✅ Day 1 |
+| `examples/` | Fictional, public demos. Each has `inputs/` (raw evidence: interviews, tickets, metrics) and `product/` (what the harness produced from them, committed as a reference). Also used as test fixtures | New users (to see what it does); evals | 1 example, stages 1–2 |
+| `evals/` | Test cases and graders run with `claude plugin eval` (later also against GPT / Gemini) | Us, before each release | Day 5 |
+| `packaging/` | Script that turns `skills/` + `shared/` + `playbooks/` into bundles for ChatGPT, Codex and Gemini | Us, at release | Day 11 |
+| `learn/` | The original "AI agents 101 for PMs" Python track (Module 00) | Learners | moved Day 1 |
+| `private/` | **Gitignored, never published.** Catalog of real past PM documents, private replay tests | Only us, locally | Day 1 |
+| `ROADMAP.md`, `README.md`, `LICENSE`, `NOTICE` | Plan, intro, Apache 2.0 licence, attributions | Everyone | README rewrite Day 7 |
+
 Borrowing from Anthropic's `knowledge-work-plugins`: only Apache-2.0 content, with attribution (NOTICE file).
 
 ### Artifact folder (in the user's project)
 ```
+product/baseline.md        (ph-baseline: one per product, shared by all initiatives)
 product/<initiative>/
   profile.md  evidence/  01-insights.md  02-hypotheses.md  03-validation/ (plans + results)
   04-strategy.md  05-prd.md  06-reviews/  07-deck.md  decisions.md  changelog.md
@@ -95,6 +106,7 @@ Initiatives can nest: `profile.md` may name a `parent:` initiative (e.g. a war-r
 **Connectors:** files (always), Google Drive / Docs / Sheets (also export and comment collection), product analytics, tickets & chat. All through the host's existing connectors/MCP, with file fallback.
 
 ### v1.0: core (week 1)
+- `/ph-baseline`: understand an existing product (code in any git host, PRDs, docs, slides, screenshots, mocks or the live UI) before starting initiatives
 - `/ph-start` intake with **2 playbooks: Solo 0→1 feature, Scaling feature**
 - `/ph-discover`, `/ph-hypothesize`, `/ph-validate` (data checks + research plans + MVP spec)
 - `/ph-define` → **PRD**
@@ -122,6 +134,28 @@ Built in focused sessions on a Claude Pro plan, one stage per session (≈1–3 
 - No subagent fan-out or wide research unless needed.
 - Cross-model evals need API keys (paid, separate from Pro; Gemini has a free tier) or manual runs in the ChatGPT/Gemini apps.
 
+### Build plan, day by day
+Each day ends with a commit on a `feat/` branch (Claude commits, the user pushes) and, where possible, the example run one stage further.
+
+| Day | Release | Build | Roadmap features delivered | Test / proof | You (user) | Status |
+|---|---|---|---|---|---|---|
+| 1 | v1.0 | Plugin manifests, `shared/conventions.md`, `CONNECTORS.md`, playbook catalog + **solo-0to1** + **scaling-feature**, **ph-start**, **ph-discover**, fictional example inputs, Module 00 → `learn/` | Intake + playbooks; evidence-first insights; conflict flagging; nested initiatives (convention) | Smoke test: example through start + discover | Review `01-insights.md` quality | ✅ done |
+| 2 | v1.0 | Dogfood: run **ph-start** + **ph-discover** on the K-12 app. Then **ph-hypothesize**, **ph-validate** (check against existing data; research plans for gaps: interview guide, survey, queries, instrumentation; MVP/prototype spec for a coding agent) | Hypotheses + validation loop; grounding in data; "no evidence → plan to get it" | Both examples through hypothesize + validate | Pick the K-12 initiative; decide its gates | ✅ skills + export example done; K-12 run moves to a product-builder session |
+| 3 | v1.0 | **ph-baseline** (existing product → `product/baseline.md`: feature inventory from code + docs, users, data handled, metrics available, docs vs code disagreements, open questions; screenshots/live UI where the host can see them) | Works for existing products, not only new ideas (the PM-joins-a-company case) | K-12 TA run fresh **in its own session, by the product builder** (installed per QUICKSTART): baseline → start → discover → hypothesize → validate; private test on another unreleased app | Run the K-12 session as the product builder; report friction | |
+| 4 | v1.0 | **ph-define** (PRD: lean for solo, full for scaling; impact *and* regression; counter-metrics), **ph-review** (checklist, critique personas, optional rubric, human decision → `decisions.md`) | PRD; cross-functional review; four gate kinds; human-decided gates | Example through define + review | Play decision-maker at the review gate | |
+| 5 | v1.0 | **ph-handoff** (SPEC.md, acceptance.feature, tasks.md), **ph-export** (docx / pptx locally; Google Docs via host connector), **ph-run** (orchestrator) | Coding-agent handoff; one-command export; end-to-end run | Example complete end to end; export to Word and Google Docs | Open the exported docs | |
+| 6 | v1.0 | Install and run in real hosts; first eval cases (`evals/`, `claude plugin eval`); private replay test 1 (war-room → drill-down) under scaling-feature | Verified Claude Code + Cowork support; evals | Plugin runs for you, not just for me | Run it in Claude Code **and** Cowork; judge replay output vs what your team concluded | |
+| 7 | v1.0 | Fixes from Day 6; private replay test 3 (internal platform options) and a light pass of the live test | Quality hardening; parent/child initiatives exercised | Replay comparisons written up (privately) | Fill evidence gaps for the live test | |
+| 8 | v1.0 | README rewrite (tool-first), install guide, CHANGELOG, `claude plugin tag` → **v1.0.0**, PR to `main` | Release | Fresh install from GitHub works | Merge the PR | |
+| 9 | v1.1 | ph-define → **strategy doc / RFC**; **enterprise-major-bet** playbook | Strategy doc; enterprise playbook | Example variant run as an enterprise bet | | |
+| 10 | v1.1 | **ph-present** (leadership deck → pptx / Google Slides), **ph-update** (stakeholder update) | Leadership deck; stakeholder updates | Deck exported and readable | Review the deck | |
+| 11 | v1.1 | **ph-feedback** (read Doc/Slides comments → revise → changelog); **fix-it-war-room** playbook | Feedback loop; war-room playbook | Replay test 1 becomes the war-room acceptance test | Leave comments on an exported doc | |
+| 12 | v1.1 | `packaging/`: bundles for ChatGPT, Codex, Gemini (shared files copied into each skill) | Works with any vendor (beta) | Bundles install in each app | Try them in ChatGPT and Gemini apps | |
+| 13 | v1.1 | Cross-model evals (Claude / GPT / Gemini); private replay test 2 (0→1 enterprise platform) | Cross-model quality check | Eval report | Provide API keys or run apps by hand | |
+| 14–15 | v1.1 | Fixes, docs → **v1.1.0** | Release | | Merge | |
+| later | v1.2+ | internal-platform (acceptance: replay test 3), major-version, sunset playbooks; pricing proposal, battle card, prioritisation framework, gold deck | | | | |
+| later | v2 | Web UI, org configuration, PII masking, portfolio engine | see §5 | | | |
+
 ## 5. v2: companies and non-technical PMs
 - Web UI on the same skills, with an LLM picker (Claude, GPT, Gemini, Qwen via OpenRouter/Ollama)
 - Org configuration: company templates, custom playbooks, gates and personas, house style
@@ -130,7 +164,8 @@ Built in focused sessions on a Claude Pro plan, one stage per session (≈1–3 
 - Verified (not beta) ChatGPT and Gemini support; private plugin marketplaces
 
 ## 6. Testing data
-- **Public example:** fictional initiative written from scratch (no proprietary content).
+- **Public example:** fictional initiative written from scratch (no proprietary content): *data export reliability* (scaling-feature).
+- **Dogfood (solo 0→1):** the harness is used for real on [agentic-k12-teaching-assistant](https://github.com/saranga2000/agentic-k12-teaching-assistant), a solo-built homework-evaluation app for parents. Output lives in that repo's `product/` folder (gitignored there by default, because the project involves children's data); reviewed, privacy-safe excerpts may later become the public solo 0→1 example.
 - **Private reference library** (`private/`, gitignored, never published): real PM documents from past roles (strategy docs, PRDs, RFCs, decks, pricing proposals, battle cards, backlogs, narratives). They set the quality bar for templates; no text is copied into the public repo.
 - **Private replay tests:** rebuild the raw facts from 2–3 past real initiatives, run the harness, compare its output with what the real team concluded.
 

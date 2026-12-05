@@ -1,0 +1,15 @@
+{
+  "name": "product-harness",
+  "description": "Product Harness: an open-source, evidence-first harness for product managers and builders.",
+  "owner": {
+    "name": "Product Harness Contributors"
+  },
+  "plugins": [
+    {
+      "name": "product-harness",
+      "displayName": "Product Harness",
+      "source": "./",
+      "description": "A harness for product decisions: evidence \u2192 insights \u2192 hypotheses \u2192 validation \u2192 PRD \u2192 review \u2192 coding-agent spec."
+    }
+  ]
+}

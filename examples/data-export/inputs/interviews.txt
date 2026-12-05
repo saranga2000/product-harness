@@ -1,0 +1,51 @@
+CUSTOMER INTERVIEW LOGS & UNSTRUCTURED FEEDBACK
+Topic: Data Export & Reporting Pipeline Pain Points
+Synthesized from: Customer Discovery Calls (Q1 Enterprise Cohort)
+
+================================================================================
+Call 1: Sarah Jenkins - VP of Analytics @ FinFlow Corp (Enterprise Tier - $120k ARR)
+Date: Feb 14, 2026 | Duration: 42 mins
+================================================================================
+Notes / Transcript Snippets:
+- "Look, we love your platform for live event tracking, but getting data OUT of your system is an absolute nightmare every single Monday."
+- They have ~450k events per week. The UI has a hard cutoff at 10,000 rows.
+- Sarah: "Whenever we select a date range longer than 7 days, the browser spinner just hangs for 90 seconds and gives us a 504 Gateway Timeout error. My team literally has to slice dates day-by-day and stitch 7 separate CSVs together in Python."
+- Mentioned they have a junior data engineer whose sole job on Monday mornings is running these manual batch exports between 6:30 AM and 8:00 AM before their exec meeting.
+- "Why can't I just plug in an S3 bucket or webhook endpoint? Or at least receive an email with a signed download link when the job finishes in the background?"
+- Also mentioned PII: "The export dumps plain customer emails and phone numbers. We cannot hand this file to our external marketing agency without spending 30 minutes manually sanitizing columns in Excel. We had a minor compliance scare last month."
+- Asked if we could build them a custom Tableau connector or a full in-app SQL editor. (Note: She seemed more interested in the sync than building charts here).
+
+================================================================================
+Call 2: Marcus Vance - Lead Growth PM @ ShopPulse (Mid-Market - $36k ARR)
+Date: Feb 16, 2026 | Duration: 30 mins
+================================================================================
+Notes / Transcript Snippets:
+- Marcus is super frustrated about CSV formatting bugs: "Your CSV export breaks in Excel whenever user feedback comments have commas or quotes inside them. Columns shift randomly to the right, and our conversion rate formulas break."
+- Tried to export a campaign with 75,000 rows yesterday. Browser crashed twice.
+- "We don't need a fancy BI tool. We just need reliable async export. Let me click 'Export All Data', close my laptop, and get a Slack notification or email with a download link when it's ready."
+- Workaround: They wrote a custom Puppeteer/Selenium script that logs into our UI with a shared admin password to click download buttons. (Huge security concern!).
+- Would be willing to pay an extra add-on tier if we had scheduled exports (e.g., daily 2 AM sync).
+
+================================================================================
+Call 3: Elena Rostova - Compliance & Security Director @ HealthTrack (Enterprise - $210k ARR)
+Date: Feb 19, 2026 | Duration: 35 mins
+================================================================================
+Notes / Transcript Snippets:
+- "We are currently failing an audit requirement around data egress controls."
+- Any employee with 'Viewer' permissions can currently download full unmasked CSV exports containing patient transaction metadata.
+- Elena wants:
+  1. Role-based export permissions (Only Admins / Data Officers can trigger bulk downloads).
+  2. Automatic column masking (e.g., hashing user IDs, masking emails as j***@domain.com).
+  3. Audit log of who downloaded what date range and row count.
+- "If this isn't resolved by Q3, our Chief Legal Officer will not sign off on the contract renewal."
+- Elena added: "We don't need realtime streaming right now; even 1-hour batch processing is fine, but security and reliability are non-negotiable."
+
+================================================================================
+Slack Channel / In-App Feedback Snippets (Unfiltered Noise & Feature Requests):
+================================================================================
+- [User @david_k]: "Can you add a button to export directly to Google Sheets in 1 click?"
+- [User @priya_m]: "Export button disappeared on Safari mobile."
+- [User @todd_b]: "Why doesn't the export include weather data from the day of the transaction? Can you integrate OpenWeather API into the export modal?"
+- [User @alicia_w]: "Timeout error again on 50k rows. Please fix ASAP."
+- [User @jason_g]: "I want to run Python scripts inside the export dialog."
+================================================================================
