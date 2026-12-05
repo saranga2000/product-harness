@@ -8,7 +8,7 @@ argument-hint: "<initiative slug or a one-line problem> [until <stage>]"
 
 Run the playbook's stages in order, **doing the work of each stage exactly as its own skill says**, and stop whenever a person is needed. This skill adds no shortcuts: it saves the user from typing the next command, not from making the decisions.
 
-Read first: [shared conventions](../../shared/conventions.md) and [playbooks/](../../playbooks/README.md).
+Read first: [shared conventions](references/conventions.md) and [playbooks/](references/playbooks/README.md).
 
 ## Workflow
 
@@ -19,7 +19,7 @@ Read first: [shared conventions](../../shared/conventions.md) and [playbooks/](.
 - `until <stage>`: stop after that stage even if nothing else would stop you.
 
 ### 2. Run one stage
-- Read that stage's skill file (`../ph-<stage>/SKILL.md`, where `<stage>` is discover-problems, generate-hypotheses, validate-hypotheses, write-prd, review-prd or handoff-to-developers) and follow it fully, including its checks, its changelog line and its own questions.
+- Run that stage's skill by name (`ph-discover-problems`, `ph-generate-hypotheses`, `ph-validate-hypotheses`, `ph-write-prd`, `ph-review-prd` or `ph-handoff-to-developers`; in Claude Code, `/product-harness:<name>`), and follow it fully, including its checks, its changelog line and its own questions. If the host can't run one skill from another, tell the user the exact command to run next and stop.
 - Skip a stage only if the playbook or a logged override in `profile.md` says so; say that you skipped it and why.
 - After the stage, show a **two-line summary** (what it produced, the most important finding) before moving on, so the user can follow along and interrupt.
 

@@ -36,7 +36,7 @@ Tell the user plainly: **restart Claude Code (or open a new session) for the upd
 Read the harness `CHANGELOG.md` (or the list of skills in the installed plugin) and list new or changed skills in one line each. Suggest `ph-help` after the restart.
 
 ## Other AI tools
-Outside Claude Code there's no plugin manager: tell the user to download the latest release (or `git pull` their copy) and re-copy the skills folder into their tool's skills location, as described in the harness's [QUICKSTART](../../docs/QUICKSTART.md).
+Outside Claude Code there's no plugin manager: tell the user to download the latest release (or `git pull` their copy) and re-copy the skills folder into their tool's skills location, as described in the harness's [QUICKSTART](https://github.com/saranga2000/product-harness/blob/main/docs/QUICKSTART.md).
 
 ## Rules
 - Ask before running commands; show what each one does in plain words.

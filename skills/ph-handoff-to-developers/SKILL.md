@@ -8,7 +8,7 @@ argument-hint: "<initiative slug>"
 
 Give the builder (a person, or a coding agent in another session) everything they need **to build the right thing without the PM in the room**, and nothing that pretends to decide how. The spec carries the PRD's what and why, its constraints and its tests; the builder owns the how.
 
-Read first: [shared conventions](../../shared/conventions.md) (§9: the Product Harness doesn't build). Then `product/product.md` (who builds, which coding tool, where the code lives, tracker), `product/baseline.md` if it exists, the initiative's `profile.md`, its playbook (handoff depth), `05-prd.md`, the latest `06-reviews/`, and `decisions.md`.
+Read first: [shared conventions](references/conventions.md) (§9: the Product Harness doesn't build). Then `product/product.md` (who builds, which coding tool, where the code lives, tracker), `product/baseline.md` if it exists, the initiative's `profile.md`, its playbook (handoff depth), `05-prd.md`, the latest `06-reviews/`, and `decisions.md`.
 
 ## Workflow
 

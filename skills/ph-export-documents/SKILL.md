@@ -8,7 +8,7 @@ argument-hint: "<initiative slug> [document: prd | insights | hypotheses | resul
 
 Turn the markdown in the product folder into files other people open every day. **The markdown stays the source of truth**; exports are copies, refreshed when the source changes.
 
-Read first: [shared conventions](../../shared/conventions.md). Then `product/product.md` (house rules, **Shares documents as**, documents location) and the initiative's `evidence/index.md`.
+Read first: [shared conventions](references/conventions.md). Then `product/product.md` (house rules, **Shares documents as**, documents location) and the initiative's `evidence/index.md`.
 
 ## Workflow
 
