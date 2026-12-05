@@ -57,16 +57,17 @@ Traditional AI Agent tutorials teach agent architecture through dry, academic de
 
 ![Using Product Harness, start to finish](docs/images/user-journey.svg)
 
-In **Claude Code** (terminal or VS Code), install once:
+In **Claude Code** (terminal or VS Code; Codex, Copilot, Gemini and others in v1.1), install once:
 
 ```
 /plugin marketplace add saranga2000/product-harness
 /plugin install product-harness@product-harness
 ```
 
-Then open **your own product's folder** and start:
+Then open **your own product's folder** and set it up in chat (new or existing, where the code and docs live, house rules):
 
 ```
+/product-harness:ph-setup             # once per product
 /product-harness:ph-baseline          # existing product? understand it first
 /product-harness:ph-start <your idea or problem in one line>
 /product-harness:ph-discover

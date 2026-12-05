@@ -10,6 +10,8 @@ Set up an initiative so every later stage knows **what kind of work this is** an
 
 Read first: [shared conventions](../../shared/conventions.md) (folder layout, evidence IDs, front matter) and the [playbook catalog](../../playbooks/README.md).
 
+**Product set up?** Read `product/product.md` (written by ph-setup) and take the audience, organisation, product stage, decision-maker and house rules from it; don't ask them again. If it's missing, ask those few product questions inside step 2 below and write a minimal `product/product.md`, or offer ph-setup if the user wants the full setup.
+
 **Existing product?** If `product/baseline.md` exists, read it and register it in the new initiative's `evidence/index.md` as `BAS` (source `../baseline.md`). If the product already exists but has no baseline, offer to run ph-baseline first (recommended when the user is new to the product); continue without it if they decline.
 
 ## Workflow
@@ -22,7 +24,7 @@ From the user's message (`$ARGUMENTS`) and any files they shared, write back a *
 If you can't tell what the problem is, ask one question to find out. Do not start the profile until the problem is clear.
 
 ### 2. Capture the profile: infer first, then confirm
-Infer as much as you can from context, then ask about **only what you couldn't infer**, in one message, with your best guess pre-filled so the user can just say "yes":
+Take product-level answers from `product/product.md`. Infer the rest from context, then ask about **only what you couldn't infer**, in one message, with your best guess pre-filled so the user can just say "yes":
 
 | Dimension | Options |
 |---|---|
@@ -60,6 +62,7 @@ End with a short summary:
 - the playbook and the stages ahead
 - the evidence registered so far (count by type) and **what evidence would help most next** (be specific: "3–5 calls with churned enterprise accounts", "export failure rate by row count for the last 30 days")
 - next step: `ph-discover` (or `ph-run` to go stage by stage)
+- add the initiative to the **Initiatives** table in `product/product.md`
 
 ## Rules
 - Don't analyse, prioritise or propose solutions here. This stage only frames the work.
