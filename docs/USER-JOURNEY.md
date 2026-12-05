@@ -40,12 +40,12 @@ It creates `product/product.md`, checks it can reach each source, and tells you 
 | Start | `/ph-start-initiative <problem or idea in one line>` | The idea restated as a problem, a few questions (how reversible, any deadline), the playbook it picked | `product/<initiative>/profile.md`, `evidence/` |
 | Add evidence | Paste notes, attach files, or "pull this month's tickets about exports" | Each source gets an ID (`INT-01`, `TKT-03`, `MET-02`…) | `evidence/` |
 | Discover | `/ph-discover-problems` | Top problems with confidence, conflicts between sources, gaps, a ✅/⚠️/❌ checklist, then **Proceed / Revise / Kill / Park?** | `01-insights.md` |
-| Hypothesize | `/ph-write-hypotheses` | Testable bets, the riskiest one, the cheapest test for each and what result would kill it; **which bet first?** | `02-hypotheses.md` |
+| Hypothesize | `/ph-generate-hypotheses` | Testable bets, the riskiest one, the cheapest test for each and what result would kill it; **which bet first?** | `02-hypotheses.md` |
 | Validate | `/ph-validate-hypotheses` | Data checks it ran; ready-to-use kits: interview guide, survey, fake-door page, MVP spec | `03-validation/` |
 | Report back | "Talked to 4 parents, here are my notes" + `/ph-validate-hypotheses` | Results scored against the criteria set *before* the test; **Proceed / Pivot / Kill?** | `03-validation/results.md` |
 | Define and review *(coming in v1)* | `/ph-write-prd`, `/ph-review-prd` | A PRD, then critiques from each function's point of view (design, engineering, data, legal…); **approve?** | `05-prd.md`, `06-reviews/` |
 
-Not sure what's next? Type `/ph-help`. It reads the product folder, shows where things stand and anything that needs fixing now, asks **"what's on your mind?"** and recommends one next step. For a product that was built before anyone validated it, it suggests **backfilling**: write down the bets the product already makes, find the riskiest, and test them with real users before spending more engineering time. Later, `/ph-run-all-stages` *(coming in v1)* will run the stages one after another for you.
+Not sure what's next? Type `/ph-help`. It reads the product folder, shows where things stand and anything that needs fixing now, asks **"what's on your mind?"** and recommends one next step. You can also just tell it what you want, for example *"this is a POC, help me take it to v1 in production"*: it asks who v1 is for and what production means to you, then walks you through the bets that must hold and a production-readiness checklist before any engineering. For a product that was built before anyone validated it, it suggests **backfilling**: write down the bets the product already makes, find the riskiest, and test them with real users before spending more engineering time. Later, `/ph-run-all-stages` *(coming in v1)* will run the stages one after another for you.
 
 ## Phase 4: Build (you or your developers, any coding tool)
 

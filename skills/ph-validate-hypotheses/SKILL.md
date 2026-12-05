@@ -1,6 +1,6 @@
 ---
 name: ph-validate-hypotheses
-description: Test product hypotheses. First checks them against data that already exists (files, analytics, warehouse, tickets via connectors); for the rest, produces ready-to-run research kits (interview guide, survey, fake-door or pre-sale page, data queries, instrumentation request, review checklist) and a minimal MVP or prototype spec a coding agent can build. When results come back, scores them against the success and kill criteria set beforehand and asks for a Proceed / Pivot / Kill decision. Use after ph-write-hypotheses, or when someone asks "how do I test this", "write me an interview guide", "is there data for this", "spec the smallest MVP", or comes back with interview notes or experiment results.
+description: Test product hypotheses. First checks them against data that already exists (files, analytics, warehouse, tickets via connectors); for the rest, produces ready-to-run research kits (interview guide, survey, fake-door or pre-sale page, data queries, instrumentation request, review checklist) and a minimal MVP or prototype spec a coding agent can build. When results come back, scores them against the success and kill criteria set beforehand and asks for a Proceed / Pivot / Kill decision. Use after ph-generate-hypotheses, or when someone asks "how do I test this", "write me an interview guide", "is there data for this", "spec the smallest MVP", or comes back with interview notes or experiment results.
 argument-hint: "<initiative slug> [results: paste or attach]"
 ---
 
@@ -73,7 +73,7 @@ Bump `02-hypotheses.md`: mark each tested hypothesis with its verdict and eviden
 
 ### 9. Gate and decision
 - Run the playbook's **validate checklist** and evidence bar (✅ / ⚠️ / ❌).
-- If it's a decision point, present: what was confirmed, what was killed, what's inconclusive, and the recommendation. Ask **Proceed / Pivot / Kill / Park** (Pivot = back to ph-write-hypotheses with what we learned). "Inconclusive, proceeding with eyes open" is valid only when the user accepts it as a risk in `decisions.md`.
+- If it's a decision point, present: what was confirmed, what was killed, what's inconclusive, and the recommendation. Ask **Proceed / Pivot / Kill / Park** (Pivot = back to ph-generate-hypotheses with what we learned). "Inconclusive, proceeding with eyes open" is valid only when the user accepts it as a risk in `decisions.md`.
 - Add a line to `changelog.md`.
 
 ### 10. Hand off

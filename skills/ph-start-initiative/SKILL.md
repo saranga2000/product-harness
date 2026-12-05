@@ -30,7 +30,7 @@ Take product-level answers from `product/product.md`. Infer the rest from contex
 |---|---|
 | Audience | external customers · internal tool · platform / developers |
 | Product stage | 0→1 new · pre-PMF v1 · scaling · mature / optimising |
-| Type of work | feature · major version / new product · platform / infra · fix-it (a metric is failing) · sunset |
+| Type of work | feature · major version / new product · **POC → production v1** · platform / infra · fix-it (a metric is failing) · sunset |
 | Org context | solo · startup · enterprise |
 | Reversibility | two-way door (easy to undo) · one-way door (hard to undo, big investment) |
 

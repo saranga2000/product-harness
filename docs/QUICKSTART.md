@@ -74,7 +74,7 @@ Then add evidence: paste notes into the chat, drop files into `product/<initiati
 
 ```
 /product-harness:ph-discover-problems       → 01-insights.md
-/product-harness:ph-write-hypotheses    → 02-hypotheses.md
+/product-harness:ph-generate-hypotheses    → 02-hypotheses.md
 /product-harness:ph-validate-hypotheses       → 03-validation/
 ```
 

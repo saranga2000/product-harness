@@ -17,7 +17,7 @@ product/<initiative-slug>/
     index.md            # register of every evidence source (see §2)
     ...                 # raw files the user dropped in, or notes captured from connectors
   01-insights.md        # ph-discover-problems
-  02-hypotheses.md      # ph-write-hypotheses
+  02-hypotheses.md      # ph-generate-hypotheses
   03-validation/        # ph-validate-hypotheses: research plans, test designs, results
   04-strategy.md        # ph-write-prd (only if the playbook asks for it)
   05-prd.md             # ph-write-prd
@@ -72,7 +72,7 @@ Every factual claim in every artifact cites evidence IDs in square brackets:
 
 > Enterprise customers cannot export more than ~7 days of data without timeouts [INT-01, TKT-03, MET-01].
 
-- A claim with **no citation is an assumption**. Label it explicitly: `**Assumption:**`. Assumptions are allowed, but they must be visible, and they flow into ph-write-hypotheses.
+- A claim with **no citation is an assumption**. Label it explicitly: `**Assumption:**`. Assumptions are allowed, but they must be visible, and they flow into ph-generate-hypotheses.
 - Quote verbatim when the wording matters, and attribute it: `"…we stitch 7 CSVs together in Python…" [INT-01]`.
 - Numbers always cite their source, and state units and time window.
 

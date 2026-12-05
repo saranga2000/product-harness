@@ -15,7 +15,7 @@ version: 1
 |---|---|---|---|---|
 | ph-start-initiative | yes | full profile | none | no |
 | ph-discover-problems | yes | **full**: triangulate qualitative evidence with metrics; size each problem; flag conflicts | checklist | **yes** |
-| ph-write-hypotheses | yes | medium: problem-size and solution-impact hypotheses, with expected impact *and* expected regression | checklist | no |
+| ph-generate-hypotheses | yes | medium: problem-size and solution-impact hypotheses, with expected impact *and* expected regression | checklist | no |
 | ph-validate-hypotheses | yes | **data-first**: query existing analytics/warehouse; then experiment designs (A/B, dogfood, staged rollout) | checklist | **yes** |
 | ph-write-prd | yes | **full PRD**; strategy doc only if overridden | checklist + rubric (optional) | no |
 | ph-review-prd | yes | **cross-functional**: 4 critique personas | checklist + critique | **yes**: Proceed / Revise / Kill |

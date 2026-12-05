@@ -69,7 +69,7 @@ A bug that is **severe or widespread** stays as an insight, marked "route to bug
 Describe 2–4 personas or segments that actually appear in the evidence (not invented ones): role, context, the job they're trying to get done, their main pain, and how they differ from each other. Note where their needs **conflict**.
 
 ### 9. Evidence gaps
-List what we **don't know but need to**, most decision-relevant first. For each gap, say why it matters and the **cheapest way to close it** (a query, 3 calls with a specific segment, a survey question, an instrumentation change). These feed ph-write-hypotheses and ph-validate-hypotheses.
+List what we **don't know but need to**, most decision-relevant first. For each gap, say why it matters and the **cheapest way to close it** (a query, 3 calls with a specific segment, a survey question, an instrumentation change). These feed ph-generate-hypotheses and ph-validate-hypotheses.
 
 ### 10. Write `01-insights.md` and run the gate
 - Write the artifact from [the template](templates/insights.md) with front matter (conventions §6). Keep it as short as the playbook allows. Write for a reader outside the team (conventions §8): a **Context** paragraph first, plain wording, and a **Terms used** glossary at the end.
@@ -82,11 +82,11 @@ Reply with a short summary in chat (the artifact has the detail):
 - top 3 problems, each with its confidence
 - the most important conflict or gap
 - checklist result
-- next step: `ph-write-hypotheses`
+- next step: `ph-generate-hypotheses`
 
 ## Rules
 - Every claim cites evidence IDs or is labelled `**Assumption:**`.
-- Don't propose solutions or features here, beyond recording what users asked for. That's ph-write-hypotheses's job.
+- Don't propose solutions or features here, beyond recording what users asked for. That's ph-generate-hypotheses's job.
 - Don't inflate confidence because the story is tidy. Many quotes from one segment is still one segment.
 - Summarise people by role and segment; leave out personal data.
 

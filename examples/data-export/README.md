@@ -33,7 +33,7 @@ The harness's output for each stage is in `product/export-reliability/`:
 | `profile.md` | ph-start-initiative | The initiative framed as a problem (not a feature), and the playbook chosen (*scaling-feature*) with the reason |
 | `evidence/index.md` | ph-start-initiative | Every source registered with an ID (`INT-01` = interview 1, `MET-01` = metrics file …) and a reliability rating |
 | `01-insights.md` | ph-discover-problems | The analysis: see below |
-| `02-hypotheses.md` | ph-write-hypotheses | Seven testable bets, the riskiest one (how much revenue is affected), and a test for each with success and kill criteria fixed in advance |
+| `02-hypotheses.md` | ph-generate-hypotheses | Seven testable bets, the riskiest one (how much revenue is affected), and a test for each with success and kill criteria fixed in advance |
 | `03-validation/` | ph-validate-hypotheses | `plan.md` (status of every test), `data-checks.md` (checks already run on the metrics, plus queries for the data team), and ready-to-use kits: customer review call, fake-door button, staged experiment |
 | `decisions.md` | all | Decisions only the user can make (Discover → Hypothesize: Proceed) |
 | `changelog.md` | all | What changed in which document, and why |
@@ -59,7 +59,7 @@ In Claude Code or Cowork with the Product Harness plugin installed, from this fo
 ```
 /product-harness:ph-start-initiative Enterprise customers can't export data reliably (evidence in inputs/)
 /product-harness:ph-discover-problems
-/product-harness:ph-write-hypotheses
+/product-harness:ph-generate-hypotheses
 /product-harness:ph-validate-hypotheses
 ```
 Then compare your output with `product/export-reliability/`.

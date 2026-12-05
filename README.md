@@ -72,7 +72,7 @@ Then open **your own product's folder** and set it up in chat (new or existing, 
 /product-harness:ph-baseline-product          # existing product? understand it first
 /product-harness:ph-start-initiative <your idea or problem in one line>
 /product-harness:ph-discover-problems
-/product-harness:ph-write-hypotheses
+/product-harness:ph-generate-hypotheses
 /product-harness:ph-validate-hypotheses
 ```
 

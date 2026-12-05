@@ -65,7 +65,7 @@
 <text x="96" y="656" font-size="15" fill="#0f172a" font-weight="700">Hypothesize</text>
 <text x="96" y="675" font-size="11.5" fill="#64748b">what we're betting on</text>
 <rect x="318" y="634" width="230" height="52" rx="8" fill="#0f172a" stroke="none"/>
-<text x="330" y="665" font-size="12.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-write-hypotheses</text>
+<text x="330" y="665" font-size="12.5" fill="#e2e8f0" font-family="SFMono-Regular, Menlo, Consolas, monospace">/ph-generate-hypotheses</text>
 <text x="566" y="656" font-size="12.5" fill="#0f766e" font-family="SFMono-Regular, Menlo, Consolas, monospace">02-hypotheses.md</text>
 <text x="566" y="675" font-size="11.5" fill="#64748b">testable bets, riskiest first</text>
 <rect x="806" y="640" width="124" height="40" rx="20" fill="#fef3c7" stroke="#f59e0b"/>

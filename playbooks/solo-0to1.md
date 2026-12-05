@@ -15,7 +15,7 @@ version: 1
 |---|---|---|---|---|
 | ph-start-initiative | yes | 5 questions max | none | no |
 | ph-discover-problems | yes | light: themes, personas, top problems, gaps | checklist | no |
-| ph-write-hypotheses | yes | **heavy**: problem *and* solution hypotheses, riskiest assumption first | checklist | **yes** |
+| ph-generate-hypotheses | yes | **heavy**: problem *and* solution hypotheses, riskiest assumption first | checklist | **yes** |
 | ph-validate-hypotheses | yes | **heavy**: cheapest tests (conversations, fake door, concierge, prototype) and an MVP spec for a coding agent | checklist | **yes**: Proceed / Pivot / Kill |
 | ph-write-prd | yes | **lean PRD** (1–2 pages); no strategy doc | checklist | no |
 | ph-review-prd | yes | self-review: 2 critique personas | checklist + critique | **yes** |

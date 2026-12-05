@@ -32,9 +32,10 @@ Show a **3–6 line status** ("Here's where things stand"), the act-now items if
 > What's on your mind? Some options from what I see:
 > 1. **Fix the act-now items first** (≈ an hour, no new initiative needed)
 > 2. **Fill the holes before building more:** turn what's already built into explicit bets, find the riskiest, and plan cheap tests with real users (recommended when the product was built before talking to users)
-> 3. **Start an initiative** on one of: <2–3 candidates as questions>
-> 4. **Continue** <initiative>: <the pending decision or next stage>
-> 5. Something else, or just show me the commands
+> 3. **Take it from proof of concept to a production v1:** decide who v1 is for, which bets must hold, and what "production-ready" means, before engineering starts
+> 4. **Start an initiative** on one of: <2–3 candidates as questions>
+> 5. **Continue** <initiative>: <the pending decision or next stage>
+> 6. Something else, or just show me the commands
 
 If the user already said what's on their mind (`$ARGUMENTS`), skip the menu: reflect it back in one sentence and go to step 4.
 
@@ -42,8 +43,9 @@ If the user already said what's on their mind (`$ARGUMENTS`), skip the menu: ref
 | They want to… | Path |
 |---|---|
 | Understand an existing product | ph-setup-product (if missing) → ph-baseline-product |
-| **Backfill** a product built without validation ("fill the holes, biggest risks first, before more engineering") | ph-start-initiative with the initiative framed as the question the product bets on (e.g. "Will parents outside our household use this?"), cite the baseline → ph-discover-problems (baseline + any feedback as evidence) → ph-write-hypotheses in **backfill mode** (every built feature is an untested bet) → ph-validate-hypotheses (interview guide, survey, fake door: no code) |
+| **Backfill** a product built without validation ("fill the holes, biggest risks first, before more engineering") | ph-start-initiative with the initiative framed as the question the product bets on (e.g. "Will parents outside our household use this?"), cite the baseline → ph-discover-problems (baseline + any feedback as evidence) → ph-generate-hypotheses in **backfill mode** (every built feature is an untested bet) → ph-validate-hypotheses (interview guide, survey, fake door: no code) |
 | Choose between several possible initiatives | Compare the candidates in a small table: what decision each unlocks, cost of being wrong, cheapest first step. Recommend one; the user picks |
+| **Take a POC / prototype to a production v1** ("this is a POC, help me take it to v1 in production") | First ask two things, if `product.md` doesn't say: **who is v1 for** (yourself, a few known users, paying strangers) and **what "in production" means** to them (a date, real users relying on it, charging money). Then: ph-baseline-product (if missing) → ph-start-initiative "Take <product> from POC to v1 for <who>" (type of work: *POC → production v1*) → ph-discover-problems (what v1 needs that the POC lacks; baseline + any user feedback) → ph-generate-hypotheses in **backfill mode**, including viability bets on production readiness → ph-validate-hypotheses (users first; readiness checks next) → ph-write-prd with the **production-readiness checklist** → ph-review-prd (engineering, security, privacy reviewers) → ph-handoff-to-developers. Say clearly which items block launch and which can wait. |
 | Explore a new idea | ph-start-initiative → ph-discover-problems |
 | Bring back results, feedback or new metrics | ph-validate-hypotheses (results) or ph-discover-problems (revision) |
 | Get a document for others | ph-write-prd / ph-export-documents (say if not available yet) |
@@ -63,7 +65,7 @@ When the user agrees, continue straight into that skill's workflow in the same c
 | `ph-baseline-product` | What the existing product does today, from code, docs and screens | Once, refresh anytime |
 | `ph-start-initiative` | Start an initiative: the problem, a few questions, the playbook | Per initiative |
 | `ph-discover-problems` | Evidence → real problems, conflicts, gaps | After adding evidence |
-| `ph-write-hypotheses` | Testable bets, riskiest first, kill criteria | After discover |
+| `ph-generate-hypotheses` | Testable bets, riskiest first, kill criteria | After discover |
 | `ph-validate-hypotheses` | Data checks, research kits, MVP spec; then score results | After hypothesize, and when results come back |
 | `ph-write-prd`, `ph-review-prd`, `ph-handoff-to-developers`, `ph-export-documents`, `ph-run-all-stages` | PRD, reviews, coding-agent spec, export, run all stages | Coming in v1 |
 

@@ -1,10 +1,10 @@
 ---
-name: ph-write-hypotheses
+name: ph-generate-hypotheses
 description: Turn evidence-traced insights into testable bets. Writes problem, value and solution hypotheses, each with what would prove it wrong, finds the riskiest assumption, picks the cheapest test that could change the decision, and sets success and kill criteria before any test runs. Use after ph-discover-problems, or when someone asks "what should we bet on", "what's our riskiest assumption", "how do we test this idea", "is this worth building", or has an idea they want to pressure-test before building it.
 argument-hint: "<initiative slug>"
 ---
 
-# ph-write-hypotheses: From insights to testable bets
+# ph-generate-hypotheses: From insights to testable bets
 
 Say **what we believe, what would prove us wrong, and the cheapest way to find out**, riskiest belief first.
 
@@ -27,7 +27,7 @@ Work through the layers in order; a later layer is pointless if an earlier one i
 | **Problem** | Is the problem real and painful for *this* segment? | "We believe <segment> experiences <problem> at least <frequency/cost>." |
 | **Value** | Would solving it be worth something to them (time, money, switching)? | "We believe <segment> would <pay / switch / change behaviour> to get <outcome>." |
 | **Solution** | Would *this* approach deliver that outcome? | "We believe <approach> will <measurable outcome> for <segment>." |
-| **Viability** (playbook-dependent) | Can we reach, deliver, and sustain it? Channel, cost, legal, effort | "We believe we can <reach/deliver> at <cost/effort>." |
+| **Viability** (playbook-dependent) | Can we reach, deliver, and sustain it? Channel, cost, legal, effort. For **POC → production v1**, include production-readiness bets from the [playbook catalog checklist](../../playbooks/README.md#production-readiness-poc--production-v1) (e.g. "users will trust AI results without a human check", "we can run it for <$X> per user per month") | "We believe we can <reach/deliver> at <cost/effort>." |
 
 For each hypothesis:
 - **Statement** in the form above, specific enough to be wrong
