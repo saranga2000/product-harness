@@ -137,7 +137,7 @@ Each day ends with a commit on a `feat/` branch (Claude commits, the user pushes
 | Day | Release | Build | Roadmap features delivered | Test / proof | You (user) | Status |
 |---|---|---|---|---|---|---|
 | 1 | v1.0 | Plugin manifests, `shared/conventions.md`, `CONNECTORS.md`, playbook catalog + **solo-0to1** + **scaling-feature**, **ph-start**, **ph-discover**, fictional example inputs, Module 00 → `learn/` | Intake + playbooks; evidence-first insights; conflict flagging; nested initiatives (convention) | Smoke test: example through start + discover | Review `01-insights.md` quality | ✅ done |
-| 2 | v1.0 | **ph-hypothesize**, **ph-validate** (check against existing data; research plans for gaps: interview guide, survey, queries, instrumentation; MVP/prototype spec for a coding agent) | Hypotheses + validation loop; grounding in data; "no evidence → plan to get it" | Example through hypothesize + validate (simulated results) | Decide Discover → Hypothesize for the example | next |
+| 2 | v1.0 | Dogfood: run **ph-start** + **ph-discover** on the K-12 app. Then **ph-hypothesize**, **ph-validate** (check against existing data; research plans for gaps: interview guide, survey, queries, instrumentation; MVP/prototype spec for a coding agent) | Hypotheses + validation loop; grounding in data; "no evidence → plan to get it" | Both examples through hypothesize + validate | Pick the K-12 initiative; decide its gates | next |
 | 3 | v1.0 | **ph-define** (PRD: lean for solo, full for scaling; impact *and* regression; counter-metrics), **ph-review** (checklist, critique personas, optional rubric, human decision → `decisions.md`) | PRD; cross-functional review; four gate kinds; human-decided gates | Example through define + review | Play decision-maker at the review gate | |
 | 4 | v1.0 | **ph-handoff** (SPEC.md, acceptance.feature, tasks.md), **ph-export** (docx / pptx locally; Google Docs via host connector), **ph-run** (orchestrator) | Coding-agent handoff; one-command export; end-to-end run | Example complete end to end; export to Word and Google Docs | Open the exported docs | |
 | 5 | v1.0 | Install and run in real hosts; first eval cases (`evals/`, `claude plugin eval`); private replay test 1 (war-room → drill-down) under scaling-feature | Verified Claude Code + Cowork support; evals | Plugin runs for you, not just for me | Run it in Claude Code **and** Cowork; judge replay output vs what your team concluded | |
@@ -160,7 +160,8 @@ Each day ends with a commit on a `feat/` branch (Claude commits, the user pushes
 - Verified (not beta) ChatGPT and Gemini support; private plugin marketplaces
 
 ## 6. Testing data
-- **Public example:** fictional initiative written from scratch (no proprietary content).
+- **Public example:** fictional initiative written from scratch (no proprietary content): *data export reliability* (scaling-feature).
+- **Dogfood (solo 0→1):** the harness is used for real on [agentic-k12-teaching-assistant](https://github.com/saranga2000/agentic-k12-teaching-assistant), a solo-built homework-evaluation app for parents. Output lives in that repo's `product/` folder (gitignored there by default, because the project involves children's data); reviewed, privacy-safe excerpts may later become the public solo 0→1 example.
 - **Private reference library** (`private/`, gitignored, never published): real PM documents from past roles (strategy docs, PRDs, RFCs, decks, pricing proposals, battle cards, backlogs, narratives). They set the quality bar for templates; no text is copied into the public repo.
 - **Private replay tests:** rebuild the raw facts from 2–3 past real initiatives, run the harness, compare its output with what the real team concluded.
 
