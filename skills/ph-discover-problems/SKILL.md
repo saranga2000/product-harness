@@ -8,7 +8,7 @@ argument-hint: "<initiative slug, or paste/attach evidence>"
 
 Find the **real problems** in the evidence, say how sure we are about each one and why, and list what we still need to find out.
 
-Read first: [shared conventions](../../shared/conventions.md). Then read the initiative's `profile.md` and its playbook in [playbooks/](../../playbooks/README.md); the playbook sets the depth and the checklist for this stage.
+Read first: [shared conventions](references/conventions.md). Then read the initiative's `profile.md` and its playbook in [playbooks/](references/playbooks/README.md); the playbook sets the depth and the checklist for this stage.
 
 ## Workflow
 
@@ -91,4 +91,4 @@ Reply with a short summary in chat (the artifact has the detail):
 - Summarise people by role and segment; leave out personal data.
 
 ---
-*The confidence levels and triangulation approach build on ideas from Anthropic's knowledge-work-plugins (Apache License 2.0). See [NOTICE](../../NOTICE).*
+*The confidence levels and triangulation approach build on ideas from Anthropic's knowledge-work-plugins (Apache License 2.0). See [NOTICE](https://github.com/saranga2000/product-harness/blob/main/NOTICE).*

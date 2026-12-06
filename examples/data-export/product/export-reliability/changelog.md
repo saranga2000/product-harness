@@ -12,3 +12,4 @@
 - 2026-12-05: Review decision on v2: Proceed. 05-prd.md v2 status → approved. Next: ph-handoff-to-developers.
 - 2026-12-05: 08-spec/ created (ph-handoff-to-developers): SPEC.md (8 requirements, constraints, not in scope, 8 questions to ask before building), acceptance.feature (11 scenarios, every P0 covered), tasks.md (10 tasks; measurement and export controls first; 6 items needing a person). No code pointers: this example has no code repo.
 - 2026-12-05: exported 05-prd.md v2 (reader copy) and SPEC.md v1 (draft, team copy) to Word in exports/ (ph-export-documents).
+- 2026-12-05: exported 05-prd.md v2 to Google Docs (reader copy, via Drive connector, HTML upload); all headings, lists and 10 tables converted natively.

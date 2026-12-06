@@ -8,7 +8,7 @@ argument-hint: "<initiative slug> [revise]"
 
 Write the document a team (or a future you) can build from and argue with: **what problem, for whom, what we'll build, how we'll know it worked, and what might get worse**. Nothing in it is new: every requirement comes from evidence or a hypothesis that survived validation.
 
-Read first: [shared conventions](../../shared/conventions.md). Then the initiative's `profile.md`, its playbook in [playbooks/](../../playbooks/README.md) (sets lean vs full, the define checklist, and whether a strategy doc is needed), `01-insights.md`, `02-hypotheses.md`, `03-validation/` (especially `results.md` and `mvp-spec.md` if present), `decisions.md`, and `product/baseline.md` if it exists.
+Read first: [shared conventions](references/conventions.md). Then the initiative's `profile.md`, its playbook in [playbooks/](references/playbooks/README.md) (sets lean vs full, the define checklist, and whether a strategy doc is needed), `01-insights.md`, `02-hypotheses.md`, `03-validation/` (especially `results.md` and `mvp-spec.md` if present), `decisions.md`, and `product/baseline.md` if it exists.
 
 ## Workflow
 
@@ -23,7 +23,7 @@ Read first: [shared conventions](../../shared/conventions.md). Then the initiati
 | solo-0to1 | [prd-lean.md](templates/prd-lean.md) | 1–2 pages |
 | scaling-feature (and its stand-ins) | [prd-full.md](templates/prd-full.md) | as short as it can be; typically 3–5 pages |
 | Profile says a strategy doc is required | Ask whether to write `04-strategy.md` first. Until v1.1 adds the strategy-doc template, write the PRD and note the gap | |
-| Type of work = POC → production v1 | either template **plus** the production-readiness section, from the checklist in [playbooks/README.md](../../playbooks/README.md#production-readiness-poc--production-v1) | |
+| Type of work = POC → production v1 | either template **plus** the production-readiness section, from the checklist in [playbooks/README.md](references/playbooks/README.md#production-readiness-poc--production-v1) | |
 
 ### 3. Ask only what the documents don't say
 Before writing, check that you have these. Ask the user for anything missing, in one short message (at most 4 questions), and record answers as `USR-` evidence:

@@ -2,7 +2,7 @@
 initiative: export-reliability
 stage: review
 version: 1
-status: draft
+status: superseded
 playbook: scaling-feature
 inputs: [05-prd.md (v1), evidence/index.md, 03-validation/results.md, 02-hypotheses.md (v2)]
 updated: 2026-12-05

@@ -8,6 +8,9 @@ Standard library only, so it runs anywhere Python 3.8+ does:
 (evidence/index.md) for every evidence ID the document cites. Raw evidence
 is never included.
 
+--html writes HTML instead of Word (for uploading to Google Docs, which
+converts HTML headings, lists and tables into native formatting).
+
 --reader moves working sections (revision notes, checklists, traceability,
 self-checks) to an appendix at the end, for readers outside the team.
 
@@ -125,6 +128,79 @@ class Doc:
         self.body.append('<w:p><w:pPr><w:spacing w:after="60"/></w:pPr></w:p>')
 
 
+class HtmlDoc(Doc):
+    """Same interface as Doc, emitting HTML for Google Docs import."""
+
+    def run(self, text, bold=False, italic=False, mono=False):
+        if not text:
+            return ""
+        t = x(text)
+        if mono:
+            t = f'<span style="font-family:Consolas,monospace">{t}</span>'
+        if italic:
+            t = f"<i>{t}</i>"
+        if bold:
+            t = f"<b>{t}</b>"
+        return t
+
+    def link(self, label, url, bold, italic):
+        if not re.match(r"https?://", url):
+            return self.run(label, bold, italic) + self.run(f" ({url})", False, True)
+        return f'<a href="{x(url)}">{self.run(label, bold, italic)}</a>'
+
+    TAGS = {"Title": "h1", "Heading1": "h2", "Heading2": "h3", "Heading3": "h4"}
+
+    def para(self, text, style=None, indent=None, prefix="", italic=False, keep_next=False):
+        if style in self.TAGS:
+            tag = self.TAGS[style]
+            self.body.append(f"<{tag}>{self.runs(text)}</{tag}>")
+        elif style == "ListPara":
+            kind = "ul" if prefix.startswith("•") else "ol"
+            depth = max(0, (indent or 360) // 360 - 1)
+            self.body.append(("list", kind, depth, f"<li>{self.runs(text)}</li>"))
+        elif style == "Meta":
+            self.body.append(f'<p style="color:#64748b;font-size:9pt">{self.runs(text)}</p>')
+        elif style == "Quote":
+            self.body.append(f"<blockquote><i>{self.runs(text)}</i></blockquote>")
+        else:
+            self.body.append(f"<p>{self.runs(text, False, italic)}</p>")
+
+    def code(self, lines):
+        self.body.append('<pre style="font-family:Consolas,monospace;background:#f1f5f9">'
+                         + x("\n".join(lines)) + "</pre>")
+
+    def table(self, rows):
+        out = ['<table border="1" style="border-collapse:collapse">']
+        for i, row in enumerate(rows):
+            cell = "th" if i == 0 else "td"
+            shade = ' style="background:#e7eef6"' if i == 0 else ""
+            out.append("<tr>" + "".join(f"<{cell}{shade}>{self.runs(c)}</{cell}>" for c in row) + "</tr>")
+        out.append("</table><p></p>")
+        self.body.append("".join(out))
+
+    def html(self, title):
+        out, stack = [], []  # stack of (kind, depth)
+        for item in self.body:
+            if isinstance(item, tuple):
+                _, kind, depth, li = item
+                while stack and stack[-1][1] > depth:
+                    out.append(f"</{stack.pop()[0]}>")
+                if not stack or stack[-1][1] < depth or stack[-1][0] != kind:
+                    if stack and stack[-1][1] == depth:
+                        out.append(f"</{stack.pop()[0]}>")
+                    out.append(f"<{kind}>")
+                    stack.append((kind, depth))
+                out.append(li)
+            else:
+                while stack:
+                    out.append(f"</{stack.pop()[0]}>")
+                out.append(item)
+        while stack:
+            out.append(f"</{stack.pop()[0]}>")
+        return (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{x(title)}</title></head>'
+                f'<body style="font-family:Calibri,Arial,sans-serif">{"".join(out)}</body></html>')
+
+
 def split_row(line):
     line = line.strip()
     if line.startswith("|"):
@@ -201,12 +277,12 @@ def sources_table(md, register_path):
             "|---|---|---|---|---|\n" + "\n".join(rows) + "\n")
 
 
-def convert(md, title=None, reader=False):
+def convert(md, title=None, reader=False, html=False):
     lines = md.splitlines()
     meta, lines = front_matter(lines)
     if reader:
         lines = to_appendix(lines)
-    d = Doc()
+    d = HtmlDoc() if html else Doc()
     if meta:
         bits = [f"{k}: {meta[k]}" for k in ("initiative", "stage", "version", "status", "updated") if k in meta]
         if bits:
@@ -348,13 +424,18 @@ def main():
     ap.add_argument("--title")
     ap.add_argument("--reader", action="store_true", help="move working sections to an appendix")
     ap.add_argument("--sources", metavar="EVIDENCE_INDEX", help="append a Sources table from this register")
+    ap.add_argument("--html", action="store_true", help="write HTML (for Google Docs) instead of .docx")
     a = ap.parse_args()
     with open(a.input, encoding="utf-8") as f:
         md = f.read()
     if a.sources:
         md += sources_table(md, a.sources)
-    doc, title = convert(md, a.title, a.reader)
-    write_docx(doc, title, a.output)
+    doc, title = convert(md, a.title, a.reader, a.html)
+    if a.html:
+        with open(a.output, "w", encoding="utf-8") as f:
+            f.write(doc.html(title))
+    else:
+        write_docx(doc, title, a.output)
     print(f"wrote {a.output}")
 
 

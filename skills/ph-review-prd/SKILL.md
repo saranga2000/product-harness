@@ -8,7 +8,7 @@ argument-hint: "<initiative slug> [rubric]"
 
 Find what would make the people who must build, measure, sell or sign off on this say no, **before** they spend time on it. The review advises; the user decides.
 
-Read first: [shared conventions](../../shared/conventions.md). Then the initiative's `profile.md`, its playbook (review personas, define checklist, rubric, decision point), `05-prd.md`, and every file the PRD cites: `02-hypotheses.md`, `03-validation/results.md`, `evidence/index.md`, `decisions.md`.
+Read first: [shared conventions](references/conventions.md). Then the initiative's `profile.md`, its playbook (review personas, define checklist, rubric, decision point), `05-prd.md`, and every file the PRD cites: `02-hypotheses.md`, `03-validation/results.md`, `evidence/index.md`, `decisions.md`.
 
 An existing PRD the user brings (no initiative folder): review it the same way, but evidence checks can only test what the document itself cites; say so, and offer ph-start-initiative to register the evidence.
 
@@ -17,7 +17,7 @@ An existing PRD the user brings (no initiative folder): review it the same way, 
 ### 1. Load
 - If the PRD is stale against its inputs (conventions §6), say so first.
 - If `06-reviews/` has an earlier review, read it and the PRD's **Revision notes**: this review checks whether earlier issues were addressed, not only new ones.
-- Output file: `06-reviews/review-v<PRD version>.md` from [templates/review.md](templates/review.md).
+- Output file: `06-reviews/review-v<PRD version>.md` from [templates/review.md](templates/review.md). When this is a re-review, set the earlier review's `status: superseded`.
 
 ### 2. Evidence check (mechanical; do this before any opinion)
 For every requirement and every number in the PRD:
@@ -27,7 +27,7 @@ For every requirement and every number in the PRD:
 - Record each problem as an issue with the PRD section and the evidence ID. A wrong number in the PRD is a **blocker**.
 
 ### 3. Checklist
-Run the playbook's **define** checklist (✅ / ⚠️ / ❌), plus the [production-readiness checklist](../../playbooks/README.md#production-readiness-poc--production-v1) if the type of work is POC → production v1. ⛔ items that fail are blockers.
+Run the playbook's **define** checklist (✅ / ⚠️ / ❌), plus the [production-readiness checklist](references/playbooks/README.md#production-readiness-poc--production-v1) if the type of work is POC → production v1. ⛔ items that fail are blockers.
 
 ### 4. Critique personas
 Use the playbook's personas. **Add** a reviewer when the PRD touches:

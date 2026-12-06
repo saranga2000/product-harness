@@ -1,6 +1,6 @@
 ---
 name: ph-raise-issues
-description: Turn problems the Product Harness found (act-now risks from ph-help, gaps between docs and code in the baseline, review findings, bugs surfaced during validation) into clear issues for whoever builds the product. Each issue says what's wrong, the evidence, why it matters, and a check a person can run to confirm it's fixed. Files them in the user's project tracker (GitHub Issues, Jira, Linear…) or in product/issues.md for a coding agent to read. Never fixes anything itself. Use when someone says "raise issues", "file bugs", "create tickets for these", "log these for the developers", after ph-help lists act-now items, or after ph-baseline-product finds docs and code disagreeing.
+description: Turn problems the Product Harness found (act-now risks from ph-help, gaps between docs and code in the baseline, review findings, bugs surfaced during validation) into clear issues for whoever builds the product. Each issue says what's wrong, the evidence, why it matters, and a check a person can run to confirm it's fixed. Files them in the user's project tracker (GitHub Issues, Jira, Linear…) or in product/issues.md for a coding agent to read. Never fixes anything itself. Use when someone says "raise issues", "file bugs", "create tickets for these", "log these for the developers", after ph-help lists act-now items, or after ph-baseline-product finds docs and code disagreeing. Also use, instead of editing code, whenever someone in a product folder (one with product/product.md) asks to "fix", "resolve" or "handle" act-now items, baseline gaps (B1, B2…), review findings or anything listed in product/ files: the Product Harness raises the issue; the user's coding session fixes it.
 argument-hint: "[what to raise: act-now items | baseline gaps | review findings | free text]"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "[what to raise: act-now items | baseline gaps | review findings 
 
 The Product Harness says **what is wrong and how to know it's fixed**. The person or coding agent who builds the product decides how to fix it. This skill never edits the product's code, settings or data, even when the fix looks like one line and the user is also the developer.
 
-Read first: [shared conventions](../../shared/conventions.md). Then `product/product.md` (house rules, where code lives, which tracker, what must never be copied), and the source of the items: `product/baseline.md`, the ph-help act-now list in the conversation, `06-reviews/`, or `03-validation/results.md`.
+Read first: [shared conventions](references/conventions.md). Then `product/product.md` (house rules, where code lives, which tracker, what must never be copied), and the source of the items: `product/baseline.md`, the ph-help act-now list in the conversation, `06-reviews/`, or `03-validation/results.md`.
 
 ## Workflow
 

@@ -8,7 +8,7 @@ argument-hint: "[issue IDs, or 'all open']"
 
 "Done" means the issue's **fixed when** checks pass, not that someone closed the ticket. This skill reads and runs checks; it never edits the product's code, settings or data.
 
-Read first: [shared conventions](../../shared/conventions.md). Then `product/product.md` (where code lives, house rules), `product/issues.md`, and, after a build from a handoff, the initiative's `08-spec/tasks.md` (tasks have the same "Fixed when" shape as issues; check them the same way, and run `08-spec/acceptance.feature` scenarios where they're automated).
+Read first: [shared conventions](references/conventions.md). Then `product/product.md` (where code lives, house rules), `product/issues.md`, and, after a build from a handoff, the initiative's `08-spec/tasks.md` (tasks have the same "Fixed when" shape as issues; check them the same way, and run `08-spec/acceptance.feature` scenarios where they're automated).
 
 ## Workflow
 

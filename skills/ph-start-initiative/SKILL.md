@@ -8,7 +8,7 @@ argument-hint: "<initiative name or one-line idea>"
 
 Set up an initiative so every later stage knows **what kind of work this is** and **how much rigour it needs**.
 
-Read first: [shared conventions](../../shared/conventions.md) (folder layout, evidence IDs, front matter) and the [playbook catalog](../../playbooks/README.md).
+Read first: [shared conventions](references/conventions.md) (folder layout, evidence IDs, front matter) and the [playbook catalog](references/playbooks/README.md).
 
 **Product set up?** Read `product/product.md` (written by ph-setup-product) and take the audience, organisation, product stage, decision-maker and house rules from it; don't ask them again. If it's missing, ask those few product questions inside step 2 below and write a minimal `product/product.md`, or offer ph-setup-product if the user wants the full setup.
 
@@ -42,7 +42,7 @@ Also ask, only if relevant and unknown:
 Keep it to **one round of questions**. Use defaults for anything the user skips, and say which defaults you used.
 
 ### 3. Pick the playbook
-Use the mapping in the [playbook catalog](../../playbooks/README.md). Tell the user which playbook you picked **and why in one line**, and what it means in practice (which stages run, which documents they'll get). Offer the alternative if the choice was close.
+Use the mapping in the [playbook catalog](references/playbooks/README.md). Tell the user which playbook you picked **and why in one line**, and what it means in practice (which stages run, which documents they'll get). Offer the alternative if the choice was close.
 
 If the best fit is a playbook marked *planned*, use the suggested stand-in and record the overrides in the profile (e.g. "scaling-feature + strategy doc + extra leadership review").
 

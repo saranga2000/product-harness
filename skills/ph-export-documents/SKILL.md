@@ -8,7 +8,7 @@ argument-hint: "<initiative slug> [document: prd | insights | hypotheses | resul
 
 Turn the markdown in the product folder into files other people open every day. **The markdown stays the source of truth**; exports are copies, refreshed when the source changes.
 
-Read first: [shared conventions](../../shared/conventions.md). Then `product/product.md` (house rules, **Shares documents as**, documents location) and the initiative's `evidence/index.md`.
+Read first: [shared conventions](references/conventions.md). Then `product/product.md` (house rules, **Shares documents as**, documents location) and the initiative's `evidence/index.md`.
 
 ## Workflow
 
@@ -32,7 +32,7 @@ Work out (ask only what isn't clear from the request and `product.md`, in one me
 - **Word:** run the converter that ships with this skill (standard Python 3, nothing to install):
   `python3 <this skill's folder>/scripts/md_to_docx.py <document>.md exports/<document>-v<version>.docx --sources evidence/index.md --reader --title "<document title>"` (drop `--reader` for a team copy; add `-DRAFT` to the name for drafts).
   If the host can't run Python, write the document plus its Sources table to `exports/<document>-v<version>.md` and say it can be opened in Word or pasted into Google Docs as-is.
-- **Google Docs:** through the host's `~~documents` connector, into the documents folder from `product.md` (ask which folder if none is set). Creating a file in someone's Drive is visible to others who share that folder: **say where it will go and ask once** before creating it. Preferred: upload the `.docx` and have Drive convert it to a Google Doc; otherwise create a Google Doc from the export markdown. Never change sharing settings; tell the user to share it themselves.
+- **Google Docs:** through the host's `~~documents` connector, into the documents folder from `product.md` (ask which folder if none is set). Creating a file in someone's Drive is visible to others who share that folder: **say where it will go and ask once** before creating it. Make HTML with the same converter (`--html` instead of a `.docx`, same `--sources`, `--reader` and `--title`), then create the file with the connector's create/upload call, content type `text/html`, letting Drive convert it to a Google Doc: headings, lists, tables and bold come through natively. Read the new doc back to check. (Drive's text read can drop spaces between two `$` signs, treating them as a formula; that's the read, not the doc.) Never change sharing settings; tell the user to share it themselves.
 - Check the result: open the file (or its text) and confirm the headings and tables came through. Report anything that didn't.
 
 ### 5. Record

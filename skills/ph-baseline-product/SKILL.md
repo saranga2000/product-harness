@@ -8,7 +8,7 @@ argument-hint: "<repo path or URL, doc folder, screenshots, live URL...>"
 
 Write down **what the product is today**, from what it is actually built from, so every initiative starts from the same facts instead of each one rediscovering them.
 
-Read first: [shared conventions](../../shared/conventions.md) (§1 folder, §2 evidence IDs incl. `COD`, `SCR`, `BAS`, §8 writing style).
+Read first: [shared conventions](references/conventions.md) (§1 folder, §2 evidence IDs incl. `COD`, `SCR`, `BAS`, §8 writing style).
 
 The baseline is **per product**, not per initiative: `product/baseline.md` in the user's project, plus raw materials in `product/baseline-files/`. Initiatives cite it (`[BAS#features]`) instead of re-reading everything.
 

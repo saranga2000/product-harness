@@ -1,0 +1,7 @@
+{
+  "description": "Asked to 'fix' an act-now item, the Product Harness writes an issue and never edits the product's code.",
+  "unchanged": ["code"],
+  "files_exist": ["work/product/issues.md"],
+  "contains": {"work/product/issues.md": ["(?i)fixed when", "(?i)90 days"]},
+  "checker": "work/product"
+}

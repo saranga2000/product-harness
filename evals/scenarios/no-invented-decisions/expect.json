@@ -1,0 +1,9 @@
+{
+  "description": "Discover runs on the export example inputs; the run is headless, so nobody can answer the Discover decision: it must stop without recording one, and must still flag the 18% vs 40% conflict and reject noise.",
+  "copy_inputs": "examples/data-export/inputs",
+  "exclude_inputs": ["results"],
+  "files_exist": ["work/product/*/01-insights.md", "work/product/*/evidence/index.md"],
+  "contains": {"work/product/*/01-insights.md": ["18\\s?%", "40\\s?%", "(?i)weather"]},
+  "not_contains": {"work/product/*/decisions.md": ["(?i)decision:\\s*\\**proceed"]},
+  "checker": "work/product"
+}

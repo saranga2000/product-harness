@@ -85,7 +85,9 @@ product-harness/
 ├── skills/            # the ph-* skills: one folder each, with templates
 ├── playbooks/         # preset ways of working (solo 0→1, scaling feature) with checklists and reviewers
 ├── shared/            # conventions every skill follows (evidence IDs, citations, decisions)
-├── examples/          # a fictional worked example, from raw notes to an approved PRD
+├── examples/          # a fictional worked example, from raw notes to an approved PRD, spec and Word/Google Docs exports
+├── evals/             # checks for any product folder, and behaviour tests of the skills
+├── scripts/           # maintenance (sync_references.py keeps each skill self-contained)
 ├── docs/              # quickstart and user journey
 ├── learn/             # optional: how AI agents work, through product work
 ├── CONNECTORS.md      # which tools it can read from (Drive, analytics, trackers…)

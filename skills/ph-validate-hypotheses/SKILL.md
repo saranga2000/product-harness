@@ -8,7 +8,7 @@ argument-hint: "<initiative slug> [results: paste or attach]"
 
 Find out cheaply whether the riskiest hypotheses hold, using **data we already have first**, then the smallest tests that can answer the rest. Results are judged against criteria set **before** the test.
 
-Read first: [shared conventions](../../shared/conventions.md). Then the initiative's `profile.md`, its playbook (sets depth, checklist, decision point), `02-hypotheses.md` and `decisions.md`.
+Read first: [shared conventions](references/conventions.md). Then the initiative's `profile.md`, its playbook (sets depth, checklist, decision point), `02-hypotheses.md` and `decisions.md`.
 
 ## Two modes
 
