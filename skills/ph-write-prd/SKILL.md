@@ -71,6 +71,7 @@ Before writing, check that you have these. Ask the user for anything missing, in
 Chat summary: the scope in two lines, P0 count, metrics with baselines, the biggest risk, checklist failures. Next step: `ph-review-prd`.
 
 ## Rules
+- **Finish with where you are** (conventions §11): refresh `product/STATUS.md` (rebuilt from the files and any builder traces, plus one new log line for this run) and end your reply with its four-line footer.
 - Nothing new in the PRD: a fact without a citation is an **Assumption** and labelled as one.
 - Numbers carry source and time window. Conflicting numbers are resolved (cite the resolution) or flagged.
 - Write for a smart reader outside the team; a new engineer should be able to act on it without the author in the room.

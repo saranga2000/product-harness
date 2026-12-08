@@ -46,6 +46,19 @@ It creates `product/product.md`, checks it can reach each source, and tells you 
 | Problems found along the way | `/ph-raise-issues`, later `/ph-verify-fixes` | Bugs and risks written up as issues for whoever builds the product (your tracker or `product/issues.md`), each with a "fixed when" check; later, a check that they really are fixed. The Product Harness never edits your code | `product/issues.md` |
 | Define and review | `/ph-write-prd`, `/ph-review-prd` | A PRD with every requirement traced to evidence, then an evidence check and critiques from each function's point of view (design, engineering, data, legal…); **Proceed / Revise / Kill / Park?** (Revise → the PRD is revised and reviewed again) | `05-prd.md`, `06-reviews/` |
 
+**Always know where you are.** Every command ends with four lines like these, and keeps the same picture in `product/STATUS.md` (open it any time; it also keeps a dated log you can turn into a weekly update):
+
+```
+── Where you are ──────────────────────────────────────────
+ Set up ✅ → Baseline ✅ → [ Act-now issues ] → Decide ⬜ → Build ⬜ → Launch & learn ⬜
+ Now: 4 act-now issues · 2 wait on your decision · 2 wait on the builder
+ Your turn: decide ISS-002 and ISS-004 (here, in this session)
+ Then: coding session fixes them → ph-verify-fixes → choose your first initiative
+───────────────────────────────────────────────────────────
+```
+
+It works out whose turn it is (**you**, the **builder**, or **the world**, e.g. a test that's running) from the files and from traces the builder leaves: commits and pull requests that name the issue or task ID, and the tracker. It never marks anything done until `ph-verify-fixes` has checked it.
+
 Not sure what's next? Type `/ph-help`. It reads the product folder, shows where things stand and anything that needs fixing now, asks **"what's on your mind?"** and recommends one next step. You can also just tell it what you want, for example *"this is a POC, help me take it to v1 in production"*: it asks who v1 is for and what production means to you, then walks you through the bets that must hold and a production-readiness checklist before any engineering. For a product that was built before anyone validated it, it suggests **backfilling**: write down the bets the product already makes, find the riskiest, and test them with real users before spending more engineering time. `/ph-run-all-stages` runs the stages one after another for you, stopping at every decision.
 
 ## Phase 4: Build (you or your developers, any coding tool)

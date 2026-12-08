@@ -55,6 +55,7 @@ Use [the template](templates/baseline.md). Every statement cites its sources; ma
 - Reply in chat with: the product in two sentences, the 3 most surprising findings (usually doc/code disagreements or missing pieces), the open questions, and the next step: `ph-help` to choose what to work on (or `ph-start-initiative "<question>"` if the user already knows), which will cite this baseline. List any **act-now** risks (safety, privacy, data loss affecting real users today) separately at the top.
 
 ## Rules
+- **Finish with where you are** (conventions §11): refresh `product/STATUS.md` (rebuilt from the files and any builder traces, plus one new log line for this run) and end your reply with its four-line footer.
 - Describe what is there; don't judge or propose changes. Opinions belong in ph-discover-problems and later stages.
 - Code and screens beat documents for "what exists"; documents beat code for "what was intended". Say which one each statement relies on.
 - Never copy secrets (keys, tokens, passwords, connection strings) or personal data into the baseline, even if they're in the repo. If you see a committed secret, tell the user privately in chat that it should be rotated, without repeating it.

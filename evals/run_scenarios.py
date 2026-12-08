@@ -15,6 +15,7 @@ while iterating. Scenarios live in evals/scenarios/<name>/:
     contains       {glob: [regex, ...]} every regex must match
     not_contains   {glob: [regex, ...]} no regex may match
     checker        folder to run check_product_folder.py on
+    transcript_contains  [regex, ...] that must appear in Claude's final reply
 """
 import argparse
 import hashlib
@@ -80,6 +81,8 @@ def run(name, keep, model):
         text = "\n".join(p.read_text(errors="ignore") for p in tmp.glob(g))
         for pat in pats:
             checks.append((f"{g} has no /{pat}/", not re.search(pat, text)))
+    for pat in exp.get("transcript_contains", []):
+        checks.append((f"reply matches /{pat}/", bool(re.search(pat, transcript))))
     if exp.get("checker") and (tmp / exp["checker"]).exists():
         c = subprocess.run([sys.executable, str(ROOT / "evals" / "check_product_folder.py"), str(tmp / exp["checker"])],
                            capture_output=True, text=True)

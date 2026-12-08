@@ -27,7 +27,7 @@ If there's no `product/` folder here, check whether the user opened their AI too
 - **Gaps:** stages skipped (e.g. built without hypotheses), missing evidence (no outside users ever asked).
 
 ### 3. Ask what's on their mind
-Show a **3–6 line status** ("Here's where things stand"), the act-now items if any, then ask one open question with a few concrete options drawn from step 2, for example:
+Show the **map from STATUS.md** (refresh it first: conventions §11), so the user sees the whole journey and whose turn it is, the act-now items if any, then ask one open question with a few concrete options drawn from step 2, for example:
 
 > What's on your mind? Some options from what I see:
 > 1. **Fix the act-now items first** (≈ an hour, no new initiative needed)
@@ -78,6 +78,7 @@ When the user agrees, continue straight into that skill's workflow in the same c
 In Claude Code, prefix with the plugin name: `/product-harness:ph-start-initiative`. Plain requests work too ("help me decide what to test first").
 
 ## Rules
+- **Show the whole map** (conventions §11): refresh `product/STATUS.md` first, then show its Where you are, Open work and Initiatives sections as the status, instead of the short footer. If asked what happened over a period ("last week", "since Monday"), summarise the STATUS.md log for those dates, grouped by initiative, decisions first.
 - Look before asking; never ask what the files already answer.
 - One question at a time; one recommendation, one alternative.
 - Act-now risks come first and are never parked inside an initiative.

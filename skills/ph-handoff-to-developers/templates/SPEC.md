@@ -12,7 +12,7 @@ updated: <YYYY-MM-DD>
 
 ## How to start
 <For the coding tool from product.md, the first message to send, e.g. for Claude Code, opened in the code repo:>
-> Read <absolute path>/08-spec/SPEC.md, acceptance.feature and tasks.md. Work through tasks.md in order, one task at a time. Before writing code for a task, tell me your plan. Stop and ask about anything under "Ask before building". Don't build anything listed under "Not in scope".
+> Read <absolute path>/08-spec/SPEC.md, acceptance.feature and tasks.md. Work through tasks.md in order, one task at a time. Before writing code for a task, tell me your plan. Stop and ask about anything under "Ask before building". Don't build anything listed under "Not in scope". Put the task ID in every commit message and pull-request title (e.g. "T-03: …").
 
 ## Context
 <3–4 sentences for a builder with no context: the product, the problem, who it's for, why now. Link to 05-prd.md for the full reasoning.>

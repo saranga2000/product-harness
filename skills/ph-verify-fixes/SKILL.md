@@ -44,6 +44,7 @@ For every **fixed when** item:
 Chat summary: a table of issue → verdict → evidence; what the user must check by hand; what goes back to the builder.
 
 ## Rules
+- **Finish with where you are** (conventions §11): refresh `product/STATUS.md` (rebuilt from the files and any builder traces, plus one new log line for this run) and end your reply with its four-line footer.
 - Never edit the product's code, settings, data or docs, and never mark a check passed that you didn't run or see.
 - The "fixed when" checks are frozen once the issue is raised, like success criteria in validation.
 - Report "not fixed" plainly; it's useful, not a criticism of the builder.

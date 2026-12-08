@@ -43,9 +43,10 @@ Before filing, check every issue against the house rules in `product.md`:
 - Add a line to `product/changelog.md` (or the initiative's `changelog.md` if the items came from an initiative).
 
 ### 5. Hand off
-Chat summary: the issues raised (ID, title, where), and how to get them fixed: open the coding tool on the code repo and ask it to fix the issues (e.g. "fix ISS-001 to ISS-003 from <path>/product/issues.md" or "fix the GitHub issues labelled product-harness"). When the builder says they're done, run `ph-verify-fixes`.
+Chat summary: the issues raised (ID, title, where), and how to get them fixed: open the coding tool on the code repo and ask it to fix the issues (e.g. "fix ISS-001 to ISS-003 from <path>/product/issues.md; put each ID in its commit message" or "fix the GitHub issues labelled product-harness"). The ID in commit messages is how STATUS.md and ph-verify-fixes see the builder's work, whoever the builder is. When the builder says they're done, run `ph-verify-fixes`.
 
 ## Rules
+- **Finish with where you are** (conventions §11): refresh `product/STATUS.md` (rebuilt from the files and any builder traces, plus one new log line for this run) and end your reply with its four-line footer.
 - Never edit the product's code, settings, data or docs. Raising the issue is the job.
 - One problem per issue. A check that can't be verified isn't a "fixed when".
 - Cite evidence for every claim; label guesses as **Assumption**.

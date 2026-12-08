@@ -29,7 +29,7 @@ From [templates/SPEC.md](templates/SPEC.md). Rules:
 - **Constraints** come over complete: privacy and data rules, legal deadlines, performance limits, rollout and feature flags, the guardrail metrics and the events that measure them.
 - **Not in scope**: copy the PRD's non-goals. Coding agents add helpful extras; this list is what stops them.
 - **Ask before building**: open questions, deferred review issues, and anything where a wrong guess is expensive (data deletion, permissions, money, children's data). Tell the builder to stop and ask rather than choose.
-- **For the coding tool** (from `product.md`): a short **How to start** section with the first message to send, written for that tool. Point the agent at the three files by path. If the product folder is outside the code repo, use the absolute path. Don't put files into the product's repo; the user decides whether to copy the spec there.
+- **For the coding tool** (from `product.md`): a short **How to start** section with the first message to send, written for that tool. It asks the builder to put the task ID in every commit message and pull-request title: that's how STATUS.md and ph-verify-fixes see the work, whether the builder is a coding agent or a team of developers. Point the agent at the three files by path. If the product folder is outside the code repo, use the absolute path. Don't put files into the product's repo; the user decides whether to copy the spec there.
 
 ### 4. Write `08-spec/acceptance.feature`
 From [templates/acceptance.feature](templates/acceptance.feature): plain Given / When / Then scenarios, readable by a non-engineer.
@@ -58,6 +58,7 @@ Handoff checklist (✅ / ⚠️ / ❌), written at the end of `SPEC.md`:
 - Chat summary: what's in the spec, how many scenarios and tasks, the "ask before building" items, the exact first message for the coding tool, and what comes next: build in the coding tool → `ph-verify-fixes` on the tasks → after launch, new evidence → `ph-discover-problems` (the next round).
 
 ## Rules
+- **Finish with where you are** (conventions §11): refresh `product/STATUS.md` (rebuilt from the files and any builder traces, plus one new log line for this run) and end your reply with its four-line footer.
 - The Product Harness never edits, runs or commits the product's code. It writes the handoff; the builder builds.
 - Nothing in the spec that isn't in the PRD, its constraints or its review. Gaps become questions, not decisions.
 - Write for a builder with no context: every term explained, every path absolute or relative to a stated root.

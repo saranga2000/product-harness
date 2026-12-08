@@ -23,6 +23,8 @@ FAULTS = [
     ("'harness folder' wording", "01-insights.md", "## Context", "## Context\nSee the harness folder.", "harness folder"),
     ("task serving a requirement not in the PRD", "08-spec/tasks.md", "**Serves:** R9 (P1)", "**Serves:** R12 (P1)", "R12"),
     ("missing front matter key", "02-hypotheses.md", "status: draft\n", "", "front matter missing: status"),
+    ("STATUS.md without its 'Where you are' lines", "../STATUS.md", "## Where you are\n", "## Where you are\n extra line\n", "should be the 4 footer lines"),
+    ("STATUS.md missing an initiative", "../STATUS.md", "| export-reliability | Build", "| other-initiative | Build", "initiative export-reliability not listed"),
 ]
 
 

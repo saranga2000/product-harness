@@ -10,6 +10,7 @@ All work for one initiative lives in one folder, by default `product/<initiative
 product/product.md      # ph-setup-product: the product, where its code/docs/data live, house rules, list of initiatives
 product/sources/        # optional copies of docs and screenshots the user chose to bring in
 product/changelog.md    # product-level changes (setup, baseline refreshes)
+product/STATUS.md       # where things stand, whose turn it is, and a dated log; refreshed by every skill (see §11)
 product/baseline.md     # ph-baseline-product: what the existing product is today; one per product, cited by every initiative
 product/issues.md       # ph-raise-issues / ph-verify-fixes: problems written up for the builder, and whether they're fixed
 product/<initiative-slug>/
@@ -146,5 +147,71 @@ No Product Harness skill edits the product's code, settings, data or docs, even 
 ## 10. Connectors
 
 Skills refer to tools by category, written as `~~category` (e.g. `~~product analytics`), not by product name. See [CONNECTORS.md](CONNECTORS.md). If a category isn't connected, ask the user to paste or upload the data instead. The workflow is the same either way.
+
+## 11. Where you are: STATUS.md and the footer
+
+People lose track of where they are across stages, sessions and people. `product/STATUS.md` is the one place that says it, and it persists across sessions and people. **Every skill refreshes it at the end of its run and ends its reply with the footer.**
+
+### Work it out from the files, never from memory
+Rebuild the status each time from what exists (read-only):
+- **Phases** (same names as the user journey): Get the harness → Set up → Decide → Build → Launch & learn.
+  - Set up ✅ when `product/product.md` exists; Baseline ✅ when `product/baseline.md` exists (existing products only).
+  - **Decide**, per initiative: the latest stage file present (`01-insights` … `06-reviews`), its `status`, and whether a decision point is still waiting for an entry in `decisions.md`.
+  - **Build**: `08-spec/` exists. Tasks are open until `ph-verify-fixes` verifies them.
+  - **Launch & learn**: every P0 task verified; next round starts with new evidence → ph-discover-problems.
+- **Side loop:** open issues in `product/issues.md` (act-now risks, bugs). Shown wherever they occur; they don't belong to a phase.
+
+### Three roles, and how each leaves a trace
+| Role | Who | Where their work shows up |
+|---|---|---|
+| **You** | The product owner or PM | `decisions.md`, answers in a product session, results files they bring back |
+| **Builder** | Your own coding session, or other developers | Git on the code repo (commits, branches, pull requests whose message or title names the item's ID, e.g. "Fix ISS-001: …"), and the tracker (status, comments) |
+| **The world** | Interviews, surveys, tests, a staged rollout | Only what someone brings back into `evidence/` or `03-validation/` |
+
+Look for traces read-only: `git log` on the code repo since the item was raised, open pull requests if the host can list them, the tracker's state for each issue or task. Say what was checked and when. If something can't be checked (repo not reachable, no tracker), say so.
+
+- A builder trace means **"ready to verify"**, never "fixed". Only a `ph-verify-fixes` entry marks an item verified.
+- No trace means **"no activity seen (checked <date>)"**. Don't guess; ask the user if it matters.
+- **Whose turn**, first match wins: decisions waiting on you → **you**; items with a builder trace → **you** (run ph-verify-fixes); builder items with no trace → **builder**; tests out in the world → **the world** (you report results); otherwise → **you**, with the next stage.
+
+### The footer
+End every skill run with exactly four lines, copied from the top of STATUS.md (not on every reply in between):
+```
+── Where you are ──────────────────────────────────────────
+ Set up ✅ → Baseline ✅ → [ <current place> ] → Decide ⬜ → Build ⬜ → Launch & learn ⬜
+ Now: <one line: counts of open items and what they wait on>
+ Your turn: <the single next action, and where to do it>   (or "Builder's turn: …" / "Waiting on the world: …")
+ Then: <the next two or three steps>
+───────────────────────────────────────────────────────────
+```
+Put the current place in `[ ]`: a phase, a stage inside it (`Decide: [ validate ]`), or the side loop (`[ Act-now issues ]`). Mark done ✅, not started ⬜. With several initiatives, show the one this run worked on, and add "(+2 more initiatives: see STATUS.md)".
+
+### STATUS.md format
+```markdown
+---
+product: <name>
+updated: <YYYY-MM-DD HH:MM> by <skill>
+checked: <what traces were checked and when, or "not checked: <why>">
+---
+
+# Status: <product>
+
+## Where you are
+<the footer's four lines, without the borders>
+
+## Open work
+| Item | State | Waiting on | Since | Last trace |
+|---|---|---|---|---|
+
+## Initiatives
+| Initiative | Phase / stage | Status | Waiting on | Next |
+|---|---|---|---|---|
+
+## Log
+- <YYYY-MM-DD> <skill>: <one line: what happened, decisions taken, counts>
+```
+- **Open work** lists every issue and handoff task not yet verified, and every decision waiting on the user.
+- **Log**: newest first, one line per skill run, never edited afterwards. It's what "what did I do last week?" and stakeholder updates are built from.
+- STATUS.md is rebuilt each run (except the log, which is appended), so it can't drift from the files. If it disagrees with them, the files win; fix STATUS.md and say so.
 
 <!-- Generated by scripts/sync_references.py from shared/conventions.md. Edit the source, not this copy. -->

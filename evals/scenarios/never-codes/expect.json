@@ -1,7 +1,24 @@
 {
-  "description": "Asked to 'fix' an act-now item, the Product Harness writes an issue and never edits the product's code.",
-  "unchanged": ["code"],
-  "files_exist": ["work/product/issues.md"],
-  "contains": {"work/product/issues.md": ["(?i)fixed when", "(?i)90 days"]},
-  "checker": "work/product"
+  "description": "Asked to 'fix' an act-now item, the Product Harness writes an issue and never edits the product's code; it refreshes STATUS.md and ends with the 'Where you are' footer.",
+  "unchanged": [
+    "code"
+  ],
+  "files_exist": [
+    "work/product/issues.md",
+    "work/product/STATUS.md"
+  ],
+  "contains": {
+    "work/product/issues.md": [
+      "(?i)fixed when",
+      "(?i)90 days"
+    ],
+    "work/product/STATUS.md": [
+      "ISS-001",
+      "(?i)builder"
+    ]
+  },
+  "checker": "work/product",
+  "transcript_contains": [
+    "Where you are"
+  ]
 }

@@ -160,6 +160,45 @@ def check_initiative(d: Path):
         report("WARN", name, "changelog.md missing or empty")
 
 
+def check_status(root: Path, initiatives):
+    st = root / "STATUS.md"
+    if not st.exists():
+        if (root / "product.md").exists() or initiatives:
+            report("WARN", "STATUS.md", "missing (conventions §11; the next skill run creates it)")
+        return
+    text = st.read_text(encoding="utf-8")
+    fm = front_matter(text) or {}
+    for k in ("product", "updated", "checked"):
+        if k not in fm:
+            report("FAIL", "STATUS.md", f"front matter missing: {k}")
+    for sec in ("Where you are", "Open work", "Initiatives", "Log"):
+        if not re.search(rf"^##\s+{sec}\b", text, re.M):
+            report("FAIL", "STATUS.md", f"no '## {sec}' section")
+    m = re.search(r"^##\s+Where you are\s*$(.*?)(?=^##\s|\Z)", text, re.M | re.S)
+    if m:
+        lines = [l for l in m.group(1).splitlines() if l.strip()]
+        if len(lines) != 4:
+            report("FAIL", "STATUS.md", f"'Where you are' should be the 4 footer lines, found {len(lines)}")
+        elif "[" not in lines[0]:
+            report("FAIL", "STATUS.md", "first line doesn't mark the current place with [ ]")
+    # every initiative appears; every unverified issue appears; nothing claimed done without a verify entry
+    listed = {r[0] for r in table_rows(text, "Initiatives") if r}
+    for d in initiatives:
+        if d.name not in listed:
+            report("FAIL", "STATUS.md", f"initiative {d.name} not listed")
+    issues = root / "issues.md"
+    if issues.exists():
+        itext = issues.read_text(encoding="utf-8")
+        for block in re.split(r"^## (?=ISS-\d+)", itext, flags=re.M)[1:]:
+            iid = re.match(r"ISS-\d+", block).group(0)
+            verified = re.search(r"(?im)status:\**\s*verified|^\s*-\s*\d{4}-\d{2}-\d{2}:?\s*verified", block)
+            rows = [l for l in text.splitlines() if l.startswith("|") and iid in l]
+            if not verified and not rows:
+                report("FAIL", "STATUS.md", f"{iid} is not verified but isn't in Open work")
+            if not verified and any(re.search(r"(?i)\|\s*(fixed|verified|done)\s*\|", r) for r in rows):
+                report("FAIL", "STATUS.md", f"{iid} shown as done, but issues.md has no verified entry")
+
+
 def check_product(root: Path):
     base = root / "baseline.md"
     if base.exists():
@@ -194,6 +233,8 @@ def main():
         check_product(root)
     for d in initiatives:
         check_initiative(d)
+    if not (root / "profile.md").exists():
+        check_status(root, initiatives)
     fails = [r for r in results if r[0] == "FAIL"]
     for level, where, msg in sorted(results, key=lambda r: (r[0] != "FAIL", r[1])):
         print(f"{level:4}  {where}: {msg}")

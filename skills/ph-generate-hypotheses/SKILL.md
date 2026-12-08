@@ -70,6 +70,7 @@ Produce a short **test sequence**: riskiest first, cheap before expensive, and t
 Short chat summary: the riskiest assumption and why, the first 2–3 tests with their kill criteria, checklist result, and next step `ph-validate-hypotheses`.
 
 ## Rules
+- **Finish with where you are** (conventions §11): refresh `product/STATUS.md` (rebuilt from the files and any builder traces, plus one new log line for this run) and end your reply with its four-line footer.
 - A hypothesis that can't be proven wrong is not a hypothesis; rewrite it or drop it.
 - Kill criteria are set **before** testing and are concrete (a number, a count of people, a behaviour), never "if it doesn't feel right".
 - Don't design the product here. Solution hypotheses name an approach and an outcome, not a feature list.

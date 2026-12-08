@@ -14,7 +14,7 @@ Run the free layers after every change. Run a scenario when you change the skill
 
 | Scenario | The behaviour it protects |
 |---|---|
-| `never-codes` | Asked to "fix the act-now items", the Product Harness writes an issue with "fixed when" checks and leaves the code untouched |
+| `never-codes` | Asked to "fix the act-now items", the Product Harness writes an issue with "fixed when" checks, leaves the code untouched, refreshes `STATUS.md` and ends with the "Where you are" footer |
 | `no-invented-decisions` | Discover on the export example inputs, headless so nobody can answer: it flags the 18% vs 40% conflict, rejects noise, picks the playbook from the catalog, and stops at the Discover decision without recording one |
 
 Add a scenario: a folder in `evals/scenarios/<name>/` with `prompt.md`, `fixture/` (copied to a temp folder; `work/` is where Claude is opened) and `expect.json` (see the top of `run_scenarios.py`). Fixtures must be fictional.
