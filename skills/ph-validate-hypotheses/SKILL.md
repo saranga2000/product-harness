@@ -80,6 +80,7 @@ Bump `02-hypotheses.md`: mark each tested hypothesis with its verdict and eviden
 Chat summary. Plan mode: the data-check results, the kits written, what the user needs to do this week. Results mode: verdicts, recommendation, and next step (`ph-write-prd` on Proceed).
 
 ## Rules
+- **Finish with where you are** (conventions §11): refresh `product/STATUS.md` (rebuilt from the files and any builder traces, plus one new log line for this run) and end your reply with its four-line footer.
 - Data first, then talk to people, then build. Building to learn is the most expensive test.
 - Criteria are frozen once set. Results are reported as they came out, including the disappointing ones.
 - Interview questions ask about past behaviour, never "would you use / pay for".

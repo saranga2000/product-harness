@@ -61,6 +61,7 @@ Review is a decision point in v1 playbooks. Present the verdict, blockers and th
 Chat summary: verdict, blockers, decision. Next: `ph-handoff-to-developers` on Proceed; `ph-write-prd` (revise) on Revise.
 
 ## Rules
+- **Finish with where you are** (conventions §11): refresh `product/STATUS.md` (rebuilt from the files and any builder traces, plus one new log line for this run) and end your reply with its four-line footer.
 - Evidence before opinion: the mechanical check runs first and its findings outrank any persona's taste.
 - Personas critique; they never rewrite the PRD. The author (ph-write-prd) revises.
 - Severity in words (blocker / should fix / consider), not scores.

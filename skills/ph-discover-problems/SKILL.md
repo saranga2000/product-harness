@@ -85,6 +85,7 @@ Reply with a short summary in chat (the artifact has the detail):
 - next step: `ph-generate-hypotheses`
 
 ## Rules
+- **Finish with where you are** (conventions §11): refresh `product/STATUS.md` (rebuilt from the files and any builder traces, plus one new log line for this run) and end your reply with its four-line footer.
 - Every claim cites evidence IDs or is labelled `**Assumption:**`.
 - Don't propose solutions or features here, beyond recording what users asked for. That's ph-generate-hypotheses's job.
 - Don't inflate confidence because the story is tidy. Many quotes from one segment is still one segment.

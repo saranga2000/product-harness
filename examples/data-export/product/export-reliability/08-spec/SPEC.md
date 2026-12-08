@@ -13,7 +13,7 @@ updated: 2026-12-05
 ## How to start
 This fictional example has no `product/product.md`, so no coding tool was chosen at setup; the message below is written for Claude Code, opened in the product's code repo. For Codex, Cursor or Copilot, send the same message.
 
-> Read `product/export-reliability/08-spec/SPEC.md`, `acceptance.feature` and `tasks.md` (paths from the product folder). Work through `tasks.md` in order, one task at a time. Before writing code for a task, tell me your plan and which files you'll change. Stop and ask about anything under "Ask before building". Don't build anything listed under "Not in scope". When a task's "Fixed when" checks pass, say so and stop.
+> Read `product/export-reliability/08-spec/SPEC.md`, `acceptance.feature` and `tasks.md` (paths from the product folder). Work through `tasks.md` in order, one task at a time. Before writing code for a task, tell me your plan and which files you'll change. Stop and ask about anything under "Ask before building". Don't build anything listed under "Not in scope". Put the task ID in every commit message and pull-request title (e.g. "T-03: …"). When a task's "Fixed when" checks pass, say so and stop.
 
 ## Context
 Customers of our analytics product export their data as CSV files. Exports of 10k rows or more succeed only 51% of the time, because they run inside the web request and are cut off at 60 seconds; the accounts affected hold 34% of Enterprise and Mid-Market revenue. Separately, nothing controls who exports personal data, and a $210k customer must have export controls in production by 2026-09-30 to pass an audit. This release does both, behind a feature flag, rolled out in stages. Full reasoning: [05-prd.md](../05-prd.md).

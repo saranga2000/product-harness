@@ -40,6 +40,7 @@ The harness's output for each stage is in `product/export-reliability/`:
 | `06-reviews/` | ph-review-prd | `review-v1.md` (evidence check, checklist, six reviewers, 1 blocker → Revise) and `review-v2.md` (re-review → Ready) |
 | `08-spec/` | ph-handoff-to-developers | `SPEC.md` (what to build, constraints, not in scope, questions to ask before building), `acceptance.feature` (11 plain-language tests), `tasks.md` (10 ordered tasks, each with a check) |
 | `exports/` | ph-export-documents | The PRD as a Word reader copy (sources table, working notes in an appendix) and the spec as a draft |
+| `../STATUS.md` (in `product/`) | every skill | Where things stand: the current phase, whose turn it is, open work and a dated log of every stage |
 | `decisions.md` | all | Decisions only the user can make: Discover, Validate, two PRD reviews |
 | `changelog.md` | all | What changed in which document, and why |
 

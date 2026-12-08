@@ -65,6 +65,7 @@ End with a short summary:
 - add the initiative to the **Initiatives** table in `product/product.md`
 
 ## Rules
+- **Finish with where you are** (conventions §11): refresh `product/STATUS.md` (rebuilt from the files and any builder traces, plus one new log line for this run) and end your reply with its four-line footer.
 - Don't analyse, prioritise or propose solutions here. This stage only frames the work.
 - Don't ask more than one round of questions. Defaults are fine and can be changed later.
 - Never put personal data (emails, phone numbers) into the profile.

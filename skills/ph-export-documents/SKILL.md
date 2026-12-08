@@ -47,6 +47,7 @@ And a line in the initiative's `changelog.md`. When a source document's `version
 Chat summary: what was exported, where, reader or team copy, anything that didn't convert well. Remind the user that edits made in Word or Google Docs don't flow back: change the markdown (or, from v1.1, use `ph-apply-doc-comments` to pull comments back) and re-export.
 
 ## Rules
+- **Finish with where you are** (conventions §11): refresh `product/STATUS.md` (rebuilt from the files and any builder traces, plus one new log line for this run) and end your reply with its four-line footer.
 - The markdown is the source of truth. Never edit a stage document to make an export look better; fix the source, bump its version, re-export.
 - Exports carry citations and a sources appendix, never raw evidence.
 - Ask once before putting anything in a shared location; never change who can see it.

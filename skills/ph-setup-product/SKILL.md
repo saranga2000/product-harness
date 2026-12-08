@@ -63,6 +63,7 @@ Reply with a short summary and **one** recommended next step:
 - Mention `ph-help` ("what should I do next?") for anyone who prefers to be guided step by step.
 
 ## Rules
+- **Finish with where you are** (conventions §11): create `product/STATUS.md` (Set up ✅; first log line) (rebuilt from the files and any builder traces, plus one new log line for this run) and end your reply with its four-line footer.
 - One or two rounds of questions, never an interrogation. Defaults are fine and can be changed later by re-running ph-setup-product.
 - Don't analyse the product here; that's ph-baseline-product. Only check that the sources can be reached.
 - Never copy secrets or personal data into `product.md`. Store locations (paths, URLs, folder names), not contents.

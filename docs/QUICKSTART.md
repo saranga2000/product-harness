@@ -97,6 +97,10 @@ Read each file it writes. When it asks **Proceed / Revise / Kill / Park**, that'
 - `/ph-run-all-stages`: runs the next stages for you and stops at every decision
 - after launch: add feedback and new metrics, run `/ph-discover-problems` again, and the next round begins
 
+## Where you are, at any moment
+
+Every command ends with a short **Where you are** block: the phases, the current one in `[ ]`, and whose turn it is. The same picture, plus a dated log, is in `product/STATUS.md`. `/ph-help` shows the full map; ask it "what did I do last week?" for a summary.
+
 ## Where your files go
 
 ![Two places, never mixed](images/where-files-go.svg)

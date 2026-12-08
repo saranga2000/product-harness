@@ -39,6 +39,7 @@ A decision asked here is the user's: never answer it, never assume the recommend
 - Finish when the playbook's stages are done (handoff written) or a stop is reached. End with: the stages run this time, the decisions taken (from `decisions.md`), where it stopped and why, and the one next thing to do.
 
 ## Rules
+- **Where you are** (conventions §11): each stage refreshes `product/STATUS.md`; show the four-line footer at every stop and at the end, so the user always sees which stage the run reached.
 - Each stage runs as its own skill says; no stage is shortened because it's part of a run.
 - Every decision point is a full stop. The run never records a decision the user didn't make.
 - Keep the user informed between stages; long silent runs make the outputs hard to trust.
